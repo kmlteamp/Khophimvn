@@ -50,54 +50,30 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .card-head .mark svg{width:18px;height:18px}
 .card-head h3{font-size:15px;font-weight:800;letter-spacing:-.2px}
 
-/* ============ TOP 10 HOT ============ */
-.hot-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-}
-.hot-item{
-  position:relative;border-radius:14px;overflow:hidden;
-  background:var(--card2);cursor:pointer;
-  transition:all .2s;border:1px solid var(--border);
-  aspect-ratio:2/3;
-}
-.hot-item:hover{transform:translateY(-3px);
-  box-shadow:0 12px 30px rgba(0,0,0,.5);
-  border-color:rgba(255,45,85,.4)}
-.hot-thumb{
-  width:100%;height:100%;object-fit:cover;display:block;
-}
-.hot-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,
-    rgba(0,0,0,.3) 0%,
-    transparent 30%,
-    transparent 50%,
-    rgba(0,0,0,.9) 100%);
-  display:flex;flex-direction:column;justify-content:space-between;
-  padding:8px;
-}
-.hot-rank{
-  width:26px;height:26px;border-radius:8px;
+/* TOP 10 HOT */
+.hot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hot-item{position:relative;border-radius:14px;overflow:hidden;
+  background:var(--card2);cursor:pointer;transition:all .2s;
+  border:1px solid var(--border);aspect-ratio:2/3}
+.hot-item:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.5);border-color:rgba(255,45,85,.4)}
+.hot-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.hot-overlay{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,transparent 30%,transparent 50%,rgba(0,0,0,.9) 100%);
+  display:flex;flex-direction:column;justify-content:space-between;padding:8px}
+.hot-rank{width:26px;height:26px;border-radius:8px;
   background:linear-gradient(135deg,var(--gold),var(--gold2));
   display:flex;align-items:center;justify-content:center;
   font-size:13px;font-weight:900;color:#1a0a00;
-  box-shadow:0 4px 12px rgba(251,191,36,.5);
-}
+  box-shadow:0 4px 12px rgba(251,191,36,.5)}
 .hot-rank.top1{background:linear-gradient(135deg,#ffd700,#f59e0b)}
 .hot-rank.top2{background:linear-gradient(135deg,#c0c0c0,#a8a8a8);color:#000}
 .hot-rank.top3{background:linear-gradient(135deg,#cd7f32,#a05a1e)}
 .hot-info{text-align:left}
-.hot-title{
-  font-size:11px;font-weight:800;line-height:1.2;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
-  overflow:hidden;text-shadow:0 2px 6px rgba(0,0,0,.9);
-  margin-bottom:3px;
-}
-.hot-views{
-  font-size:10px;color:var(--gold);font-weight:700;
-  display:flex;align-items:center;gap:3px;
-  text-shadow:0 2px 6px rgba(0,0,0,.9);
-}
+.hot-title{font-size:11px;font-weight:800;line-height:1.2;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  text-shadow:0 2px 6px rgba(0,0,0,.9);margin-bottom:3px}
+.hot-views{font-size:10px;color:var(--gold);font-weight:700;
+  display:flex;align-items:center;gap:3px;text-shadow:0 2px 6px rgba(0,0,0,.9)}
 .hot-views svg{width:10px;height:10px;fill:var(--gold)}
 
 .field{position:relative;margin-bottom:12px}
@@ -127,8 +103,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 
 .movie{background:var(--card2);border-radius:16px;overflow:hidden;margin-bottom:14px;
   border:1px solid var(--border);transition:all .2s;cursor:pointer;position:relative}
-.movie:hover{border-color:rgba(255,45,85,.3);transform:translateY(-2px);
-  box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.movie:hover{border-color:rgba(255,45,85,.3);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .movie-head{display:flex;gap:12px;padding:12px}
 .movie-thumb{width:120px;height:68px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#000}
 .movie-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
@@ -140,16 +115,12 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   letter-spacing:.5px;width:fit-content}
 .movie-play{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;
   background:linear-gradient(135deg,var(--primary),var(--primary2));
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 12px rgba(255,45,85,.5)}
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(255,45,85,.5)}
 .movie-play svg{width:14px;height:14px;fill:#fff}
 
-/* HISTORY ITEM */
-.hist-item{
-  display:flex;gap:12px;padding:10px;background:var(--card2);
+.hist-item{display:flex;gap:12px;padding:10px;background:var(--card2);
   border-radius:14px;margin-bottom:10px;border:1px solid var(--border);
-  transition:all .2s;
-}
+  transition:all .2s;cursor:pointer}
 .hist-item:hover{border-color:rgba(255,45,85,.25);transform:translateY(-1px)}
 .hist-thumb{width:100px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#000}
 .hist-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
@@ -157,20 +128,12 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hist-meta{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px}
 .hist-time{font-size:10px;color:#606070;font-weight:600}
-.hist-replay{color:var(--primary);font-size:11px;font-weight:800;text-decoration:none;margin-top:4px}
 
-/* ACTIVITY ITEM */
-.act-item{
-  display:flex;gap:10px;padding:12px;background:var(--card2);
-  border-radius:14px;margin-bottom:8px;border:1px solid var(--border);
-  align-items:center;
-}
-.act-icon{
-  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+.act-item{display:flex;gap:10px;padding:12px;background:var(--card2);
+  border-radius:14px;margin-bottom:8px;border:1px solid var(--border);align-items:center}
+.act-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,rgba(255,45,85,.2),rgba(124,58,237,.2));
-  color:var(--primary);
-}
+  background:linear-gradient(135deg,rgba(255,45,85,.2),rgba(124,58,237,.2));color:var(--primary)}
 .act-icon svg{width:18px;height:18px}
 .act-icon.code{background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(245,158,11,.2));color:var(--gold)}
 .act-icon.watch{background:linear-gradient(135deg,rgba(255,45,85,.2),rgba(255,107,138,.2));color:var(--primary)}
@@ -183,24 +146,20 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .act-time{font-size:10px;color:#606070;font-weight:600;margin-top:2px}
 
 .empty-state{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;font-weight:500}
-.empty-state svg{width:48px;height:48px;opacity:.4;margin-bottom:8px}
 
-/* PLAYER */
 .player-page{position:fixed;inset:0;z-index:200;background:#000;display:none;
   flex-direction:column;animation:pageIn .3s ease}
 .player-page.show{display:flex}
 @keyframes pageIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .player-topbar{position:absolute;top:0;left:0;right:0;z-index:10;
   padding:14px 16px;display:flex;align-items:center;gap:10px;
-  background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,transparent 100%);
-  pointer-events:none}
+  background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,transparent 100%);pointer-events:none}
 .player-topbar > *{pointer-events:auto}
 .back-btn{width:42px;height:42px;border-radius:12px;flex-shrink:0;
   background:rgba(0,0,0,.55);backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.25);
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;transition:all .2s;color:#fff;
-  box-shadow:0 4px 12px rgba(0,0,0,.5);position:relative;z-index:20}
+  border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.5);
+  position:relative;z-index:20}
 .back-btn:hover{background:rgba(255,45,85,.8);transform:scale(1.05)}
 .back-btn:active{transform:scale(.95)}
 .back-btn svg{width:20px;height:20px;pointer-events:none}
@@ -273,9 +232,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .avatar::after{content:'';position:absolute;inset:-3px;border-radius:50%;
   border:2px solid rgba(255,255,255,.15)}
 .profile-name{font-size:19px;font-weight:900;letter-spacing:-.3px}
-.profile-id{font-size:11px;color:var(--gold);font-weight:800;margin-top:2px;
-  letter-spacing:1px;font-family:monospace}
-.profile-since{font-size:12px;color:var(--muted);margin-top:2px;font-weight:600}
+.profile-id{font-size:12px;color:var(--gold);font-weight:800;margin-top:4px;
+  letter-spacing:1.5px;font-family:monospace;
+  background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);
+  padding:3px 8px;border-radius:8px;display:inline-block}
+.profile-since{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .stat{background:linear-gradient(180deg,var(--card2) 0%,#181828 100%);
   padding:18px 14px;border-radius:16px;text-align:center;
@@ -428,7 +389,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .point-actions{display:flex;gap:10px}
 .point-actions .btn{flex:1;padding:13px}
 
-/* CHAT FAB */
 .chat-fab{position:fixed;top:16px;right:16px;z-index:150;
   width:52px;height:52px;border-radius:50%;
   background:linear-gradient(135deg,var(--primary),var(--accent));
@@ -507,14 +467,121 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .chat-send:active{transform:scale(.95)}
 .chat-send:disabled{opacity:.5;cursor:not-allowed}
 .chat-send svg{width:18px;height:18px;pointer-events:none}
+
+/* NÚT THƯ DƯỚI CHAT */
+.mail-fab{
+  position:fixed;top:78px;right:16px;z-index:150;
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--primary));
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 8px 24px rgba(124,58,237,.5);
+  transition:all .2s;color:#fff;
+}
+.mail-fab:hover{transform:scale(1.08)}
+.mail-fab:active{transform:scale(.95)}
+.mail-fab svg{width:24px;height:24px;pointer-events:none}
+.mail-fab-badge{
+  position:absolute;top:-2px;right:-2px;
+  min-width:18px;height:18px;padding:0 4px;border-radius:10px;
+  background:#ef4444;border:2px solid var(--bg);
+  font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  color:#fff;
+}
+.mail-fab-badge.hidden{display:none}
+
+/* KHUNG THƯ */
+.mail-modal{
+  position:fixed;inset:0;z-index:170;display:none;
+  align-items:center;justify-content:center;padding:16px;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(10px);
+}
+.mail-modal.show{display:flex;animation:fadeIn .2s ease}
+.mail-box{
+  width:100%;max-width:440px;max-height:85vh;
+  background:linear-gradient(180deg,var(--card) 0%,#0a0a12 100%);
+  border-radius:22px;border:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.8);
+  animation:modalIn .3s cubic-bezier(.21,1.02,.73,1);
+}
+.mail-head{
+  padding:16px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(255,45,85,.2));
+}
+.mail-head-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--primary));
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+.mail-head-icon svg{width:18px;height:18px}
+.mail-head-title{flex:1;font-size:16px;font-weight:900}
+.mail-close{
+  width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);
+  border:none;color:#fff;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;
+}
+.mail-close:hover{background:rgba(239,68,68,.6)}
+
+.mail-tabs{
+  display:flex;padding:10px 14px;gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.mail-tab{
+  flex:1;padding:10px;border-radius:12px;text-align:center;
+  font-size:12.5px;font-weight:800;cursor:pointer;
+  background:var(--card2);color:var(--muted);
+  border:1px solid var(--border);transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.mail-tab.active{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;border-color:transparent;
+  box-shadow:0 4px 12px rgba(255,45,85,.35);
+}
+.mail-tab svg{width:15px;height:15px}
+
+.mail-list{
+  flex:1;overflow-y:auto;padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.mail-card{
+  background:var(--card2);border-radius:16px;padding:14px;
+  border:1px solid var(--border);position:relative;
+}
+.mail-card.gift{
+  background:linear-gradient(135deg,rgba(251,191,36,.15),rgba(245,158,11,.08));
+  border-color:rgba(251,191,36,.35);
+}
+.mail-card-title{
+  font-size:14px;font-weight:800;margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.mail-card-content{
+  font-size:13px;color:#cfd0e0;line-height:1.45;margin-bottom:8px;
+  white-space:pre-wrap;word-wrap:break-word;
+}
+.mail-card-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);
+}
+.mail-time{font-size:10.5px;color:var(--muted);font-weight:600}
+.mail-exp{font-size:10.5px;color:var(--warning);font-weight:700}
+.mail-claim-btn{
+  padding:8px 14px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#1a0a00;font-size:12px;font-weight:900;cursor:pointer;
+  box-shadow:0 4px 12px rgba(251,191,36,.4);
+  transition:all .2s;
+}
+.mail-claim-btn:hover{transform:scale(1.05)}
+.mail-claim-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 </style>
 </head>
 <body>
 
-<!-- TOAST -->
 <div class="toast-container" id="toastContainer"></div>
 
-<!-- BAN SCREEN -->
 <div class="ban-screen" id="banScreen">
   <div class="ban-box">
     <div class="ban-icon">
@@ -534,7 +601,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- POINT MODAL -->
 <div class="point-modal-bg" id="pointModalBg">
   <div class="point-modal">
     <div class="point-icon">
@@ -555,7 +621,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- MODAL -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <div class="modal-icon" id="modalIcon"></div>
@@ -568,7 +633,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- PLAYER PAGE -->
 <div id="playerPage" class="player-page">
   <div class="player-topbar">
     <button class="back-btn" onclick="closePlayer()">
@@ -587,7 +651,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- AUTH SCREEN -->
 <div id="authScreen" class="auth-screen">
   <div class="auth-box">
     <div class="auth-logo-wrap">
@@ -656,7 +719,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- APP -->
 <div id="appScreen" class="app hidden">
   <div class="brand">
     <div class="brand-mark">
@@ -673,9 +735,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
   </div>
 
-  <!-- TAB HOME -->
   <div id="tab-home" class="tab-content">
-    <!-- TOP 10 HOT -->
     <div class="card" id="topHotCard" style="display:none">
       <div class="card-head">
         <div class="mark" style="background:linear-gradient(135deg,var(--gold),var(--gold2))">
@@ -688,7 +748,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       <div class="hot-grid" id="hotMovies"></div>
     </div>
 
-    <!-- PHIM MỚI -->
     <div class="card">
       <div class="card-head">
         <div class="mark">
@@ -705,7 +764,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
   </div>
 
-  <!-- TAB PROFILE -->
   <div id="tab-profile" class="tab-content hidden">
     <div class="card">
       <div class="profile-head">
@@ -737,7 +795,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
   </div>
 
-  <!-- TAB HISTORY -->
   <div id="tab-history" class="tab-content hidden">
     <div class="card">
       <div class="card-head">
@@ -760,7 +817,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
   </div>
 
-  <!-- TAB CODE -->
   <div id="tab-code" class="tab-content hidden">
     <div class="redeem-hero">
       <div class="icon-mark">
@@ -807,7 +863,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
   </div>
 
-  <!-- NAV -->
   <div class="nav">
     <div class="nav-item active" data-tab="home" onclick="switchPage('home')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -843,7 +898,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- CHAT FAB -->
+<!-- NÚT CHAT CỘNG ĐỒNG -->
 <button class="chat-fab" id="chatFab" onclick="openChat()" title="Chat cộng đồng" style="display:none">
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
@@ -853,7 +908,60 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   <span class="chat-fab-badge hidden" id="chatBadge">0</span>
 </button>
 
-<!-- CHAT PANEL -->
+<!-- NÚT THƯ (DƯỚI CHAT) -->
+<button class="mail-fab" id="mailFab" onclick="openMail()" title="Thư máy chủ" style="display:none">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 15V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/>
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+    <path d="M16 19h6"/>
+  </svg>
+  <span class="mail-fab-badge hidden" id="mailBadge">0</span>
+</button>
+
+<!-- KHUNG THƯ -->
+<div class="mail-modal" id="mailModal">
+  <div class="mail-box">
+    <div class="mail-head">
+      <div class="mail-head-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 15V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          <path d="M16 19h6"/>
+        </svg>
+      </div>
+      <div class="mail-head-title">Thư Máy Chủ</div>
+      <button class="mail-close" onclick="closeMail()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mail-tabs">
+      <div class="mail-tab active" data-mtab="notice" onclick="switchMailTab('notice')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        Thông báo
+      </div>
+      <div class="mail-tab" data-mtab="gift" onclick="switchMailTab('gift')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12"/>
+          <rect x="2" y="7" width="20" height="5"/>
+          <line x1="12" y1="22" x2="12" y2="7"/>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+        Quà tặng
+      </div>
+    </div>
+    <div class="mail-list" id="mailList">
+      <div class="empty-state">Đang tải thư...</div>
+    </div>
+  </div>
+</div>
+
+<!-- KHUNG CHAT CỘNG ĐỒNG -->
 <div class="chat-panel" id="chatPanel">
   <div class="chat-window">
     <div class="chat-head">
@@ -909,6 +1017,8 @@ let chatInterval = null;
 let chatLastCount = 0;
 let chatOpened = false;
 let historyTab = 'watch';
+let mailTab = 'notice';
+let mailOpened = false;
 
 const TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -949,7 +1059,6 @@ function showModal(icon, title, msg, onConfirm) {
 function closeModal(){ document.getElementById('modalBg').classList.remove('show'); }
 document.getElementById('modalBg').addEventListener('click', e => { if(e.target.id==='modalBg') closeModal(); });
 
-// ==================== LOG ACTIVITY ====================
 async function logActivity(action, detail){
   if(!currentUser) return;
   try {
@@ -962,16 +1071,15 @@ async function logActivity(action, detail){
   } catch(e){ console.error('log activity:', e); }
 }
 
-// ==================== BAN SCREEN ====================
 function showBanScreen(user){
   document.getElementById('banReasonText').textContent = user.ban_reason || 'Vi phạm quy định của hệ thống';
   document.getElementById('banScreen').classList.add('show');
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appScreen').classList.add('hidden');
   document.getElementById('chatFab').style.display = 'none';
+  document.getElementById('mailFab').style.display = 'none';
 }
 
-// ==================== AUTH ====================
 function switchTab(mode){
   authMode = mode;
   document.querySelectorAll('.auth-tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===mode));
@@ -996,13 +1104,12 @@ async function submitAuth(){
       if(password !== confirm){ showToast('Mật khẩu không khớp', 'Nhập lại mật khẩu giống nhau', 'error'); return; }
       const { data: existed } = await sb.from('users').select('id').eq('username', username).maybeSingle();
       if(existed){ showToast('Tên đã tồn tại', 'Hãy chọn tên khác', 'error'); return; }
-      const siteId = 'BANG_SOHO_10' + String(Math.floor(Math.random() * 10000)).padStart(4, '0');
       const { data: newUser, error } = await sb.from('users')
-        .insert({ username, password, points: 0, site_id: siteId }).select().single();
+        .insert({ username, password, points: 0 }).select().single();
       if(error) throw error;
       currentUser = newUser; saveSession(newUser);
       await logActivity('register', 'Đã tạo tài khoản mới');
-      showToast('Đăng ký thành công', 'ID: ' + siteId, 'success');
+      showToast('Đăng ký thành công', newUser.site_id ? 'ID: ' + newUser.site_id : 'Chào mừng ' + username, 'success');
       setTimeout(enterApp, 700);
     } else {
       const { data: user } = await sb.from('users').select('*').eq('username', username).eq('password', password).maybeSingle();
@@ -1030,7 +1137,8 @@ function logout(){
   document.getElementById('authScreen').classList.remove('hidden');
   document.getElementById('banScreen').classList.remove('show');
   document.getElementById('chatFab').style.display = 'none';
-  closeChat();
+  document.getElementById('mailFab').style.display = 'none';
+  closeChat(); closeMail();
   document.getElementById('authPass').value = '';
   document.getElementById('authConfirm').value = '';
   document.getElementById('authUser').value = '';
@@ -1041,10 +1149,12 @@ async function enterApp(){
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appScreen').classList.remove('hidden');
   document.getElementById('chatFab').style.display = 'flex';
+  document.getElementById('mailFab').style.display = 'flex';
   await refreshUser();
   await loadMovies();
   switchPage('home');
   loadChatMessages();
+  checkNewMail();
 }
 
 async function refreshUser(){
@@ -1071,7 +1181,6 @@ function switchPage(tab){
   if(tab==='history'){ switchHistoryTab(historyTab); }
 }
 
-// ==================== MOVIES ====================
 async function loadMovies(){
   const box = document.getElementById('moviesList');
   try {
@@ -1093,16 +1202,10 @@ async function loadMovies(){
     currentMovies = Object.keys(groups).map(name => {
       const eps = groups[name].sort((a,b) => (a._ep || 0) - (b._ep || 0));
       const totalViews = eps.reduce((sum, e) => sum + (e.views || 0), 0);
-      return {
-        name,
-        episodes: eps,
-        totalViews,
-      };
+      return { name, episodes: eps, totalViews };
     });
-    // Sắp xếp theo tổng views giảm dần cho top hot
     const sorted = [...currentMovies].sort((a,b) => b.totalViews - a.totalViews);
 
-    // Render TOP HOT (>=10 views)
     const hotMovies = sorted.filter(m => m.totalViews >= 10).slice(0, 10);
     const hotCard = document.getElementById('topHotCard');
     const hotBox = document.getElementById('hotMovies');
@@ -1132,7 +1235,6 @@ async function loadMovies(){
       hotCard.style.display = 'none';
     }
 
-    // Render danh sách phim
     box.innerHTML = currentMovies.map((mv, idx) => {
       const first = mv.episodes[0];
       const total = mv.episodes.length;
@@ -1143,7 +1245,7 @@ async function loadMovies(){
             <img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy">
             <div class="movie-info">
               <div class="movie-title">${esc(mv.name)}</div>
-              <div class="movie-meta">${total} tập • ${mv.totalViews} lượt xem</div>
+              <div class="movie-meta">🆔 ${esc(first.site_id || '100_0000')} • ${total} tập • ${mv.totalViews} lượt xem</div>
               <span class="movie-badge">${isSeries ? 'PHIM BỘ' : 'PHIM LẺ'}</span>
             </div>
           </div>
@@ -1158,7 +1260,6 @@ async function loadMovies(){
   }
 }
 
-// ==================== POINT MODAL ====================
 function openPointModal(idx, epIndex = 0){
   const mv = currentMovies[idx];
   if(!mv) return;
@@ -1192,7 +1293,6 @@ async function confirmWatch(){
   } catch(e){ showToast('Lỗi trừ điểm', e.message || String(e), 'error'); }
 }
 
-// ==================== PLAYER ====================
 async function openPlayer(idx, epIndex = 0) {
   const mv = currentMovies[idx];
   if (!mv) return;
@@ -1201,12 +1301,10 @@ async function openPlayer(idx, epIndex = 0) {
   const ep = mv.episodes[epIndex];
   if (!ep) return;
 
-  // Cập nhật iframe
   document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0`;
   const epLabel = ep._ep ? ` - Tập ${ep._ep}` : '';
   document.getElementById('playerTitle').textContent = mv.name + epLabel;
 
-  // Render episode list
   const epList = document.getElementById('episodeList');
   if (mv.episodes.length > 1) {
     epList.innerHTML = mv.episodes.map((e, i) => `
@@ -1217,7 +1315,6 @@ async function openPlayer(idx, epIndex = 0) {
     epList.innerHTML = '<div style="color:#aaa;font-size:12px">Phim lẻ - chỉ có 1 tập</div>';
   }
 
-  // Show player
   document.getElementById('playerPage').classList.add('show');
   document.body.style.overflow = 'hidden';
   uiHidden = false;
@@ -1225,9 +1322,7 @@ async function openPlayer(idx, epIndex = 0) {
   document.getElementById('episodeBar').classList.remove('hidden-ui');
   resetUiTimer();
 
-  // ⚠️ LƯU LỊCH SỬ XEM + TĂNG VIEWS
   try {
-    // Lưu watch_history
     await sb.from('watch_history').insert({
       user_id: currentUser.id,
       username: currentUser.username,
@@ -1236,9 +1331,7 @@ async function openPlayer(idx, epIndex = 0) {
       episode: ep._ep ? 'Tập ' + ep._ep : '',
       thumbnail: ep.thumbnail || '',
     });
-    // Tăng views
     await sb.rpc('increment_views', { p_youtube_id: ep.youtube_id });
-    // Log activity
     await logActivity('watch', `Đã xem "${mv.name}"${ep._ep ? ' Tập ' + ep._ep : ''}`);
   } catch(e){ console.error('Watch log:', e); }
 }
@@ -1284,7 +1377,6 @@ document.getElementById('playerIframeWrap').addEventListener('click', () => {
   }
 });
 
-// ==================== HISTORY ====================
 function switchHistoryTab(tab){
   historyTab = tab;
   document.querySelectorAll('.tab-inner-btn').forEach(el=>el.classList.toggle('active', el.dataset.htab===tab));
@@ -1367,13 +1459,11 @@ async function loadActivityHistory(){
 }
 
 function replayMovie(youtubeId, movieName, episode){
-  // Tìm phim trong currentMovies
   const idx = currentMovies.findIndex(m => m.name === movieName);
   if (idx === -1) {
     showToast('Không tìm thấy phim', 'Phim có thể đã bị xóa', 'warning');
     return;
   }
-  // Tìm tập
   const epIndex = episode ? currentMovies[idx].episodes.findIndex(e => e._ep && 'Tập ' + e._ep === episode) : 0;
   if (epIndex === -1) {
     showToast('Không tìm thấy tập', 'Tập phim có thể đã bị xóa', 'warning');
@@ -1382,7 +1472,6 @@ function replayMovie(youtubeId, movieName, episode){
   openPointModal(idx, epIndex >= 0 ? epIndex : 0);
 }
 
-// ==================== REDEEM ====================
 async function redeemCode(){
   const input = document.getElementById('codeInput');
   const code = input.value.trim().toUpperCase();
@@ -1412,7 +1501,142 @@ async function redeemCode(){
   finally { btn.disabled = false; btnText.textContent = 'Nhận quà ngay'; }
 }
 
-// ==================== CHAT ====================
+// ==================== HỆ THỐNG THƯ ====================
+function openMail(){
+  document.getElementById('mailModal').classList.add('show');
+  mailOpened = true;
+  document.getElementById('mailBadge').classList.add('hidden');
+  loadMailList();
+}
+
+function closeMail(){
+  document.getElementById('mailModal').classList.remove('show');
+  mailOpened = false;
+}
+
+function switchMailTab(tab){
+  mailTab = tab;
+  document.querySelectorAll('.mail-tab').forEach(t => t.classList.toggle('active', t.dataset.mtab === tab));
+  loadMailList();
+}
+
+async function loadMailList(){
+  const box = document.getElementById('mailList');
+  if(!currentUser){ box.innerHTML = '<div class="empty-state">Vui lòng đăng nhập</div>'; return; }
+  try {
+    const now = new Date().toISOString();
+    const { data, error } = await sb.from('server_mail')
+      .select('*')
+      .eq('type', mailTab)
+      .or(`expires_at.is.null,expires_at.gt.${now}`)
+      .order('created_at', { ascending: false })
+      .limit(30);
+
+    if(error) throw error;
+    if(!data || data.length === 0){
+      box.innerHTML = `<div class="empty-state">Chưa có ${mailTab === 'notice' ? 'thông báo' : 'quà tặng'} nào</div>`;
+      return;
+    }
+
+    if(mailTab === 'notice'){
+      box.innerHTML = data.map(m => {
+        const time = new Date(m.created_at).toLocaleString('vi-VN', {
+          day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'
+        });
+        return `
+          <div class="mail-card">
+            <div class="mail-card-title">📢 ${esc(m.title)}</div>
+            <div class="mail-card-content">${esc(m.content || '')}</div>
+            <div class="mail-card-footer">
+              <span class="mail-time">${time}</span>
+            </div>
+          </div>`;
+      }).join('');
+    } else {
+      const claimedKey = 'kpvn_claimed_gifts_' + currentUser.id;
+      const claimed = JSON.parse(localStorage.getItem(claimedKey) || '[]');
+
+      box.innerHTML = data.map(m => {
+        const isClaimed = claimed.includes(m.id);
+        const time = new Date(m.created_at).toLocaleString('vi-VN', {
+          day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'
+        });
+        let expText = '';
+        if(m.expires_at){
+          const expDate = new Date(m.expires_at);
+          const diff = Math.ceil((expDate - new Date()) / (1000*60*60*24));
+          expText = diff <= 0 ? 'Hết hạn hôm nay' : `Còn ${diff} ngày`;
+        }
+        return `
+          <div class="mail-card gift">
+            <div class="mail-card-title">🎁 ${esc(m.title)}</div>
+            <div class="mail-card-content">${esc(m.content || '')}</div>
+            <div class="mail-card-footer">
+              <div>
+                <div class="mail-time">${time}</div>
+                ${expText ? `<div class="mail-exp">⏰ ${expText}</div>` : ''}
+              </div>
+              <button class="mail-claim-btn" ${isClaimed ? 'disabled' : ''}
+                onclick="claimGift('${m.id}', ${m.points})">
+                ${isClaimed ? 'Đã nhận' : `Nhận +${m.points}đ`}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+  } catch(e){
+    box.innerHTML = '<div class="empty-state">Lỗi: ' + esc(e.message) + '</div>';
+  }
+}
+
+async function claimGift(mailId, points){
+  if(!currentUser) return;
+  try {
+    const claimedKey = 'kpvn_claimed_gifts_' + currentUser.id;
+    const claimed = JSON.parse(localStorage.getItem(claimedKey) || '[]');
+    if(claimed.includes(mailId)){
+      return showToast('Đã nhận rồi', 'Bạn đã nhận quà này rồi', 'warning');
+    }
+    const newPoints = (currentUser.points || 0) + points;
+    const { error } = await sb.from('users').update({ points: newPoints }).eq('id', currentUser.id);
+    if(error) throw error;
+    currentUser.points = newPoints;
+    document.getElementById('statPoints').textContent = newPoints;
+    claimed.push(mailId);
+    localStorage.setItem(claimedKey, JSON.stringify(claimed));
+    await logActivity('code', `Nhận quà thư: +${points} điểm`);
+    showToast('Nhận quà thành công!', `+${points} điểm — Tổng: ${newPoints} điểm`, 'gift', 4500);
+    loadMailList();
+    refreshUser();
+  } catch(e){
+    showToast('Lỗi nhận quà', e.message || String(e), 'error');
+  }
+}
+
+async function checkNewMail(){
+  if(!currentUser) return;
+  try {
+    const now = new Date().toISOString();
+    const { count } = await sb.from('server_mail')
+      .select('*', { count: 'exact', head: true })
+      .or(`expires_at.is.null,expires_at.gt.${now}`);
+    if(count > 0 && !mailOpened){
+      const badge = document.getElementById('mailBadge');
+      badge.textContent = count > 9 ? '9+' : count;
+      badge.classList.remove('hidden');
+    }
+  } catch(e){}
+}
+
+setInterval(() => {
+  if(currentUser) checkNewMail();
+}, 8000);
+
+document.getElementById('mailModal').addEventListener('click', e => {
+  if(e.target.id === 'mailModal') closeMail();
+});
+
+// ==================== CHAT CỘNG ĐỒNG ====================
 function openChat(){
   document.getElementById('chatPanel').classList.add('show');
   chatOpened = true;
@@ -1506,11 +1730,11 @@ document.addEventListener('keydown', e => {
     if (document.getElementById('playerPage').classList.contains('show')) closePlayer();
     closePointModal();
     if (document.getElementById('chatPanel').classList.contains('show')) closeChat();
+    if (document.getElementById('mailModal').classList.contains('show')) closeMail();
     closeModal();
   }
 });
 
-// ==================== INIT ====================
 (async function init(){
   const session = loadSession();
   if(session){
