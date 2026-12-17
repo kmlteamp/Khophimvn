@@ -73,6 +73,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a0a00;box-shadow:0 10px 30px rgba(251,191,36,.35)}
 .btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
 .btn-ghost:hover{color:#fff;background:#25253a}
+
+/* MOVIE CARD */
 .movie{background:var(--card2);border-radius:16px;overflow:hidden;margin-bottom:14px;
   border:1px solid var(--border);transition:all .2s;cursor:pointer;position:relative}
 .movie:hover{border-color:rgba(255,45,85,.3);transform:translateY(-2px);
@@ -91,24 +93,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 4px 12px rgba(255,45,85,.5)}
 .movie-play svg{width:14px;height:14px;fill:#fff}
-
-/* SEARCH */
-.search-wrap{position:relative;margin-bottom:16px}
-.search-wrap .lead{position:absolute;left:14px;top:50%;transform:translateY(-50%);
-  width:20px;height:20px;color:var(--muted);pointer-events:none;
-  display:flex;align-items:center;justify-content:center}
-.search-wrap .lead svg{width:100%;height:100%}
-.search-wrap input{width:100%;padding:14px 44px 14px 46px;background:var(--card2);color:var(--text);
-  border:1.5px solid var(--border);border-radius:14px;font-size:14.5px;outline:none;
-  transition:all .2s;font-family:inherit}
-.search-wrap input:focus{border-color:var(--primary);background:#22223a;box-shadow:0 0 0 3px rgba(255,45,85,.15)}
-.search-wrap input::placeholder{color:#4a4a60}
-.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);
-  width:28px;height:28px;border-radius:8px;border:none;background:transparent;
-  color:var(--muted);cursor:pointer;display:none;align-items:center;justify-content:center}
-.search-clear.show{display:flex}
-.search-clear:hover{background:rgba(255,255,255,.1);color:#fff}
-.search-clear svg{width:16px;height:16px}
 
 /* PLAYER */
 .player-page{position:fixed;inset:0;z-index:200;background:#000;display:none;
@@ -129,34 +113,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .back-btn:hover{background:rgba(255,45,85,.8);transform:scale(1.05)}
 .back-btn:active{transform:scale(.95)}
 .back-btn svg{width:20px;height:20px;pointer-events:none}
-
-/* Nút tròn mua phim kế bên nút thoát */
-.buy-circle-btn{width:42px;height:42px;border-radius:50%;flex-shrink:0;
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  border:2px solid rgba(255,255,255,.3);
-  display:none;align-items:center;justify-content:center;
-  cursor:pointer;transition:all .2s;color:#1a0a00;
-  box-shadow:0 4px 16px rgba(251,191,36,.6);
-  position:relative;z-index:20;animation:buyPulse 2s ease-out infinite}
-.buy-circle-btn.show{display:flex}
-.buy-circle-btn:hover{transform:scale(1.1);box-shadow:0 6px 22px rgba(251,191,36,.8)}
-.buy-circle-btn:active{transform:scale(.95)}
-.buy-circle-btn svg{width:22px;height:22px;pointer-events:none}
-@keyframes buyPulse{
-  0%{box-shadow:0 4px 16px rgba(251,191,36,.6),0 0 0 0 rgba(251,191,36,.5)}
-  70%{box-shadow:0 4px 16px rgba(251,191,36,.6),0 0 0 12px rgba(251,191,36,0)}
-  100%{box-shadow:0 4px 16px rgba(251,191,36,.6),0 0 0 0 rgba(251,191,36,0)}
-}
-.buy-circle-btn .buy-price{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
-  font-size:9px;font-weight:900;color:#1a0a00;background:var(--gold);
-  padding:1px 6px;border-radius:8px;white-space:nowrap;
-  box-shadow:0 2px 6px rgba(0,0,0,.4);letter-spacing:.3px}
-.buy-circle-btn.unlocked{background:linear-gradient(135deg,var(--success),#059669);
-  border-color:rgba(255,255,255,.3);color:#fff;cursor:default;animation:none;
-  box-shadow:0 4px 14px rgba(16,185,129,.5)}
-.buy-circle-btn.unlocked .buy-price{display:none}
-.buy-circle-btn.unlocked:hover{transform:none;box-shadow:0 4px 14px rgba(16,185,129,.5)}
-
 .player-title{flex:1;min-width:0;font-size:14px;font-weight:800;color:#fff;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-shadow:0 2px 8px rgba(0,0,0,.8);transition:opacity .3s}
@@ -179,46 +135,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .ep-chip.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
   border-color:transparent;box-shadow:0 4px 16px rgba(255,45,85,.6)}
 
-/* Nút đổi tập phim (icon mũi tên xuống) - LUÔN BẤM ĐƯỢC */
-.change-ep-btn{display:inline-flex;align-items:center;gap:8px;
-  padding:10px 16px;border-radius:12px;border:none;cursor:pointer;
-  background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.15);color:#fff;
-  font-size:12.5px;font-weight:800;transition:all .2s;font-family:inherit;
-  margin-bottom:10px;letter-spacing:.2px}
-.change-ep-btn:hover{background:rgba(255,255,255,.25);transform:translateY(-1px)}
-.change-ep-btn:active{transform:scale(.96)}
-.change-ep-btn svg{width:16px;height:16px;flex-shrink:0}
-
-/* Khung thông báo mua phim */
-.buy-modal-bg{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.75);
-  backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;
-  padding:20px;animation:fadeIn .2s ease}
-.buy-modal-bg.show{display:flex}
-.buy-modal{width:100%;max-width:360px;
-  background:linear-gradient(180deg,var(--card) 0%,#101018 100%);
-  border-radius:24px;padding:26px 22px;text-align:center;
-  border:1px solid var(--border);
-  box-shadow:0 30px 80px rgba(0,0,0,.75);
-  animation:modalIn .3s cubic-bezier(.21,1.02,.73,1)}
-@keyframes modalIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
-.buy-modal .bm-icon{width:76px;height:76px;border-radius:22px;margin:0 auto 16px;
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 12px 30px rgba(251,191,36,.45);position:relative;overflow:hidden}
-.buy-modal .bm-icon::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%)}
-.buy-modal .bm-icon svg{width:40px;height:40px;color:#1a0a00;position:relative;z-index:1}
-.buy-modal h3{font-size:19px;font-weight:900;margin-bottom:8px;letter-spacing:-.3px}
-.buy-modal p{font-size:13.5px;color:var(--muted);line-height:1.5;margin-bottom:6px;font-weight:500}
-.buy-modal .bm-movie{font-weight:800;color:#fff}
-.buy-modal .bm-price{font-size:13px;color:var(--gold);font-weight:800;margin-bottom:16px}
-.buy-modal .bm-price b{font-size:16px}
-.buy-modal .bm-balance{font-size:12px;color:var(--muted);margin-bottom:18px;font-weight:600}
-.buy-modal .bm-balance b{color:var(--primary)}
-.buy-modal .bm-actions{display:flex;gap:10px}
-.buy-modal .bm-actions .btn{flex:1;padding:13px;font-size:14px}
-
+/* NAV */
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:100;
   background:rgba(13,13,22,.92);backdrop-filter:blur(24px);
   border-top:1px solid var(--border);display:flex;padding:10px 8px 14px;
@@ -233,6 +150,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   transform:translateX(-50%);width:36px;height:3px;border-radius:0 0 6px 6px;
   background:linear-gradient(90deg,var(--primary),var(--accent));
   box-shadow:0 2px 12px var(--primary)}
+
+/* AUTH */
 .auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;
   padding:20px;position:relative;z-index:1}
 .auth-box{width:100%;max-width:400px}
@@ -255,6 +174,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .auth-tab svg{width:15px;height:15px}
 .auth-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
   color:#fff;box-shadow:0 4px 12px rgba(255,45,85,.3)}
+
+/* PROFILE */
 .profile-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .avatar{width:68px;height:68px;border-radius:50%;flex-shrink:0;
   background:linear-gradient(135deg,var(--primary),var(--accent));
@@ -265,26 +186,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   border:2px solid rgba(255,255,255,.15)}
 .profile-name{font-size:19px;font-weight:900;letter-spacing:-.3px}
 .profile-since{font-size:12px;color:var(--muted);margin-top:2px;font-weight:600}
-
-/* ID BANG_XXXXX */
-.id-row{display:flex;align-items:center;gap:8px;margin-top:10px;
-  padding:10px 12px;border-radius:12px;
-  background:linear-gradient(135deg,rgba(255,45,85,.1),rgba(124,58,237,.1));
-  border:1px solid rgba(255,45,85,.25)}
-.id-label{font-size:10.5px;font-weight:800;color:var(--muted);
-  text-transform:uppercase;letter-spacing:1.2px;flex-shrink:0}
-.id-value{flex:1;font-size:13.5px;font-weight:900;color:#fff;
-  font-family:'SF Mono',Consolas,monospace;letter-spacing:1px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.id-copy{width:32px;height:32px;border-radius:9px;border:none;flex-shrink:0;
-  background:linear-gradient(135deg,var(--primary),var(--primary2));
-  color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 12px rgba(255,45,85,.4);transition:all .2s}
-.id-copy:hover{transform:scale(1.08)}
-.id-copy:active{transform:scale(.92)}
-.id-copy svg{width:16px;height:16px}
-.id-copy.copied{background:linear-gradient(135deg,var(--success),#059669)}
-
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .stat{background:linear-gradient(180deg,var(--card2) 0%,#181828 100%);
   padding:18px 14px;border-radius:16px;text-align:center;
@@ -296,6 +197,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .stat-label{font-size:10.5px;color:var(--muted);margin-top:4px;
   text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+
+/* REDEEM */
 .redeem-hero{background:linear-gradient(135deg,rgba(255,45,85,.14),rgba(124,58,237,.14));
   border:1px solid rgba(255,45,85,.28);padding:20px;border-radius:18px;
   text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
@@ -311,6 +214,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .redeem-hero .icon-mark svg{width:28px;height:28px;color:#1a0a00}
 .redeem-hero h3{font-size:16px;margin-bottom:4px;font-weight:800}
 .redeem-hero p{font-size:12.5px;color:var(--muted);font-weight:500}
+
 .hidden{display:none!important}
 .loading{text-align:center;padding:32px;color:var(--muted);font-size:14px;font-weight:500}
 .spinner{display:inline-block;width:20px;height:20px;
@@ -319,99 +223,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   animation:spin .8s linear infinite;margin-right:10px;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* HISTORY LIST */
-.history-list{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto}
-.history-list::-webkit-scrollbar{width:4px}
-.history-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
-.history-item{display:flex;align-items:center;gap:10px;padding:10px 12px;
-  background:var(--card2);border-radius:12px;border:1px solid var(--border);
-  transition:all .2s}
-.history-item:hover{border-color:rgba(255,45,85,.3);background:#22223a}
-.history-thumb{width:54px;height:32px;border-radius:6px;object-fit:cover;flex-shrink:0;background:#000}
-.history-info{flex:1;min-width:0}
-.history-name{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.history-meta{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
-.history-badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;
-  background:rgba(255,45,85,.15);color:var(--primary);flex-shrink:0}
-.history-badge.code{background:rgba(251,191,36,.15);color:var(--gold)}
-.empty-history{text-align:center;padding:24px 12px;color:var(--muted);font-size:13px;font-weight:500}
-.empty-history svg{width:40px;height:40px;margin-bottom:8px;opacity:.4}
-
-/* ===== AI FLOATING BUTTON ===== */
-.ai-fab{position:fixed;right:16px;bottom:96px;z-index:150;
-  width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
-  background:linear-gradient(135deg,var(--primary),var(--accent));
-  display:flex;align-items:center;justify-content:center;color:#fff;
-  box-shadow:0 10px 30px rgba(255,45,85,.55),0 0 0 0 rgba(255,45,85,.5);
-  animation:aiPulse 2.4s ease-out infinite;transition:transform .2s}
-.ai-fab:hover{transform:scale(1.08)}
-.ai-fab:active{transform:scale(.95)}
-.ai-fab svg{width:28px;height:28px}
-@keyframes aiPulse{
-  0%{box-shadow:0 10px 30px rgba(255,45,85,.55),0 0 0 0 rgba(255,45,85,.5)}
-  70%{box-shadow:0 10px 30px rgba(255,45,85,.55),0 0 0 16px rgba(255,45,85,0)}
-  100%{box-shadow:0 10px 30px rgba(255,45,85,.55),0 0 0 0 rgba(255,45,85,0)}
-}
-.ai-fab .ai-dot{position:absolute;top:2px;right:2px;width:12px;height:12px;
-  border-radius:50%;background:var(--success);border:2px solid #0b0b14}
-
-/* ===== AI CHAT PANEL ===== */
-.ai-chat{position:fixed;inset:0;z-index:160;display:none;
-  align-items:flex-end;justify-content:center;padding:0}
-.ai-chat.show{display:flex}
-.ai-chat-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
-.ai-chat-box{position:relative;width:100%;max-width:480px;height:62vh;max-height:520px;
-  background:linear-gradient(180deg,var(--card) 0%,#0e0e18 100%);
-  border:1px solid var(--border);border-bottom:none;
-  border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;
-  box-shadow:0 -20px 60px rgba(0,0,0,.6);animation:aiSlideUp .3s cubic-bezier(.21,1.02,.73,1)}
-@keyframes aiSlideUp{from{transform:translateY(100%)}to{transform:none}}
-.ai-chat-head{display:flex;align-items:center;gap:10px;padding:14px 16px;
-  border-bottom:1px solid var(--border);flex-shrink:0;
-  background:linear-gradient(135deg,rgba(255,45,85,.12),rgba(124,58,237,.12))}
-.ai-chat-avatar{width:38px;height:38px;border-radius:12px;flex-shrink:0;
-  background:linear-gradient(135deg,var(--primary),var(--accent));
-  display:flex;align-items:center;justify-content:center;color:#fff;
-  box-shadow:0 4px 12px rgba(255,45,85,.4)}
-.ai-chat-avatar svg{width:20px;height:20px}
-.ai-chat-info{flex:1;min-width:0}
-.ai-chat-name{font-size:14px;font-weight:800;letter-spacing:-.2px}
-.ai-chat-status{font-size:11px;color:var(--success);font-weight:700;display:flex;align-items:center;gap:4px}
-.ai-chat-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--success);animation:blink 1.5s infinite}
-@keyframes blink{50%{opacity:.3}}
-.ai-chat-close{width:34px;height:34px;border-radius:10px;border:none;background:rgba(255,255,255,.08);
-  color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.ai-chat-close:hover{background:rgba(255,45,85,.2);color:#fff}
-.ai-chat-close svg{width:18px;height:18px}
-.ai-chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.ai-chat-body::-webkit-scrollbar{width:4px}
-.ai-chat-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
-.ai-msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.45;
-  font-weight:500;word-wrap:break-word;white-space:pre-wrap;animation:msgIn .25s ease}
-@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.ai-msg.bot{background:var(--card2);border:1px solid var(--border);
-  border-bottom-left-radius:4px;align-self:flex-start;color:var(--text)}
-.ai-msg.user{background:linear-gradient(135deg,var(--primary),var(--primary2));
-  color:#fff;border-bottom-right-radius:4px;align-self:flex-end;
-  box-shadow:0 4px 12px rgba(255,45,85,.3)}
-
-/* Khung chat nhanh: chỉ có chip, không ô nhập */
-.ai-quick{padding:12px 14px 16px;border-top:1px solid var(--border);
-  flex-shrink:0;background:#0e0e18}
-.ai-quick-label{font-size:10.5px;font-weight:700;color:var(--muted);
-  text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px}
-.ai-quick-list{display:flex;flex-wrap:wrap;gap:8px}
-.ai-quick-chip{padding:9px 14px;border-radius:12px;
-  background:linear-gradient(135deg,rgba(255,45,85,.12),rgba(124,58,237,.12));
-  border:1px solid rgba(255,45,85,.28);color:#fff;
-  font-size:12.5px;font-weight:700;cursor:pointer;
-  transition:all .2s;display:flex;align-items:center;gap:6px}
-.ai-quick-chip:hover{background:linear-gradient(135deg,var(--primary),var(--primary2));
-  border-color:transparent;transform:translateY(-1px);
-  box-shadow:0 4px 14px rgba(255,45,85,.4)}
-.ai-quick-chip:active{transform:scale(.96)}
-.ai-quick-chip svg{width:14px;height:14px;flex-shrink:0}
-
+/* TOAST */
 .toast-container{position:fixed;top:16px;left:50%;transform:translateX(-50%);
   z-index:9999;display:flex;flex-direction:column;gap:10px;
   width:calc(100% - 32px);max-width:420px;pointer-events:none}
@@ -446,12 +258,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .toast.info{--toast-color:var(--info)}
 .toast.gift{--toast-color:var(--gold)}
 .toast.gift .toast-icon{background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(245,158,11,.25))}
+
+/* MODAL */
 .modal-bg{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
   display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
 .modal-bg.show{display:flex}
 .modal{width:100%;max-width:360px;background:linear-gradient(180deg,var(--card) 0%,#101018 100%);
   border-radius:22px;padding:24px;text-align:center;border:1px solid var(--border);
   box-shadow:0 30px 80px rgba(0,0,0,.7);animation:modalIn .3s cubic-bezier(.21,1.02,.73,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .modal-icon{width:60px;height:60px;border-radius:18px;margin:0 auto 16px;
   display:flex;align-items:center;justify-content:center;
   background:linear-gradient(135deg,rgba(255,45,85,.2),rgba(124,58,237,.2));color:var(--primary)}
@@ -460,12 +275,234 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .modal p{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.4}
 .modal-actions{display:flex;gap:10px}
 .modal-actions .btn{flex:1;padding:13px}
+
+/* BAN SCREEN */
+.ban-screen{position:fixed;inset:0;z-index:9997;display:none;
+  align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 50% 50%,#2a0a0f 0%,#08080f 70%);}
+.ban-screen.show{display:flex;animation:fadeIn .3s ease}
+.ban-box{width:100%;max-width:420px;text-align:center;
+  background:linear-gradient(180deg,#1a0a0f 0%,#0f0508 100%);
+  border:1px solid rgba(239,68,68,.4);border-radius:24px;padding:32px 24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 60px rgba(239,68,68,.15);
+  animation:banIn .5s cubic-bezier(.21,1.02,.73,1);}
+@keyframes banIn{from{opacity:0;transform:scale(.85) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.ban-icon{width:88px;height:88px;border-radius:24px;margin:0 auto 20px;
+  background:linear-gradient(135deg,#ef4444,#dc2626);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 32px rgba(239,68,68,.5);position:relative;
+  animation:banPulse 2s ease-in-out infinite;}
+@keyframes banPulse{0%,100%{box-shadow:0 12px 32px rgba(239,68,68,.5)}
+  50%{box-shadow:0 12px 48px rgba(239,68,68,.8)}}
+.ban-icon svg{width:48px;height:48px;color:#fff}
+.ban-title{font-size:24px;font-weight:900;margin-bottom:10px;
+  background:linear-gradient(135deg,#ef4444,#f87171);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.5px}
+.ban-subtitle{font-size:14px;color:#a0a0b0;line-height:1.5;margin-bottom:20px}
+.ban-reason-box{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);
+  border-radius:14px;padding:14px 16px;margin-bottom:20px;text-align:left}
+.ban-reason-label{font-size:11px;color:#f87171;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.ban-reason-text{font-size:14px;color:#fff;font-weight:600;line-height:1.4}
+.ban-info{font-size:12px;color:#707080;margin-bottom:20px;line-height:1.5}
+.ban-btn{padding:14px 24px;border:none;border-radius:14px;font-size:15px;
+  font-weight:800;cursor:pointer;background:var(--card2);color:#a0a0b0;
+  border:1px solid var(--border);transition:all .2s;width:100%}
+.ban-btn:hover{background:#25253a;color:#fff}
+
+/* POINT MODAL */
+.point-modal-bg{position:fixed;inset:0;z-index:9999;display:none;
+  align-items:center;justify-content:center;padding:20px;
+  background:rgba(0,0,0,.8);backdrop-filter:blur(12px);}
+.point-modal-bg.show{display:flex;animation:fadeIn .2s ease}
+.point-modal{width:100%;max-width:380px;text-align:center;
+  background:linear-gradient(180deg,var(--card) 0%,#101018 100%);
+  border:1px solid var(--border);border-radius:24px;padding:28px 24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.8);
+  animation:modalIn .35s cubic-bezier(.21,1.02,.73,1);}
+.point-icon{width:72px;height:72px;border-radius:20px;margin:0 auto 18px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 32px rgba(251,191,36,.5);}
+.point-icon svg{width:38px;height:38px;color:#1a0a00}
+.point-title{font-size:20px;font-weight:900;margin-bottom:8px;letter-spacing:-.3px}
+.point-text{font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.point-amount{font-size:32px;font-weight:900;margin:14px 0;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.point-balance{font-size:13px;color:var(--muted);margin-bottom:20px}
+.point-balance strong{color:#fff}
+.point-actions{display:flex;gap:10px}
+.point-actions .btn{flex:1;padding:13px}
+
+/* ============ CHAT FLOATING BUTTON ============ */
+.chat-fab{
+  position:fixed;top:16px;right:16px;z-index:150;
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 8px 24px rgba(255,45,85,.5);
+  transition:all .2s;color:#fff;
+  animation:fabPulse 2s ease-in-out infinite;
+}
+.chat-fab:hover{transform:scale(1.08);box-shadow:0 12px 32px rgba(255,45,85,.7)}
+.chat-fab:active{transform:scale(.95)}
+.chat-fab svg{width:24px;height:24px;pointer-events:none}
+@keyframes fabPulse{0%,100%{box-shadow:0 8px 24px rgba(255,45,85,.5)}
+  50%{box-shadow:0 8px 32px rgba(255,45,85,.8),0 0 0 8px rgba(255,45,85,.15)}}
+.chat-fab-badge{
+  position:absolute;top:-2px;right:-2px;
+  width:18px;height:18px;border-radius:50%;
+  background:#10b981;border:2px solid var(--bg);
+  font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  color:#fff;
+}
+.chat-fab-badge.hidden{display:none}
+
+/* ============ CHAT PANEL ============ */
+.chat-panel{
+  position:fixed;inset:0;z-index:160;display:none;
+  align-items:flex-end;justify-content:flex-end;
+  padding:16px;pointer-events:none;
+}
+.chat-panel.show{display:flex;pointer-events:auto}
+.chat-window{
+  width:100%;max-width:400px;height:min(80vh,600px);
+  background:linear-gradient(180deg,var(--card) 0%,#0a0a12 100%);
+  border-radius:22px;border:1px solid var(--border);
+  box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(124,58,237,.2);
+  display:flex;flex-direction:column;overflow:hidden;
+  animation:chatIn .3s cubic-bezier(.21,1.02,.73,1);
+}
+@keyframes chatIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.chat-head{
+  padding:14px 16px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(255,45,85,.15),rgba(124,58,237,.15));
+}
+.chat-head-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+}
+.chat-head-icon svg{width:18px;height:18px}
+.chat-head-title{flex:1;font-size:15px;font-weight:900;letter-spacing:-.2px}
+.chat-head-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:1px}
+.chat-close{
+  width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);
+  border:none;color:#fff;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;transition:all .2s;
+}
+.chat-close:hover{background:rgba(239,68,68,.6)}
+.chat-close svg{width:16px;height:16px}
+
+.chat-messages{
+  flex:1;overflow-y:auto;padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+  scroll-behavior:smooth;
+}
+.chat-messages::-webkit-scrollbar{width:6px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--card2);border-radius:3px}
+
+.chat-msg{display:flex;gap:8px;animation:msgIn .25s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chat-msg.me{flex-direction:row-reverse}
+.chat-msg-avatar{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--primary));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;color:#fff;
+}
+.chat-msg.me .chat-msg-avatar{background:linear-gradient(135deg,var(--primary),var(--primary2))}
+.chat-msg-body{max-width:75%;display:flex;flex-direction:column;gap:2px}
+.chat-msg.me .chat-msg-body{align-items:flex-end}
+.chat-msg-name{font-size:10px;font-weight:700;color:var(--muted);padding:0 6px}
+.chat-msg-text{
+  background:var(--card2);padding:8px 12px;border-radius:14px;
+  font-size:13px;line-height:1.4;word-wrap:break-word;color:#fff;
+  font-weight:500;
+}
+.chat-msg.me .chat-msg-text{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;
+}
+.chat-msg-time{font-size:9px;color:#606070;padding:0 6px}
+.chat-empty{text-align:center;color:var(--muted);font-size:13px;padding:40px 20px;font-weight:500}
+
+.chat-input-wrap{
+  padding:12px;display:flex;gap:8px;align-items:center;
+  border-top:1px solid var(--border);
+  background:rgba(0,0,0,.2);
+}
+.chat-input{
+  flex:1;padding:11px 14px;background:var(--card2);color:#fff;
+  border:1.5px solid var(--border);border-radius:22px;
+  font-size:13px;outline:none;font-family:inherit;
+}
+.chat-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,45,85,.15)}
+.chat-input::placeholder{color:#4a4a60}
+.chat-send{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  border:none;color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;box-shadow:0 4px 12px rgba(255,45,85,.4);
+}
+.chat-send:hover{transform:scale(1.08)}
+.chat-send:active{transform:scale(.95)}
+.chat-send:disabled{opacity:.5;cursor:not-allowed}
+.chat-send svg{width:18px;height:18px;pointer-events:none}
 </style>
 </head>
 <body>
 
+<!-- TOAST -->
 <div class="toast-container" id="toastContainer"></div>
 
+<!-- BAN SCREEN -->
+<div class="ban-screen" id="banScreen">
+  <div class="ban-box">
+    <div class="ban-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+      </svg>
+    </div>
+    <h1 class="ban-title">Tài Khoản Bị Khóa</h1>
+    <p class="ban-subtitle">Tài khoản của bạn đã bị ban khỏi hệ thống</p>
+    <div class="ban-reason-box">
+      <div class="ban-reason-label">Lý do</div>
+      <div class="ban-reason-text" id="banReasonText">Vi phạm quy định</div>
+    </div>
+    <p class="ban-info">Vui lòng liên hệ admin để được hỗ trợ mở khóa tài khoản.</p>
+    <button class="ban-btn" onclick="logout()">Đăng xuất</button>
+  </div>
+</div>
+
+<!-- POINT MODAL -->
+<div class="point-modal-bg" id="pointModalBg">
+  <div class="point-modal">
+    <div class="point-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
+        <line x1="12" y1="6" x2="12" y2="18"/>
+      </svg>
+    </div>
+    <h3 class="point-title">Xem Phim Mất Điểm</h3>
+    <p class="point-text">Mỗi lần xem phim sẽ trừ 100 điểm</p>
+    <div class="point-amount">-100 điểm</div>
+    <p class="point-balance">Số điểm hiện tại: <strong id="pointBalance">0</strong></p>
+    <div class="point-actions">
+      <button class="btn btn-ghost" onclick="closePointModal()">Hủy</button>
+      <button class="btn btn-gold" onclick="confirmWatch()">Xác nhận xem</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <div class="modal-icon" id="modalIcon"></div>
@@ -478,32 +515,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- Khung thông báo mua phim -->
-<div class="buy-modal-bg" id="buyModalBg">
-  <div class="buy-modal">
-    <div class="bm-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2"/>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-      </svg>
-    </div>
-    <h3>Mua phim vĩnh viễn</h3>
-    <p>Bạn có muốn mua <span class="bm-movie" id="bmMovieName">phim này</span> không?</p>
-    <p class="bm-price">Mua vĩnh viễn chỉ <b>100 điểm</b></p>
-    <p class="bm-balance">Số dư của bạn: <b id="bmBalance">0</b> điểm</p>
-    <div class="bm-actions">
-      <button class="btn btn-ghost" onclick="closeBuyModal()">Không</button>
-      <button class="btn btn-gold" id="bmBuyBtn" onclick="confirmBuyMovie()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-        <span id="bmBuyText">Mua ngay (100đ)</span>
-      </button>
-    </div>
-  </div>
-</div>
-
+<!-- PLAYER PAGE -->
 <div id="playerPage" class="player-page">
   <div class="player-topbar">
     <button class="back-btn" onclick="closePlayer()">
@@ -511,73 +523,18 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
         <polyline points="15 18 9 12 15 6"/>
       </svg>
     </button>
-    <!-- Nút tròn mua phim kế bên nút thoát -->
-    <button class="buy-circle-btn" id="buyCircleBtn" onclick="openBuyModal()" title="Mua phim vĩnh viễn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2"/>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-      </svg>
-      <span class="buy-price">100đ</span>
-    </button>
     <div class="player-title" id="playerTitle">Đang tải...</div>
   </div>
   <div class="player-iframe-wrap" id="playerIframeWrap">
     <iframe id="playerIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
   <div class="episode-bar" id="episodeBar">
-    <button class="change-ep-btn" onclick="toggleEpisodeBar()">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
-      </svg>
-      Đổi tập phim
-    </button>
     <div class="episode-bar-label">Chọn tập khác</div>
     <div class="episode-list" id="episodeList"></div>
   </div>
 </div>
 
-<!-- ===== AI CHAT PANEL ===== -->
-<div class="ai-chat" id="aiChat">
-  <div class="ai-chat-bg" onclick="closeAiChat()"></div>
-  <div class="ai-chat-box">
-    <div class="ai-chat-head">
-      <div class="ai-chat-avatar">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 8V4H8"/>
-          <rect width="16" height="12" x="4" y="8" rx="2"/>
-          <path d="M2 14h2"/><path d="M20 14h2"/>
-          <path d="M15 13v2"/><path d="M9 13v2"/>
-        </svg>
-      </div>
-      <div class="ai-chat-info">
-        <div class="ai-chat-name">Trợ lý AI KhoPhimVN</div>
-        <div class="ai-chat-status">Đang hoạt động</div>
-      </div>
-      <button class="ai-chat-close" onclick="closeAiChat()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-    </div>
-    <div class="ai-chat-body" id="aiChatBody"></div>
-    <div class="ai-quick">
-      <div class="ai-quick-label">Chọn câu hỏi nhanh</div>
-      <div class="ai-quick-list" id="aiQuickList"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== AI FLOATING BUTTON ===== -->
-<button class="ai-fab" id="aiFab" onclick="openAiChat()" title="Trợ lý AI">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 8V4H8"/>
-    <rect width="16" height="12" x="4" y="8" rx="2"/>
-    <path d="M2 14h2"/><path d="M20 14h2"/>
-    <path d="M15 13v2"/><path d="M9 13v2"/>
-  </svg>
-  <span class="ai-dot"></span>
-</button>
-
+<!-- AUTH SCREEN -->
 <div id="authScreen" class="auth-screen">
   <div class="auth-box">
     <div class="auth-logo-wrap">
@@ -646,6 +603,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
+<!-- APP -->
 <div id="appScreen" class="app hidden">
   <div class="brand">
     <div class="brand-mark">
@@ -661,33 +619,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       <div class="brand-sub">PHIM HAY MỖI NGÀY</div>
     </div>
   </div>
+
   <div id="tab-home" class="tab-content">
-    <div class="card">
-      <div class="card-head">
-        <div class="mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-        </div>
-        <h3>Tìm kiếm phim</h3>
-      </div>
-      <div class="search-wrap" style="margin-bottom:0">
-        <span class="lead">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-        </span>
-        <input id="homeSearchInput" placeholder="Nhập tên phim cần tìm..." oninput="onHomeSearch()">
-        <button class="search-clear" id="homeSearchClearBtn" onclick="clearHomeSearch()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <div id="homeSearchResults" style="margin-top:14px"></div>
-    </div>
     <div class="card">
       <div class="card-head">
         <div class="mark">
@@ -703,26 +636,17 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       <div id="moviesList"><div class="loading"><span class="spinner"></span>Đang tải phim...</div></div>
     </div>
   </div>
+
   <div id="tab-profile" class="tab-content hidden">
     <div class="card">
       <div class="profile-head">
         <div class="avatar" id="avatarLetter">?</div>
-        <div style="flex:1;min-width:0">
+        <div>
           <div class="profile-name" id="profileName">-</div>
           <div class="profile-since" id="profileSince">-</div>
         </div>
       </div>
-      <div class="id-row">
-        <span class="id-label">ID</span>
-        <span class="id-value" id="profileId">BANG_00000</span>
-        <button class="id-copy" id="copyIdBtn" onclick="copyProfileId()" title="Copy ID">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-        </button>
-      </div>
-      <div class="stat-grid" style="margin-top:16px">
+      <div class="stat-grid">
         <div class="stat">
           <div class="stat-value" id="statPoints">0</div>
           <div class="stat-label">Điểm</div>
@@ -741,57 +665,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
         Đăng xuất
       </button>
     </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="mark" style="background:linear-gradient(135deg,#10b981,#059669)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
-        </div>
-        <h3>Lịch sử xem phim</h3>
-        <span style="margin-left:auto;font-size:11px;color:var(--muted);font-weight:700" id="watchHistoryCount"></span>
-      </div>
-      <div class="history-list" id="watchHistoryList">
-        <div class="empty-history">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
-          <div>Chưa có lịch sử xem phim</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="mark" style="background:linear-gradient(135deg,#fbbf24,#f59e0b)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#1a0a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 12 20 22 4 22 4 12"/>
-            <rect x="2" y="7" width="20" height="5"/>
-            <line x1="12" y1="22" x2="12" y2="7"/>
-            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-          </svg>
-        </div>
-        <h3>Lịch sử nhập code</h3>
-        <span style="margin-left:auto;font-size:11px;color:var(--muted);font-weight:700" id="codeHistoryCount"></span>
-      </div>
-      <div class="history-list" id="codeHistoryList">
-        <div class="empty-history">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 12 20 22 4 22 4 12"/>
-            <rect x="2" y="7" width="20" height="5"/>
-            <line x1="12" y1="22" x2="12" y2="7"/>
-            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-          </svg>
-          <div>Chưa có lịch sử nhập code</div>
-        </div>
-      </div>
-    </div>
   </div>
+
   <div id="tab-code" class="tab-content hidden">
     <div class="redeem-hero">
       <div class="icon-mark">
@@ -837,6 +712,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       </button>
     </div>
   </div>
+
   <div class="nav">
     <div class="nav-item active" data-tab="home" onclick="switchPage('home')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -865,22 +741,75 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
+<!-- ============ CHAT FAB (NÚT TRÒN AI GÓC TRÊN PHẢI) ============ -->
+<button class="chat-fab" id="chatFab" onclick="openChat()" title="Chat cộng đồng">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+    <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/>
+    <path d="M8 6v8"/>
+  </svg>
+  <span class="chat-fab-badge hidden" id="chatBadge">0</span>
+</button>
+
+<!-- ============ CHAT PANEL ============ -->
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-window">
+    <div class="chat-head">
+      <div class="chat-head-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+          <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/>
+          <path d="M8 6v8"/>
+        </svg>
+      </div>
+      <div>
+        <div class="chat-head-title">Chat Cộng Đồng</div>
+        <div class="chat-head-sub">Toàn máy chủ</div>
+      </div>
+      <button class="chat-close" onclick="closeChat()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-empty">Đang tải tin nhắn...</div>
+    </div>
+
+    <div class="chat-input-wrap">
+      <input class="chat-input" id="chatInput" placeholder="Nhập tin nhắn..."
+        onkeydown="if(event.key==='Enter') sendChat()" maxlength="500">
+      <button class="chat-send" id="chatSend" onclick="sendChat()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
 <script>
 const API_URL = "https://btzydzeciutkcsoqzatn.supabase.co";
 const API_KEY = "sb_publishable_b4Lu2kGv6bwmJw1MQJ3e2w_2PWqWHvF";
 const sb = supabase.createClient(API_URL, API_KEY);
 
-const PERMANENT_UNLOCK_COST = 100;
+const WATCH_COST = 100;
 
 let currentUser = null;
 let authMode = 'login';
 let currentMovies = [];
 let currentMovieIndex = -1;
-let currentEpIndex = 0;
+let currentEpisodeIndex = 0;
+let pendingPlayer = null;
 let uiHidden = false;
 let uiTimer = null;
-let episodeBarCollapsed = false;
-let isUnlockedMovie = false;
+
+// Chat state
+let chatInterval = null;
+let chatLastCount = 0;
+let chatOpened = false;
 
 const TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -889,8 +818,6 @@ const TOAST_ICONS = {
   info:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
   gift:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'
 };
-
-function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function showToast(title, msg, type='info', duration=3500) {
   const c = document.getElementById('toastContainer');
@@ -921,63 +848,12 @@ function showModal(icon, title, msg, onConfirm) {
 function closeModal(){ document.getElementById('modalBg').classList.remove('show'); }
 document.getElementById('modalBg').addEventListener('click', e => { if(e.target.id==='modalBg') closeModal(); });
 
-// Khung thông báo mua phim
-function openBuyModal() {
-  const mv = currentMovies[currentMovieIndex];
-  if (!mv) return;
-  // Nếu phim đã mua rồi thì không mở
-  if (isUnlockedMovie) {
-    showToast('Đã mua rồi', 'Phim này đã được mở khóa vĩnh viễn', 'success', 2000);
-    return;
-  }
-  document.getElementById('bmMovieName').textContent = '"' + mv.name + '"';
-  document.getElementById('bmBalance').textContent = currentUser ? (currentUser.points || 0) : 0;
-  document.getElementById('buyModalBg').classList.add('show');
-}
-function closeBuyModal() {
-  document.getElementById('buyModalBg').classList.remove('show');
-}
-document.getElementById('buyModalBg').addEventListener('click', e => { if(e.target.id==='buyModalBg') closeBuyModal(); });
-
-async function confirmBuyMovie() {
-  const mv = currentMovies[currentMovieIndex];
-  if (!mv) return;
-  const btn = document.getElementById('bmBuyBtn');
-  const txt = document.getElementById('bmBuyText');
-  if (btn.disabled) return;
-
-  if (!currentUser) {
-    showToast('Chưa đăng nhập', 'Đăng nhập để mua phim', 'warning');
-    return;
-  }
-  const userPoints = currentUser.points || 0;
-  if (userPoints < PERMANENT_UNLOCK_COST) {
-    showToast('Không đủ điểm', `Cần ${PERMANENT_UNLOCK_COST} điểm. Bạn có ${userPoints} điểm.`, 'error', 4000);
-    return;
-  }
-
-  btn.disabled = true; txt.textContent = 'Đang xử lý...';
-  try {
-    const newPoints = userPoints - PERMANENT_UNLOCK_COST;
-    const { data: existing } = await sb.from('movie_unlocks')
-      .select('id').eq('user_id', currentUser.id).eq('movie_name', mv.name).maybeSingle();
-    if (!existing) {
-      const { error: e1 } = await sb.from('movie_unlocks').insert({ user_id: currentUser.id, movie_name: mv.name });
-      if (e1 && e1.code !== '23505') throw e1;
-    }
-    const { error: e2 } = await sb.from('users').update({ points: newPoints }).eq('id', currentUser.id);
-    if (e2) throw e2;
-    currentUser.points = newPoints;
-    showToast('Mua phim thành công!', `Đã mở khóa vĩnh viễn "${mv.name}" — -${PERMANENT_UNLOCK_COST} điểm`, 'gift', 4500);
-    await refreshUser();
-    isUnlockedMovie = true;
-    closeBuyModal();
-    updateBuyCircleUI(true);
-  } catch(e) {
-    showToast('Lỗi mua phim', e.message || String(e), 'error');
-  } finally {
-    btn.disabled = false; txt.textContent = 'Mua ngay (100đ)';
-  }
+function showBanScreen(user){
+  document.getElementById('banReasonText').textContent = user.ban_reason || 'Vi phạm quy định của hệ thống';
+  document.getElementById('banScreen').classList.add('show');
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appScreen').classList.add('hidden');
+  document.getElementById('chatFab').style.display = 'none';
 }
 
 function switchTab(mode){
@@ -1007,13 +883,12 @@ async function submitAuth(){
       const { data: newUser, error } = await sb.from('users').insert({ username, password, points: 0 }).select().single();
       if(error) throw error;
       currentUser = newUser; saveSession(newUser);
-      const bangId = 'BANG_' + String(newUser.id).replace(/-/g, '').substring(0, 5).toUpperCase();
-      localStorage.setItem('kpvn_bang_id_' + newUser.id, bangId);
       showToast('Đăng ký thành công', 'Chào mừng ' + username, 'success');
       setTimeout(enterApp, 700);
     } else {
       const { data: user } = await sb.from('users').select('*').eq('username', username).eq('password', password).maybeSingle();
       if(!user){ showToast('Đăng nhập thất bại', 'Sai tên hoặc mật khẩu', 'error'); return; }
+      if(user.banned){ showBanScreen(user); btn.disabled = false; txt.textContent = 'Đăng nhập'; return; }
       currentUser = user; saveSession(user);
       showToast('Đăng nhập thành công', 'Chào mừng trở lại, ' + username, 'success');
       setTimeout(enterApp, 700);
@@ -1032,98 +907,46 @@ function logout(){
   currentUser = null;
   document.getElementById('appScreen').classList.add('hidden');
   document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('banScreen').classList.remove('show');
+  document.getElementById('chatFab').style.display = 'flex';
+  closeChat();
   document.getElementById('authPass').value = '';
   document.getElementById('authConfirm').value = '';
   document.getElementById('authUser').value = '';
-  history.pushState(null, '', '#/');
   showToast('Đã đăng xuất', 'Hẹn gặp lại bạn', 'info');
 }
 
 async function enterApp(){
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appScreen').classList.remove('hidden');
+  document.getElementById('chatFab').style.display = 'flex';
   await refreshUser();
   await loadMovies();
-  const hash = location.hash.replace(/^#\/?/, '');
-  if (hash && !['home','profile','code'].includes(hash)) {
-    handleRoute();
-  } else {
-    switchPage('home', true);
-  }
+  switchPage('home');
+  // Bắt đầu load chat ngầm
+  loadChatMessages();
 }
 
 async function refreshUser(){
   if(!currentUser) return;
   const { data } = await sb.from('users').select('*').eq('id', currentUser.id).maybeSingle();
   if(data) currentUser = data;
+  if(currentUser.banned){ showBanScreen(currentUser); return; }
   document.getElementById('avatarLetter').textContent = currentUser.username[0].toUpperCase();
   document.getElementById('profileName').textContent = currentUser.username;
   document.getElementById('statPoints').textContent = currentUser.points || 0;
   const since = currentUser.created_at ? new Date(currentUser.created_at) : new Date();
   document.getElementById('profileSince').textContent = 'Thành viên từ ' + since.toLocaleDateString('vi-VN');
-
-  let bangId = localStorage.getItem('kpvn_bang_id_' + currentUser.id);
-  if (!bangId) {
-    bangId = 'BANG_' + String(currentUser.id).replace(/-/g, '').substring(0, 5).toUpperCase();
-    localStorage.setItem('kpvn_bang_id_' + currentUser.id, bangId);
-  }
-  document.getElementById('profileId').textContent = bangId;
-
   const { count } = await sb.from('code_redemptions').select('*', {count:'exact', head:true}).eq('user_id', currentUser.id);
   document.getElementById('statCodes').textContent = count || 0;
 }
 
-// ===== COPY ID =====
-function copyProfileId() {
-  const id = document.getElementById('profileId').textContent;
-  const btn = document.getElementById('copyIdBtn');
-  if (!id || id === 'BANG_00000') {
-    showToast('Chưa có ID', 'Đăng nhập để có ID', 'warning');
-    return;
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(id).then(() => {
-      btn.classList.add('copied');
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-      showToast('Đã copy ID', id, 'success', 2000);
-      setTimeout(() => {
-        btn.classList.remove('copied');
-        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-      }, 1800);
-    }).catch(() => fallbackCopy(id, btn));
-  } else {
-    fallbackCopy(id, btn);
-  }
-}
-function fallbackCopy(text, btn) {
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try {
-    document.execCommand('copy');
-    btn.classList.add('copied');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-    showToast('Đã copy ID', text, 'success', 2000);
-    setTimeout(() => {
-      btn.classList.remove('copied');
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-    }, 1800);
-  } catch(e) { showToast('Không copy được', 'Vui lòng copy thủ công', 'error'); }
-  document.body.removeChild(ta);
-}
-
-function switchPage(tab, fromRoute = false){
+function switchPage(tab){
   document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden'));
   document.getElementById('tab-'+tab).classList.remove('hidden');
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.tab===tab));
-  if(tab==='profile') { refreshUser(); renderWatchHistory(); renderCodeHistory(); }
+  if(tab==='profile') refreshUser();
   if(tab==='home') loadMovies();
-
-  if (!fromRoute && currentUser) {
-    if (tab === 'profile') history.pushState(null, '', '#/hoso_' + currentUser.username);
-    else if (tab === 'code') history.pushState(null, '', '#/code_' + currentUser.username);
-    else history.pushState(null, '', '#/');
-  }
 }
 
 async function loadMovies(){
@@ -1153,7 +976,7 @@ async function loadMovies(){
       const total = mv.episodes.length;
       const isSeries = total > 1 || first._ep;
       return `
-        <div class="movie" onclick="openPlayer(${idx})">
+        <div class="movie" onclick="openPointModal(${idx})">
           <div class="movie-head">
             <img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy">
             <div class="movie-info">
@@ -1173,285 +996,78 @@ async function loadMovies(){
   }
 }
 
-// ================= TÌM KIẾM PHIM TRONG HOME =================
-function onHomeSearch() {
-  const q = document.getElementById('homeSearchInput').value.trim().toLowerCase();
-  const clearBtn = document.getElementById('homeSearchClearBtn');
-  clearBtn.classList.toggle('show', q.length > 0);
-  const box = document.getElementById('homeSearchResults');
-  if (!q) { box.innerHTML = ''; return; }
-  const results = currentMovies.filter(mv => mv.name.toLowerCase().includes(q));
-  if (results.length === 0) {
-    box.innerHTML = '<div class="empty-history" style="padding:16px 12px"><div>Không tìm thấy phim nào</div></div>';
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function openPointModal(idx, epIndex = 0){
+  const mv = currentMovies[idx];
+  if(!mv) return;
+  const balance = currentUser.points || 0;
+  if(balance < WATCH_COST){
+    showToast('Không đủ điểm', `Bạn cần ${WATCH_COST} điểm để xem phim. Hãy nhập code quà tặng!`, 'error', 5000);
     return;
   }
-  box.innerHTML = results.slice(0, 20).map(mv => {
-    const idx = currentMovies.indexOf(mv);
-    const first = mv.episodes[0];
-    const total = mv.episodes.length;
-    return `
-      <div class="movie" onclick="openPlayer(${idx})" style="margin-bottom:10px">
-        <div class="movie-head">
-          <img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy">
-          <div class="movie-info">
-            <div class="movie-title">${esc(mv.name)}</div>
-            <div class="movie-meta">${total} tập</div>
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-}
-function clearHomeSearch() {
-  document.getElementById('homeSearchInput').value = '';
-  document.getElementById('homeSearchClearBtn').classList.remove('show');
-  document.getElementById('homeSearchResults').innerHTML = '';
+  pendingPlayer = { idx, epIndex };
+  document.getElementById('pointBalance').textContent = balance;
+  document.getElementById('pointModalBg').classList.add('show');
 }
 
-// ================= ROUTER =================
-function slugify(str) {
-  return String(str).toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd').replace(/Đ/g, 'D')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim().replace(/\s+/g, '-').replace(/-+/g, '-');
+function closePointModal(){
+  document.getElementById('pointModalBg').classList.remove('show');
+  pendingPlayer = null;
 }
 
-function handleRoute() {
-  const hash = location.hash.replace(/^#\/?/, '');
-  if (!currentUser) return;
-
-  if (hash.startsWith('hoso_')) {
-    switchPage('profile', true);
-    return;
-  }
-  if (hash.startsWith('code_')) {
-    switchPage('code', true);
-    return;
-  }
-  if (hash && !['home','profile','code',''].includes(hash)) {
-    const parts = hash.split('/');
-    const movieSlug = parts[0];
-    const epSlug = parts[1] || '';
-
-    const movieIdx = currentMovies.findIndex(m => slugify(m.name) === movieSlug);
-    if (movieIdx !== -1) {
-      const mv = currentMovies[movieIdx];
-      let epIndex = 0;
-      if (epSlug.startsWith('tap-')) {
-        const epNum = parseInt(epSlug.replace('tap-', ''));
-        const found = mv.episodes.findIndex(e => e._ep === epNum);
-        if (found !== -1) epIndex = found;
-      }
-      openPlayer(movieIdx, epIndex, true);
-      return;
-    }
-  }
-  switchPage('home', true);
-}
-
-window.addEventListener('hashchange', handleRoute);
-
-// ================= LỊCH SỬ XEM PHIM =================
-const WATCH_HISTORY_KEY = 'kpvn_watch_history';
-
-function loadWatchHistory() {
-  try { return JSON.parse(localStorage.getItem(WATCH_HISTORY_KEY)) || []; } catch { return []; }
-}
-function saveWatchHistory(list) {
-  localStorage.setItem(WATCH_HISTORY_KEY, JSON.stringify(list.slice(0, 50)));
-}
-function addWatchHistory(movieName, episode, thumbnail, youtubeId) {
-  const list = loadWatchHistory();
-  const filtered = list.filter(item => !(item.movieName === movieName && item.episode === episode));
-  filtered.unshift({ movieName, episode: episode || '', thumbnail: thumbnail || '', youtubeId: youtubeId || '', watchedAt: Date.now() });
-  saveWatchHistory(filtered);
-}
-
-function formatTimeAgo(ts) {
-  const diff = Date.now() - ts;
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return 'Vừa xong';
-  if (mins < 60) return mins + ' phút trước';
-  const hours = Math.floor(mins / 60);
-  if (hours < 24) return hours + ' giờ trước';
-  const days = Math.floor(hours / 24);
-  if (days < 30) return days + ' ngày trước';
-  return new Date(ts).toLocaleDateString('vi-VN');
-}
-
-function renderWatchHistory() {
-  const box = document.getElementById('watchHistoryList');
-  const countEl = document.getElementById('watchHistoryCount');
-  const list = loadWatchHistory();
-  countEl.textContent = list.length > 0 ? list.length + ' phim' : '';
-  if (list.length === 0) {
-    box.innerHTML = `<div class="empty-history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div>Chưa có lịch sử xem phim</div></div>`;
-    return;
-  }
-  box.innerHTML = list.map((item, idx) => `
-    <div class="history-item" onclick="replayFromHistory(${idx})">
-      <img class="history-thumb" src="${esc(item.thumbnail)}" alt=""
-        onerror="this.style.background='linear-gradient(135deg,#ff2d55,#7c3aed)';this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 54 32%22><rect width=%2254%22 height=%2232%22 fill=%22%23222%22/><polygon points=%2222,10 34,16 22,22%22 fill=%22%23fff%22/></svg>'">
-      <div class="history-info">
-        <div class="history-name">${esc(item.movieName)}${item.episode ? ' - ' + esc(item.episode) : ''}</div>
-        <div class="history-meta">${formatTimeAgo(item.watchedAt)}</div>
-      </div>
-      <span class="history-badge">Xem lại</span>
-    </div>
-  `).join('');
-}
-
-function replayFromHistory(idx) {
-  const list = loadWatchHistory();
-  const item = list[idx];
-  if (!item) return;
-  const movieIdx = currentMovies.findIndex(m => m.name === item.movieName);
-  if (movieIdx !== -1) {
-    const mv = currentMovies[movieIdx];
-    let epIndex = 0;
-    if (item.episode) {
-      const epNum = parseInt(item.episode.replace(/\D/g, ''));
-      if (!isNaN(epNum)) {
-        const found = mv.episodes.findIndex(e => e._ep === epNum);
-        if (found !== -1) epIndex = found;
-      }
-    }
-    openPlayer(movieIdx, epIndex);
-  } else if (item.youtubeId) {
-    document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0`;
-    document.getElementById('playerTitle').textContent = item.movieName + (item.episode ? ' - ' + item.episode : '');
-    document.getElementById('episodeList').innerHTML = '<div style="color:#aaa;font-size:12px">Không tìm thấy tập phim</div>';
-    document.getElementById('playerPage').classList.add('show');
-    document.body.style.overflow = 'hidden';
-  } else {
-    showToast('Không tìm thấy phim', 'Phim có thể đã bị xóa', 'warning');
-  }
-}
-
-// ================= LỊCH SỬ NHẬP CODE =================
-async function renderCodeHistory() {
-  const box = document.getElementById('codeHistoryList');
-  const countEl = document.getElementById('codeHistoryCount');
-  if (!currentUser) {
-    box.innerHTML = '<div class="empty-history"><div>Đăng nhập để xem lịch sử</div></div>';
-    return;
-  }
+async function confirmWatch(){
+  if(!pendingPlayer) return;
+  const { idx, epIndex } = pendingPlayer;
+  closePointModal();
   try {
-    const { data: redemptions, error } = await sb.from('code_redemptions').select('*').eq('user_id', currentUser.id).order('redeemed_at', { ascending: false }).limit(50);
-    if (error) throw error;
-    if (!redemptions || redemptions.length === 0) {
-      countEl.textContent = '';
-      box.innerHTML = `<div class="empty-history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><div>Chưa có lịch sử nhập code</div></div>`;
-      return;
-    }
-    countEl.textContent = redemptions.length + ' code';
-    const codes = redemptions.map(r => r.code);
-    const { data: gifts } = await sb.from('gift_codes').select('code, points').in('code', codes);
-    const pointsMap = {};
-    (gifts || []).forEach(g => { pointsMap[g.code] = g.points; });
-
-    box.innerHTML = redemptions.map(r => {
-      const pts = pointsMap[r.code] || 0;
-      const time = r.redeemed_at ? new Date(r.redeemed_at) : new Date();
-      return `
-        <div class="history-item" style="cursor:default">
-          <div style="width:54px;height:32px;border-radius:6px;flex-shrink:0;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:flex;align-items:center;justify-content:center;color:#1a0a00;font-weight:900;font-size:11px">CODE</div>
-          <div class="history-info">
-            <div class="history-name">${esc(r.code)}</div>
-            <div class="history-meta">${time.toLocaleString('vi-VN')}</div>
-          </div>
-          <span class="history-badge code">+${pts} điểm</span>
-        </div>`;
-    }).join('');
-  } catch(e) {
-    box.innerHTML = '<div class="empty-history"><div>Lỗi tải lịch sử: ' + esc(e.message) + '</div></div>';
-  }
+    const newPoints = (currentUser.points || 0) - WATCH_COST;
+    if(newPoints < 0){ showToast('Không đủ điểm', 'Số điểm không đủ để xem phim', 'error'); return; }
+    const { error } = await sb.from('users').update({ points: newPoints }).eq('id', currentUser.id);
+    if(error) throw error;
+    currentUser.points = newPoints;
+    document.getElementById('statPoints').textContent = newPoints;
+    showToast('Đã trừ ' + WATCH_COST + ' điểm', `Còn lại: ${newPoints} điểm`, 'warning', 3000);
+    openPlayer(idx, epIndex);
+  } catch(e){ showToast('Lỗi trừ điểm', e.message || String(e), 'error'); }
 }
 
-// ================= MUA PHIM VĨNH VIỄN =================
-async function isMoviePermanentlyUnlocked(movieName) {
-  if (!currentUser) return false;
-  const { data } = await sb.from('movie_unlocks')
-    .select('id').eq('user_id', currentUser.id).eq('movie_name', movieName).maybeSingle();
-  return !!data;
-}
-
-function updateBuyCircleUI(unlocked) {
-  const btn = document.getElementById('buyCircleBtn');
-  if (unlocked) {
-    btn.classList.add('unlocked');
-    btn.disabled = true;
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-    btn.title = 'Đã mua vĩnh viễn';
-  } else {
-    btn.classList.remove('unlocked');
-    btn.disabled = false;
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="buy-price">100đ</span>`;
-    btn.title = 'Mua phim vĩnh viễn';
-  }
-}
-
-// ===== ĐỔI TẬP PHIM =====
-function toggleEpisodeBar() {
-  episodeBarCollapsed = !episodeBarCollapsed;
-  const bar = document.getElementById('episodeBar');
-  if (episodeBarCollapsed) {
-    bar.classList.add('hidden-ui');
-    uiHidden = true;
-  } else {
-    bar.classList.remove('hidden-ui');
-    uiHidden = false;
-    resetUiTimer();
-  }
-}
-
-// ================= PLAYER =================
-async function openPlayer(idx, epIndex = 0, fromRoute = false) {
+function openPlayer(idx, epIndex = 0) {
   const mv = currentMovies[idx];
   if (!mv) return;
+  currentMovieIndex = idx;
+  currentEpisodeIndex = epIndex;
   const ep = mv.episodes[epIndex];
   if (!ep) return;
-
-  currentMovieIndex = idx;
-  currentEpIndex = epIndex;
-
-  document.getElementById('playerPage').classList.add('show');
-  document.body.style.overflow = 'hidden';
-  uiHidden = false;
-  episodeBarCollapsed = false;
-  document.getElementById('playerTitle').classList.remove('hidden-ui');
-  document.getElementById('episodeBar').classList.remove('hidden-ui');
-  resetUiTimer();
-
+  document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0`;
   const epLabel = ep._ep ? ` - Tập ${ep._ep}` : '';
   document.getElementById('playerTitle').textContent = mv.name + epLabel;
-
-  // Cập nhật danh sách tập
   const epList = document.getElementById('episodeList');
   if (mv.episodes.length > 1) {
     epList.innerHTML = mv.episodes.map((e, i) => `
-      <button class="ep-chip ${i === epIndex ? 'active' : ''}" onclick="openPlayer(${idx}, ${i})">
+      <button class="ep-chip ${i === epIndex ? 'active' : ''}" onclick="switchEpisode(${idx}, ${i})">
         ${e._ep ? 'Tập ' + e._ep : 'Xem'}
       </button>`).join('');
   } else {
     epList.innerHTML = '<div style="color:#aaa;font-size:12px">Phim lẻ - chỉ có 1 tập</div>';
   }
+  document.getElementById('playerPage').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  uiHidden = false;
+  document.getElementById('playerTitle').classList.remove('hidden-ui');
+  document.getElementById('episodeBar').classList.remove('hidden-ui');
+  resetUiTimer();
+}
 
-  // Kiểm tra đã mua chưa
-  const unlocked = await isMoviePermanentlyUnlocked(mv.name);
-  isUnlockedMovie = unlocked;
-  updateBuyCircleUI(unlocked);
-  document.getElementById('buyCircleBtn').classList.add('show');
-
-  // Phát video bình thường
-  document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0`;
-  addWatchHistory(mv.name, ep._ep ? 'Tập ' + ep._ep : '', ep.thumbnail || '', ep.youtube_id || '');
-
-  if (!fromRoute) {
-    let path = slugify(mv.name);
-    if (ep._ep) path += '/tap-' + ep._ep;
-    history.pushState(null, '', '#/' + path);
+function switchEpisode(idx, epIndex){
+  const balance = currentUser.points || 0;
+  if(balance < WATCH_COST){
+    showToast('Không đủ điểm', `Cần ${WATCH_COST} điểm để xem tập này`, 'error');
+    return;
   }
+  pendingPlayer = { idx, epIndex };
+  document.getElementById('pointBalance').textContent = balance;
+  document.getElementById('pointModalBg').classList.add('show');
 }
 
 function closePlayer() {
@@ -1460,16 +1076,8 @@ function closePlayer() {
   document.body.style.overflow = '';
   document.getElementById('playerTitle').classList.remove('hidden-ui');
   document.getElementById('episodeBar').classList.remove('hidden-ui');
-  document.getElementById('buyCircleBtn').classList.remove('show');
   uiHidden = false;
-  isUnlockedMovie = false;
   if (uiTimer) clearTimeout(uiTimer);
-
-  const hash = location.hash;
-  if (hash && !['#/','#/home','#/profile','#/code'].includes(hash) &&
-      !hash.startsWith('#/hoso_') && !hash.startsWith('#/code_')) {
-    history.pushState(null, '', '#/');
-  }
 }
 
 function resetUiTimer() {
@@ -1493,7 +1101,11 @@ document.getElementById('playerIframeWrap').addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && document.getElementById('playerPage').classList.contains('show')) closePlayer();
+  if (e.key === 'Escape') {
+    if (document.getElementById('playerPage').classList.contains('show')) closePlayer();
+    closePointModal();
+    if (document.getElementById('chatPanel').classList.contains('show')) closeChat();
+  }
 });
 
 async function redeemCode(){
@@ -1520,98 +1132,120 @@ async function redeemCode(){
     showToast('Nhận quà thành công!', `+${gift.points} điểm — Tổng: ${newPoints} điểm`, 'gift', 4500);
     input.value = '';
     refreshUser();
-    renderCodeHistory();
   } catch(e){ showToast('Không thể nhận quà', e.message || String(e), 'error'); }
   finally { btn.disabled = false; btnText.textContent = 'Nhận quà ngay'; }
 }
 
-// ================= AI CHAT =================
-const AI_QUICK_ANSWERS = [
-  { label: '🎬 Phim nào đang hot?', q: 'Phim nào đang hot?', a: () => {
-    if (!currentMovies || currentMovies.length === 0) return 'Hiện chưa có phim nào trong hệ thống. Bạn quay lại sau nhé! 🎬';
-    const top = currentMovies.slice(0, 5).map((m, i) => `${i+1}. ${m.name} (${m.episodes.length} tập)`).join('\n');
-    return `🔥 Phim đang được xem nhiều nhất:\n\n${top}\n\nBạn bấm vào phim để xem ngay nhé!`;
-  }},
-  { label: '🎁 Cách nhập code quà tặng?', q: 'Cách nhập code quà tặng?', a: () =>
-    '🎁 Cách nhập code quà tặng:\n\n1. Bấm vào tab "Code" ở thanh dưới cùng\n2. Nhập mã code (dạng BHXXXXXXXX)\n3. Bấm "Nhận quà ngay"\n\nĐiểm sẽ được cộng vào tài khoản của bạn ngay lập tức! ✨' },
-  { label: '🍿 Giới thiệu phim hay', q: 'Giới thiệu phim hay cho tôi', a: () => {
-    if (!currentMovies || currentMovies.length === 0) return 'Hiện chưa có phim nào. Bạn quay lại sau nhé! 🎬';
-    const shuffled = [...currentMovies].sort(() => Math.random() - 0.5).slice(0, 5);
-    const list = shuffled.map((m, i) => `${i+1}. ${m.name}`).join('\n');
-    return `🍿 Mình gợi ý bạn mấy phim hay:\n\n${list}\n\nBạn thử xem nhé, chúc bạn xem phim vui vẻ! 😊`;
-  }},
-  { label: '📺 Cách xem phim?', q: 'Làm sao để xem phim?', a: () =>
-    '📺 Cách xem phim rất đơn giản:\n\n1. Ở trang chính, bấm vào phim bạn muốn xem\n2. Phim sẽ tự phát\n3. Nếu là phim bộ, bấm "Đổi tập phim" để chọn tập\n4. Bấm nút vàng ổ khóa để mua phim vĩnh viễn (100 điểm)\n5. Bấm nút ← để quay lại\n\nChúc bạn xem phim vui vẻ! 🎬' },
-  { label: '🔍 Cách tìm phim?', q: 'Cách tìm phim?', a: () =>
-    '🔍 Cách tìm phim:\n\n1. Ở trang chính, có ô "Tìm kiếm phim" ở trên cùng\n2. Nhập tên phim bạn muốn tìm\n3. Kết quả sẽ hiện ra ngay bên dưới\n4. Bấm vào phim để xem\n\nRất nhanh và tiện lợi! 😊' },
-  { label: '👤 ID của tôi là gì?', q: 'ID của tôi là gì?', a: () => {
-    if (!currentUser) return 'Bạn chưa đăng nhập. Hãy đăng nhập để xem ID nhé!';
-    let bangId = localStorage.getItem('kpvn_bang_id_' + currentUser.id);
-    if (!bangId) bangId = 'BANG_' + String(currentUser.id).replace(/-/g, '').substring(0, 5).toUpperCase();
-    return `👤 ID của bạn là:\n\n${bangId}\n\nBạn có thể vào tab "Hồ sơ" để xem và copy ID nhé! 📋` ;
-  }},
-  { label: '🔒 Mua phim vĩnh viễn?', q: 'Mua phim vĩnh viễn như thế nào?', a: () =>
-    '🔒 Cách mua phim vĩnh viễn:\n\n1. Bấm vào phim bạn muốn xem\n2. Bấm nút tròn vàng (ổ khóa) kế bên nút thoát\n3. Hiện khung thông báo — bấm "Mua ngay (100đ)"\n4. Hệ thống trừ 100 điểm và mở khóa phim\n5. Phim đã mua xem mãi mãi\n\nLưu ý: Mỗi phim mua 1 lần là xem vĩnh viễn nhé! ✨' },
-  { label: '❓ Câu hỏi khác', q: 'Câu hỏi khác', a: () =>
-    '🤔 Bạn muốn hỏi gì thêm?\n\nMình có thể giúp bạn:\n• 🎬 Gợi ý phim hay\n• 📺 Hướng dẫn xem phim\n• 🎁 Cách nhập code\n• 🔍 Cách tìm phim\n• 👤 Xem ID\n• 🔒 Cách mua phim vĩnh viễn\n\nBạn chọn câu hỏi nhanh bên dưới nhé! 😊' }
-];
-
-function renderAiQuickList() {
-  const list = document.getElementById('aiQuickList');
-  list.innerHTML = AI_QUICK_ANSWERS.map((item, i) =>
-    `<button class="ai-quick-chip" onclick="askAiQuick(${i})">${item.label}</button>`
-  ).join('');
+// ==================== CHAT CỘNG ĐỒNG ====================
+function openChat(){
+  document.getElementById('chatPanel').classList.add('show');
+  chatOpened = true;
+  document.getElementById('chatBadge').classList.add('hidden');
+  loadChatMessages();
+  if(chatInterval) clearInterval(chatInterval);
+  chatInterval = setInterval(loadChatMessages, 3000);
+  setTimeout(() => document.getElementById('chatInput').focus(), 300);
 }
 
-function openAiChat() {
-  document.getElementById('aiChat').classList.add('show');
-  document.body.style.overflow = 'hidden';
-  if (aiMessages.length === 0) {
-    addAiMessage('bot', 'Xin chào! 👋 Mình là trợ lý AI của KhoPhimVN.\n\nBạn chọn câu hỏi nhanh bên dưới để mình trả lời ngay nhé! 😊');
+function closeChat(){
+  document.getElementById('chatPanel').classList.remove('show');
+  chatOpened = false;
+  if(chatInterval){ clearInterval(chatInterval); chatInterval = null; }
+}
+
+async function loadChatMessages(){
+  try {
+    const { data: msgs } = await sb.from('chat_messages').select('*')
+      .order('created_at', {ascending: true}).limit(100);
+
+    const box = document.getElementById('chatMessages');
+    if(!box) return;
+
+    if(chatOpened){
+      if(!msgs || msgs.length === 0){
+        box.innerHTML = '<div class="chat-empty">Chưa có tin nhắn nào. Hãy là người đầu tiên!</div>';
+        chatLastCount = 0;
+        return;
+      }
+      box.innerHTML = msgs.map(m => {
+        const isMe = currentUser && m.user_id === currentUser.id;
+        const time = new Date(m.created_at).toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'});
+        return `
+          <div class="chat-msg ${isMe ? 'me' : ''}">
+            <div class="chat-msg-avatar">${esc((m.username||'?')[0].toUpperCase())}</div>
+            <div class="chat-msg-body">
+              <div class="chat-msg-name">${esc(m.username || 'Ẩn danh')}</div>
+              <div class="chat-msg-text">${esc(m.message)}</div>
+              <div class="chat-msg-time">${time}</div>
+            </div>
+          </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+      chatLastCount = msgs.length;
+    } else {
+      if(msgs && msgs.length > chatLastCount && chatLastCount > 0 && currentUser){
+        const diff = msgs.length - chatLastCount;
+        const badge = document.getElementById('chatBadge');
+        badge.textContent = diff > 9 ? '9+' : diff;
+        badge.classList.remove('hidden');
+      }
+      chatLastCount = msgs ? msgs.length : 0;
+    }
+  } catch(e){ console.error('Chat load error:', e); }
+}
+
+async function sendChat(){
+  const input = document.getElementById('chatInput');
+  const btn = document.getElementById('chatSend');
+  const msg = input.value.trim();
+  if(!msg) return;
+  if(!currentUser) return showToast('Lỗi', 'Bạn chưa đăng nhập', 'error');
+  if(msg.length > 500) return showToast('Lỗi', 'Tin nhắn quá dài', 'warning');
+
+  btn.disabled = true;
+  try {
+    const { error } = await sb.from('chat_messages').insert({
+      user_id: currentUser.id,
+      username: currentUser.username,
+      message: msg,
+    });
+    if(error) throw error;
+    input.value = '';
+    await loadChatMessages();
+  } catch(e){
+    showToast('Lỗi gửi tin nhắn', e.message || String(e), 'error');
+  } finally {
+    btn.disabled = false;
+    input.focus();
   }
 }
 
-function closeAiChat() {
-  document.getElementById('aiChat').classList.remove('show');
-  document.body.style.overflow = '';
-}
+// Cập nhật badge chat ngầm khi đóng chat
+setInterval(() => {
+  if(currentUser && !chatOpened) loadChatMessages();
+}, 5000);
 
-let aiMessages = [];
+document.getElementById('chatPanel').addEventListener('click', e => {
+  if(e.target.id === 'chatPanel') closeChat();
+});
 
-function addAiMessage(role, text) {
-  const body = document.getElementById('aiChatBody');
-  const div = document.createElement('div');
-  div.className = `ai-msg ${role}`;
-  div.textContent = text;
-  body.appendChild(div);
-  body.scrollTop = body.scrollHeight;
-}
-
-function askAiQuick(idx) {
-  const item = AI_QUICK_ANSWERS[idx];
-  if (!item) return;
-  addAiMessage('user', item.q);
-  const answer = typeof item.a === 'function' ? item.a() : item.a;
-  setTimeout(() => {
-    addAiMessage('bot', answer);
-  }, 300);
-}
-
-// ================= INIT =================
+// ==================== INIT ====================
 (async function init(){
-  renderAiQuickList();
   const session = loadSession();
   if(session){
     const { data } = await sb.from('users').select('*').eq('id', session.id).maybeSingle();
-    if(data){ currentUser = data; enterApp(); }
-    else { logout(); }
+    if(data){
+      currentUser = data;
+      if(currentUser.banned){ showBanScreen(currentUser); return; }
+      enterApp();
+    } else { logout(); }
   }
 })();
 
 document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && !document.getElementById('authScreen').classList.contains('hidden')) submitAuth();
   if(e.key === 'Enter' && !document.getElementById('tab-code').classList.contains('hidden')) redeemCode();
-  if(e.key === 'Escape') { closeModal(); closeBuyModal(); if(document.getElementById('aiChat').classList.contains('show')) closeAiChat(); }
+  if(e.key === 'Escape') closeModal();
 });
 </script>
 </body>
