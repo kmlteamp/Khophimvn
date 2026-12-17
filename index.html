@@ -6,7 +6,6 @@
 <title>KHO PHIM VN</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff2d55'/><rect x='15' y='30' width='70' height='45' rx='6' fill='white'/><polygon points='40,42 62,52 40,62' fill='%23ff2d55'/></svg>">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://www.youtube.com/iframe_api"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -152,23 +151,49 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .ep-chip.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
   border-color:transparent;box-shadow:0 4px 16px rgba(255,45,85,.6)}
 
-/* AUTO NEXT */
-.auto-next-btn{display:inline-flex;align-items:center;gap:6px;
+/* Nút đổi tập phim - icon mũi tên xuống */
+.change-ep-btn{display:inline-flex;align-items:center;gap:6px;
   padding:8px 14px;border-radius:10px;border:none;cursor:pointer;
   background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
   border:1px solid rgba(255,255,255,.15);color:#fff;
-  font-size:12px;font-weight:700;transition:all .2s;font-family:inherit}
-.auto-next-btn:hover{background:rgba(255,255,255,.25);transform:translateY(-1px)}
-.auto-next-btn.locked{background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(245,158,11,.25));
-  border-color:rgba(251,191,36,.5);color:var(--gold)}
-.auto-next-btn.unlocked{background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(5,150,105,.25));
-  border-color:rgba(16,185,129,.5);color:var(--success)}
-.auto-next-btn.active{background:linear-gradient(135deg,var(--success),#059669);
-  border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(16,185,129,.5)}
-.auto-next-btn svg{width:15px;height:15px;flex-shrink:0}
-.auto-next-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.auto-next-info{font-size:11px;color:#fff;opacity:.75;font-weight:600;flex:1;min-width:120px}
-.auto-next-info b{color:var(--gold)}
+  font-size:12px;font-weight:700;transition:all .2s;font-family:inherit;
+  margin-bottom:10px}
+.change-ep-btn:hover{background:rgba(255,255,255,.25);transform:translateY(-1px)}
+.change-ep-btn:active{transform:scale(.96)}
+.change-ep-btn svg{width:15px;height:15px;flex-shrink:0}
+
+/* ===== LOCK OVERLAY (ổ khóa mua phim) ===== */
+.lock-overlay{position:absolute;inset:0;z-index:30;
+  background:rgba(0,0,0,.82);backdrop-filter:blur(10px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;text-align:center;animation:fadeIn .25s ease}
+.lock-overlay.show{display:flex}
+.lock-icon{width:74px;height:74px;border-radius:22px;margin-bottom:16px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px rgba(251,191,36,.45);position:relative;overflow:hidden}
+.lock-icon::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%)}
+.lock-icon svg{width:38px;height:38px;color:#1a0a00;position:relative;z-index:1}
+.lock-title{font-size:17px;font-weight:900;color:#fff;margin-bottom:6px;letter-spacing:-.2px}
+.lock-desc{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.4;max-width:280px}
+.lock-desc b{color:var(--gold);font-weight:800}
+.lock-buy-btn{padding:13px 26px;border:none;border-radius:14px;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a0a00;
+  font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px;
+  box-shadow:0 10px 26px rgba(251,191,36,.45);transition:all .2s;font-family:inherit}
+.lock-buy-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(251,191,36,.55)}
+.lock-buy-btn:active{transform:scale(.96)}
+.lock-buy-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.lock-buy-btn svg{width:18px;height:18px}
+.lock-back-btn{margin-top:12px;padding:9px 20px;border-radius:12px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.lock-back-btn:hover{background:rgba(255,255,255,.2)}
+
+/* Điểm còn lại trong lock */
+.lock-balance{font-size:11.5px;color:var(--muted);margin-bottom:14px;font-weight:600}
+.lock-balance b{color:var(--primary)}
 
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:100;
   background:rgba(13,13,22,.92);backdrop-filter:blur(24px);
@@ -441,9 +466,34 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
   <div class="player-iframe-wrap" id="playerIframeWrap">
     <iframe id="playerIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <!-- Ổ KHÓA MUA PHIM VĨNH VIỄN -->
+    <div class="lock-overlay" id="lockOverlay">
+      <div class="lock-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <div class="lock-title">Phim chưa được mở khóa</div>
+      <div class="lock-desc">Mua vĩnh viễn phim này để xem không giới hạn các tập. Chỉ <b>100 điểm</b> một lần!</div>
+      <div class="lock-balance">Số dư của bạn: <b id="lockBalancePoints">0</b> điểm</div>
+      <button class="lock-buy-btn" id="lockBuyBtn" onclick="buyMoviePermanent()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span id="lockBuyText">Mua vĩnh viễn (100 điểm)</span>
+      </button>
+      <button class="lock-back-btn" onclick="closePlayer()">Quay lại</button>
+    </div>
   </div>
   <div class="episode-bar" id="episodeBar">
-    <div class="auto-next-row" id="autoNextRow"></div>
+    <button class="change-ep-btn" onclick="toggleEpisodeBar()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+      </svg>
+      Đổi tập phim
+    </button>
     <div class="episode-bar-label">Chọn tập khác</div>
     <div class="episode-list" id="episodeList"></div>
   </div>
@@ -783,23 +833,17 @@ const API_URL = "https://btzydzeciutkcsoqzatn.supabase.co";
 const API_KEY = "sb_publishable_b4Lu2kGv6bwmJw1MQJ3e2w_2PWqWHvF";
 const sb = supabase.createClient(API_URL, API_KEY);
 
-const POINTS_PER_WATCH = 60;
-const AUTO_UNLOCK_COST = 400;
+const PERMANENT_UNLOCK_COST = 100;
 
 let currentUser = null;
 let authMode = 'login';
 let currentMovies = [];
 let currentMovieIndex = -1;
+let currentEpIndex = 0;
 let uiHidden = false;
 let uiTimer = null;
-
-// YouTube IFrame API player instance
-let ytPlayer = null;
-let ytPlayerReady = false;
-let ytCurrentVideoId = null;
-let autoNextEnabled = false;
-let currentEpIndex = 0;
-let episodeCheckTimer = null;
+let episodeBarCollapsed = false;
+let isLockedMovie = false; // true khi phim chưa mua -> hiện ổ khóa
 
 const TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -931,6 +975,10 @@ async function refreshUser(){
 
   const { count } = await sb.from('code_redemptions').select('*', {count:'exact', head:true}).eq('user_id', currentUser.id);
   document.getElementById('statCodes').textContent = count || 0;
+
+  // Cập nhật số dư trong lock overlay nếu đang mở
+  const lockBal = document.getElementById('lockBalancePoints');
+  if (lockBal) lockBal.textContent = currentUser.points || 0;
 }
 
 // ===== COPY ID =====
@@ -1228,68 +1276,63 @@ async function renderCodeHistory() {
   }
 }
 
-// ================= AUTO NEXT - POINTS =================
-async function unlockAutoNext(movieName) {
-  if (!currentUser) {
-    showToast('Chưa đăng nhập', 'Đăng nhập để mở khóa auto qua tập', 'warning');
-    return false;
-  }
-  const { data: existing } = await sb.from('movie_unlocks')
-    .select('id').eq('user_id', currentUser.id).eq('movie_name', movieName).maybeSingle();
-  if (existing) return true; // đã mở khóa
-
-  const userPoints = currentUser.points || 0;
-  if (userPoints < AUTO_UNLOCK_COST) {
-    showToast('Không đủ điểm', `Cần ${AUTO_UNLOCK_COST} điểm để mở khóa auto qua tập. Bạn có ${userPoints} điểm.`, 'error', 4000);
-    return false;
-  }
-
-  const newPoints = userPoints - AUTO_UNLOCK_COST;
-  const { error: e1 } = await sb.from('movie_unlocks').insert({ user_id: currentUser.id, movie_name: movieName });
-  if (e1) {
-    if (e1.code === '23505') { // đã tồn tại do race condition
-      return true;
-    }
-    showToast('Lỗi mở khóa', e1.message, 'error');
-    return false;
-  }
-  const { error: e2 } = await sb.from('users').update({ points: newPoints }).eq('id', currentUser.id);
-  if (e2) {
-    // rollback
-    await sb.from('movie_unlocks').delete().eq('user_id', currentUser.id).eq('movie_name', movieName);
-    showToast('Lỗi trừ điểm', e2.message, 'error');
-    return false;
-  }
-  currentUser.points = newPoints;
-  showToast('Đã mở khóa auto qua tập!', `-${AUTO_UNLOCK_COST} điểm — Còn ${newPoints} điểm`, 'gift', 4000);
-  refreshUser();
-  return true;
-}
-
-async function isAutoUnlocked(movieName) {
+// ================= MUA PHIM VĨNH VIỄN =================
+async function isMoviePermanentlyUnlocked(movieName) {
   if (!currentUser) return false;
   const { data } = await sb.from('movie_unlocks')
     .select('id').eq('user_id', currentUser.id).eq('movie_name', movieName).maybeSingle();
   return !!data;
 }
 
-async function deductWatchPoints() {
-  if (!currentUser) return true;
-  const current = currentUser.points || 0;
-  if (current < POINTS_PER_WATCH) {
-    showToast('Không đủ điểm', `Cần ${POINTS_PER_WATCH} điểm để xem phim. Bạn có ${current} điểm.`, 'error', 4000);
-    return false;
+async function buyMoviePermanent() {
+  const mv = currentMovies[currentMovieIndex];
+  if (!mv) return;
+  const btn = document.getElementById('lockBuyBtn');
+  const txt = document.getElementById('lockBuyText');
+  if (btn.disabled) return;
+
+  if (!currentUser) {
+    showToast('Chưa đăng nhập', 'Đăng nhập để mua phim', 'warning');
+    return;
   }
-  const newPoints = current - POINTS_PER_WATCH;
-  const { error } = await sb.from('users').update({ points: newPoints }).eq('id', currentUser.id);
-  if (error) {
-    showToast('Lỗi trừ điểm', error.message, 'error');
-    return false;
+  const userPoints = currentUser.points || 0;
+  if (userPoints < PERMANENT_UNLOCK_COST) {
+    showToast('Không đủ điểm', `Cần ${PERMANENT_UNLOCK_COST} điểm để mua phim. Bạn có ${userPoints} điểm.`, 'error', 4000);
+    return;
   }
-  currentUser.points = newPoints;
-  showToast('Đã xem phim', `-${POINTS_PER_WATCH} điểm — Còn ${newPoints} điểm`, 'info', 2500);
-  refreshUser();
-  return true;
+
+  btn.disabled = true; txt.textContent = 'Đang xử lý...';
+  try {
+    const newPoints = userPoints - PERMANENT_UNLOCK_COST;
+    // Kiểm tra đã tồn tại chưa (tránh trùng)
+    const { data: existing } = await sb.from('movie_unlocks')
+      .select('id').eq('user_id', currentUser.id).eq('movie_name', mv.name).maybeSingle();
+    if (!existing) {
+      const { error: e1 } = await sb.from('movie_unlocks').insert({ user_id: currentUser.id, movie_name: mv.name });
+      if (e1) {
+        // Nếu lỗi unique (đã tồn tại) thì bỏ qua
+        if (e1.code !== '23505') throw e1;
+      }
+    }
+    const { error: e2 } = await sb.from('users').update({ points: newPoints }).eq('id', currentUser.id);
+    if (e2) throw e2;
+    currentUser.points = newPoints;
+    showToast('Mua phim thành công!', `Đã mở khóa vĩnh viễn "${mv.name}" — -${PERMANENT_UNLOCK_COST} điểm`, 'gift', 4500);
+    await refreshUser();
+
+    // Mở khóa và phát video
+    isLockedMovie = false;
+    document.getElementById('lockOverlay').classList.remove('show');
+    const ep = mv.episodes[currentEpIndex] || mv.episodes[0];
+    if (ep) {
+      document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0`;
+      addWatchHistory(mv.name, ep._ep ? 'Tập ' + ep._ep : '', ep.thumbnail || '', ep.youtube_id || '');
+    }
+  } catch(e) {
+    showToast('Lỗi mua phim', e.message || String(e), 'error');
+  } finally {
+    btn.disabled = false; txt.textContent = 'Mua vĩnh viễn (100 điểm)';
+  }
 }
 
 // ================= PLAYER =================
@@ -1299,20 +1342,25 @@ async function openPlayer(idx, epIndex = 0, fromRoute = false) {
   const ep = mv.episodes[epIndex];
   if (!ep) return;
 
-  // Trừ điểm mỗi lần xem (trừ trước khi phát)
-  const ok = await deductWatchPoints();
-  if (!ok) return;
-
   currentMovieIndex = idx;
   currentEpIndex = epIndex;
 
-  document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0&enablejsapi=1`;
+  document.getElementById('playerPage').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  uiHidden = false;
+  episodeBarCollapsed = false;
+  document.getElementById('playerTitle').classList.remove('hidden-ui');
+  document.getElementById('episodeBar').classList.remove('hidden-ui');
+  resetUiTimer();
+
+  // Kiểm tra xem đã mua phim chưa
+  const unlocked = await isMoviePermanentlyUnlocked(mv.name);
+  isLockedMovie = !unlocked;
+
   const epLabel = ep._ep ? ` - Tập ${ep._ep}` : '';
   document.getElementById('playerTitle').textContent = mv.name + epLabel;
 
-  // Auto next UI
-  await renderAutoNextUI(mv, epIndex);
-
+  // Cập nhật danh sách tập
   const epList = document.getElementById('episodeList');
   if (mv.episodes.length > 1) {
     epList.innerHTML = mv.episodes.map((e, i) => `
@@ -1323,180 +1371,48 @@ async function openPlayer(idx, epIndex = 0, fromRoute = false) {
     epList.innerHTML = '<div style="color:#aaa;font-size:12px">Phim lẻ - chỉ có 1 tập</div>';
   }
 
-  document.getElementById('playerPage').classList.add('show');
-  document.body.style.overflow = 'hidden';
-  uiHidden = false;
-  document.getElementById('playerTitle').classList.remove('hidden-ui');
-  document.getElementById('episodeBar').classList.remove('hidden-ui');
-  resetUiTimer();
-
-  addWatchHistory(mv.name, ep._ep ? 'Tập ' + ep._ep : '', ep.thumbnail || '', ep.youtube_id || '');
+  if (isLockedMovie) {
+    // Hiện ổ khóa, không phát video
+    document.getElementById('playerIframe').src = '';
+    document.getElementById('lockOverlay').classList.add('show');
+    document.getElementById('lockBalancePoints').textContent = currentUser ? (currentUser.points || 0) : 0;
+  } else {
+    // Đã mua -> phát video
+    document.getElementById('lockOverlay').classList.remove('show');
+    document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0`;
+    addWatchHistory(mv.name, ep._ep ? 'Tập ' + ep._ep : '', ep.thumbnail || '', ep.youtube_id || '');
+  }
 
   if (!fromRoute) {
     let path = slugify(mv.name);
     if (ep._ep) path += '/tap-' + ep._ep;
     history.pushState(null, '', '#/' + path);
   }
-
-  // Khởi tạo YouTube player
-  setupYouTubePlayer(ep.youtube_id);
 }
 
-async function renderAutoNextUI(mv, epIndex) {
-  const row = document.getElementById('autoNextRow');
-  const isSeries = mv.episodes.length > 1;
-  if (!isSeries) {
-    row.innerHTML = '';
-    return;
-  }
-  const unlocked = await isAutoUnlocked(mv.name);
-  autoNextEnabled = unlocked && (localStorage.getItem('kpvn_auto_next') === '1');
-  const lastEp = epIndex >= mv.episodes.length - 1;
-
-  let btnClass = 'auto-next-btn';
-  let btnText = '';
-  let btnDisabled = false;
-
-  if (lastEp) {
-    row.innerHTML = `<div class="auto-next-info">Đang xem tập cuối • Tự động chuyển tập ${autoNextEnabled ? 'đã bật' : 'đang tắt'}</div>`;
-    return;
-  }
-
-  if (!unlocked) {
-    btnClass += ' locked';
-    btnText = `🔒 Bật auto qua tập (${AUTO_UNLOCK_COST} điểm)`;
+// ===== ĐỔI TẬP PHIM =====
+function toggleEpisodeBar() {
+  episodeBarCollapsed = !episodeBarCollapsed;
+  const bar = document.getElementById('episodeBar');
+  if (episodeBarCollapsed) {
+    bar.classList.add('hidden-ui');
+    uiHidden = true;
   } else {
-    btnClass += autoNextEnabled ? ' active' : ' unlocked';
-    btnText = autoNextEnabled ? '✅ Đang bật auto qua tập' : '▶️ Bật auto qua tập';
+    bar.classList.remove('hidden-ui');
+    uiHidden = false;
+    resetUiTimer();
   }
-
-  row.innerHTML = `
-    <button class="${btnClass}" id="autoNextBtn" onclick="toggleAutoNext()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="5 4 15 12 5 20 5 4"/>
-        <line x1="19" y1="5" x2="19" y2="19"/>
-      </svg>
-      ${btnText}
-    </button>
-    <div class="auto-next-info">Mỗi lần xem tốn <b>${POINTS_PER_WATCH} điểm</b></div>
-  `;
-}
-
-async function toggleAutoNext() {
-  const mv = currentMovies[currentMovieIndex];
-  if (!mv) return;
-
-  const unlocked = await isAutoUnlocked(mv.name);
-  if (!unlocked) {
-    const confirmed = await new Promise(resolve => {
-      showModal(
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-        'Mở khóa auto qua tập',
-        `Phim "${mv.name}" sẽ được mở khóa tự động chuyển tập. Chi phí: ${AUTO_UNLOCK_COST} điểm. Bạn có ${currentUser.points || 0} điểm.`,
-        () => resolve(true)
-      );
-      // Nếu đóng modal bằng nút Hủy hoặc click nền
-      const obs = new MutationObserver(() => {
-        if (!document.getElementById('modalBg').classList.contains('show')) {
-          obs.disconnect();
-          resolve(false);
-        }
-      });
-      obs.observe(document.getElementById('modalBg'), { attributes: true });
-    });
-    if (!confirmed) return;
-    const ok = await unlockAutoNext(mv.name);
-    if (!ok) return;
-    localStorage.setItem('kpvn_auto_next', '1');
-    autoNextEnabled = true;
-  } else {
-    autoNextEnabled = !autoNextEnabled;
-    localStorage.setItem('kpvn_auto_next', autoNextEnabled ? '1' : '0');
-  }
-  await renderAutoNextUI(mv, currentEpIndex);
-}
-
-// ===== YOUTUBE IFRAME API =====
-function setupYouTubePlayer(videoId) {
-  ytCurrentVideoId = videoId;
-  ytPlayerReady = false;
-
-  if (ytPlayer && ytPlayer.loadVideoById) {
-    try {
-      ytPlayer.loadVideoById({ videoId });
-      ytPlayerReady = true;
-      startEndCheck();
-    } catch(e) {}
-  }
-  // Nếu chưa có player, tạo mới sau khi API sẵn sàng
-  if (!ytPlayer) {
-    window.onYouTubeIframeAPIReady = () => {
-      if (ytPlayer) return;
-      ytPlayer = new YT.Player('playerIframe', {
-        events: {
-          onReady: () => {
-            ytPlayerReady = true;
-            if (ytCurrentVideoId) ytPlayer.loadVideoById({ videoId: ytCurrentVideoId });
-            startEndCheck();
-          },
-          onStateChange: (ev) => {
-            if (ev.data === YT.PlayerState.ENDED) {
-              handleVideoEnded();
-            }
-          }
-        }
-      });
-    };
-    // Nếu API đã sẵn sàng nhưng chưa tạo player
-    if (window.YT && window.YT.Player) {
-      window.onYouTubeIframeAPIReady();
-    }
-  }
-}
-
-function startEndCheck() {
-  if (episodeCheckTimer) clearInterval(episodeCheckTimer);
-  // Dự phòng: kiểm tra thời gian để tự chuyển tập nếu sự kiện ENDED không bắn (trường hợp iframe bị reload)
-  episodeCheckTimer = setInterval(() => {
-    if (!ytPlayer || !ytPlayerReady || !ytPlayer.getDuration) return;
-    try {
-      const dur = ytPlayer.getDuration();
-      const cur = ytPlayer.getCurrentTime();
-      if (dur > 0 && cur >= dur - 0.5) {
-        handleVideoEnded();
-      }
-    } catch(e) {}
-  }, 2000);
-}
-
-let lastEndedVideoId = null;
-function handleVideoEnded() {
-  if (!autoNextEnabled) return;
-  const mv = currentMovies[currentMovieIndex];
-  if (!mv) return;
-  const curVideoId = ytCurrentVideoId;
-  if (lastEndedVideoId === curVideoId) return; // tránh gọi nhiều lần
-  lastEndedVideoId = curVideoId;
-
-  const nextIdx = currentEpIndex + 1;
-  if (nextIdx >= mv.episodes.length) {
-    showToast('Hết tập', 'Đã hết các tập phim', 'info');
-    return;
-  }
-  showToast('Tự động chuyển tập', `Đang chuyển sang tập tiếp theo...`, 'success', 2000);
-  openPlayer(currentMovieIndex, nextIdx);
 }
 
 function closePlayer() {
   document.getElementById('playerPage').classList.remove('show');
-  if (episodeCheckTimer) { clearInterval(episodeCheckTimer); episodeCheckTimer = null; }
-  ytPlayerReady = false;
-  try { if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo(); } catch(e) {}
   document.getElementById('playerIframe').src = '';
   document.body.style.overflow = '';
+  document.getElementById('lockOverlay').classList.remove('show');
   document.getElementById('playerTitle').classList.remove('hidden-ui');
   document.getElementById('episodeBar').classList.remove('hidden-ui');
   uiHidden = false;
+  isLockedMovie = false;
   if (uiTimer) clearTimeout(uiTimer);
 
   const hash = location.hash;
@@ -1517,7 +1433,9 @@ function resetUiTimer() {
   }, 4000);
 }
 
-document.getElementById('playerIframeWrap').addEventListener('click', () => {
+document.getElementById('playerIframeWrap').addEventListener('click', (e) => {
+  // Không toggle UI nếu đang hiện ổ khóa
+  if (isLockedMovie) return;
   if (uiHidden) {
     document.getElementById('playerTitle').classList.remove('hidden-ui');
     document.getElementById('episodeBar').classList.remove('hidden-ui');
@@ -1559,7 +1477,7 @@ async function redeemCode(){
   finally { btn.disabled = false; btnText.textContent = 'Nhận quà ngay'; }
 }
 
-// ================= AI CHAT (KHÔNG API - TRẢ LỜI NHANH BẰNG KỊCH BẢN) =================
+// ================= AI CHAT =================
 const AI_QUICK_ANSWERS = [
   { label: '🎬 Phim nào đang hot?', q: 'Phim nào đang hot?', a: () => {
     if (!currentMovies || currentMovies.length === 0) return 'Hiện chưa có phim nào trong hệ thống. Bạn quay lại sau nhé! 🎬';
@@ -1575,7 +1493,7 @@ const AI_QUICK_ANSWERS = [
     return `🍿 Mình gợi ý bạn mấy phim hay:\n\n${list}\n\nBạn thử xem nhé, chúc bạn xem phim vui vẻ! 😊`;
   }},
   { label: '📺 Cách xem phim?', q: 'Làm sao để xem phim?', a: () =>
-    '📺 Cách xem phim rất đơn giản:\n\n1. Ở trang chính, bấm vào phim bạn muốn xem\n2. Phim sẽ tự phát\n3. Nếu là phim bộ, bấm vào các tập ở thanh dưới để chuyển tập\n4. Bấm nút ← để quay lại\n\nChúc bạn xem phim vui vẻ! 🎬' },
+    '📺 Cách xem phim rất đơn giản:\n\n1. Ở trang chính, bấm vào phim bạn muốn xem\n2. Nếu phim chưa mua, bấm "Mua vĩnh viễn (100 điểm)" để mở khóa\n3. Sau khi mua, phim sẽ phát và bạn xem được tất cả các tập\n4. Bấm nút "Đổi tập phim" để chọn tập khác\n\nChúc bạn xem phim vui vẻ! 🎬' },
   { label: '🔍 Cách tìm phim?', q: 'Cách tìm phim?', a: () =>
     '🔍 Cách tìm phim:\n\n1. Ở trang chính, có ô "Tìm kiếm phim" ở trên cùng\n2. Nhập tên phim bạn muốn tìm\n3. Kết quả sẽ hiện ra ngay bên dưới\n4. Bấm vào phim để xem\n\nRất nhanh và tiện lợi! 😊' },
   { label: '👤 ID của tôi là gì?', q: 'ID của tôi là gì?', a: () => {
@@ -1584,10 +1502,10 @@ const AI_QUICK_ANSWERS = [
     if (!bangId) bangId = 'BANG_' + String(currentUser.id).replace(/-/g, '').substring(0, 5).toUpperCase();
     return `👤 ID của bạn là:\n\n${bangId}\n\nBạn có thể vào tab "Hồ sơ" để xem và copy ID nhé! 📋` ;
   }},
-  { label: '💬 Trò chuyện vui', q: 'Trò chuyện vui', a: () =>
-    '😊 Mình rất vui được trò chuyện với bạn!\n\nBạn có thể hỏi mình về:\n• Phim ảnh, giải trí\n• Cách dùng website\n• Mẹo xem phim hay\n• Hoặc bất cứ điều gì bạn muốn chia sẻ\n\nMình chỉ không hỗ trợ lập trình thôi nhé! 😄' },
+  { label: '🔒 Mua phim vĩnh viễn?', q: 'Mua phim vĩnh viễn như thế nào?', a: () =>
+    '🔒 Cách mua phim vĩnh viễn:\n\n1. Bấm vào phim bạn muốn xem\n2. Khi hiện ổ khóa, bấm "Mua vĩnh viễn (100 điểm)"\n3. Hệ thống trừ 100 điểm và mở khóa phim\n4. Phim đã mua sẽ xem được mãi mãi, không mất điểm thêm\n\nLưu ý: Mỗi phim mua 1 lần là xem vĩnh viễn nhé! ✨' },
   { label: '❓ Câu hỏi khác', q: 'Câu hỏi khác', a: () =>
-    '🤔 Bạn muốn hỏi gì thêm?\n\nMình có thể giúp bạn:\n• 🎬 Gợi ý phim hay\n• 📺 Hướng dẫn xem phim\n• 🎁 Cách nhập code\n• 🔍 Cách tìm phim\n• 👤 Xem ID\n\nBạn chọn câu hỏi nhanh bên dưới nhé! 😊' }
+    '🤔 Bạn muốn hỏi gì thêm?\n\nMình có thể giúp bạn:\n• 🎬 Gợi ý phim hay\n• 📺 Hướng dẫn xem phim\n• 🎁 Cách nhập code\n• 🔍 Cách tìm phim\n• 👤 Xem ID\n• 🔒 Cách mua phim vĩnh viễn\n\nBạn chọn câu hỏi nhanh bên dưới nhé! 😊' }
 ];
 
 function renderAiQuickList() {
