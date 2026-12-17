@@ -197,6 +197,26 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   border:2px solid rgba(255,255,255,.15)}
 .profile-name{font-size:19px;font-weight:900;letter-spacing:-.3px}
 .profile-since{font-size:12px;color:var(--muted);margin-top:2px;font-weight:600}
+
+/* ID BANG_XXXXX */
+.id-row{display:flex;align-items:center;gap:8px;margin-top:10px;
+  padding:10px 12px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,45,85,.1),rgba(124,58,237,.1));
+  border:1px solid rgba(255,45,85,.25)}
+.id-label{font-size:10.5px;font-weight:800;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1.2px;flex-shrink:0}
+.id-value{flex:1;font-size:13.5px;font-weight:900;color:#fff;
+  font-family:'SF Mono',Consolas,monospace;letter-spacing:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.id-copy{width:32px;height:32px;border-radius:9px;border:none;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(255,45,85,.4);transition:all .2s}
+.id-copy:hover{transform:scale(1.08)}
+.id-copy:active{transform:scale(.92)}
+.id-copy svg{width:16px;height:16px}
+.id-copy.copied{background:linear-gradient(135deg,var(--success),#059669)}
+
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .stat{background:linear-gradient(180deg,var(--card2) 0%,#181828 100%);
   padding:18px 14px;border-radius:16px;text-align:center;
@@ -272,7 +292,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   align-items:flex-end;justify-content:center;padding:0}
 .ai-chat.show{display:flex}
 .ai-chat-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
-.ai-chat-box{position:relative;width:100%;max-width:480px;height:72vh;max-height:600px;
+.ai-chat-box{position:relative;width:100%;max-width:480px;height:62vh;max-height:520px;
   background:linear-gradient(180deg,var(--card) 0%,#0e0e18 100%);
   border:1px solid var(--border);border-bottom:none;
   border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;
@@ -306,32 +326,23 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .ai-msg.user{background:linear-gradient(135deg,var(--primary),var(--primary2));
   color:#fff;border-bottom-right-radius:4px;align-self:flex-end;
   box-shadow:0 4px 12px rgba(255,45,85,.3)}
-.ai-msg.typing{display:flex;gap:4px;align-items:center;padding:12px 16px}
-.ai-msg.typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);
-  animation:typing 1.2s infinite}
-.ai-msg.typing span:nth-child(2){animation-delay:.2s}
-.ai-msg.typing span:nth-child(3){animation-delay:.4s}
-@keyframes typing{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
-.ai-chat-foot{padding:10px 12px 14px;border-top:1px solid var(--border);
-  display:flex;gap:8px;align-items:center;flex-shrink:0;background:#0e0e18}
-.ai-chat-input{flex:1;padding:12px 14px;border-radius:14px;border:1.5px solid var(--border);
-  background:var(--card2);color:var(--text);font-size:14px;outline:none;
-  font-family:inherit;transition:all .2s;resize:none;max-height:90px;min-height:44px}
-.ai-chat-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,45,85,.15)}
-.ai-chat-input::placeholder{color:#4a4a60}
-.ai-chat-send{width:44px;height:44px;border-radius:14px;border:none;flex-shrink:0;cursor:pointer;
-  background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 12px rgba(255,45,85,.4);transition:all .2s}
-.ai-chat-send:hover{transform:scale(1.05)}
-.ai-chat-send:active{transform:scale(.95)}
-.ai-chat-send:disabled{opacity:.5;cursor:not-allowed}
-.ai-chat-send svg{width:20px;height:20px}
-.ai-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
-.ai-quick-chip{padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.07);
-  border:1px solid var(--border);color:var(--muted);font-size:11.5px;font-weight:700;
-  cursor:pointer;transition:all .2s}
-.ai-quick-chip:hover{background:rgba(255,45,85,.15);color:#fff;border-color:rgba(255,45,85,.4)}
+
+/* Khung chat nhanh: chỉ có chip, không ô nhập */
+.ai-quick{padding:12px 14px 16px;border-top:1px solid var(--border);
+  flex-shrink:0;background:#0e0e18}
+.ai-quick-label{font-size:10.5px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px}
+.ai-quick-list{display:flex;flex-wrap:wrap;gap:8px}
+.ai-quick-chip{padding:9px 14px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,45,85,.12),rgba(124,58,237,.12));
+  border:1px solid rgba(255,45,85,.28);color:#fff;
+  font-size:12.5px;font-weight:700;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;gap:6px}
+.ai-quick-chip:hover{background:linear-gradient(135deg,var(--primary),var(--primary2));
+  border-color:transparent;transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(255,45,85,.4)}
+.ai-quick-chip:active{transform:scale(.96)}
+.ai-quick-chip svg{width:14px;height:14px;flex-shrink:0}
 
 .toast-container{position:fixed;top:16px;left:50%;transform:translateX(-50%);
   z-index:9999;display:flex;flex-direction:column;gap:10px;
@@ -442,21 +453,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       </button>
     </div>
     <div class="ai-chat-body" id="aiChatBody"></div>
-    <div class="ai-quick" id="aiQuick">
-      <span class="ai-quick-chip" onclick="quickAsk('Phim nào đang hot?')">Phim nào đang hot?</span>
-      <span class="ai-quick-chip" onclick="quickAsk('Cách nhập code quà tặng?')">Cách nhập code?</span>
-      <span class="ai-quick-chip" onclick="quickAsk('Giới thiệu phim hay cho tôi')">Phim hay gợi ý</span>
-      <span class="ai-quick-chip" onclick="quickAsk('Làm sao để xem phim?')">Cách xem phim</span>
-    </div>
-    <div class="ai-chat-foot">
-      <textarea class="ai-chat-input" id="aiChatInput" placeholder="Nhắn tin với AI..." rows="1"
-        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiMessage();}"></textarea>
-      <button class="ai-chat-send" id="aiChatSend" onclick="sendAiMessage()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="22" y1="2" x2="11" y2="13"/>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-        </svg>
-      </button>
+    <div class="ai-quick">
+      <div class="ai-quick-label">Chọn câu hỏi nhanh</div>
+      <div class="ai-quick-list" id="aiQuickList"></div>
     </div>
   </div>
 </div>
@@ -559,6 +558,32 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     <div class="card">
       <div class="card-head">
         <div class="mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <h3>Tìm kiếm phim</h3>
+      </div>
+      <div class="search-wrap" style="margin-bottom:0">
+        <span class="lead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <input id="homeSearchInput" placeholder="Nhập tên phim cần tìm..." oninput="onHomeSearch()">
+        <button class="search-clear" id="homeSearchClearBtn" onclick="clearHomeSearch()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="homeSearchResults" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div class="mark">
           <svg viewBox="0 0 24 24" fill="none">
             <rect x="2" y="9" width="20" height="12" rx="2" fill="#fff"/>
             <rect x="2" y="9" width="20" height="3" fill="rgba(0,0,0,.25)"/>
@@ -575,12 +600,22 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     <div class="card">
       <div class="profile-head">
         <div class="avatar" id="avatarLetter">?</div>
-        <div>
+        <div style="flex:1;min-width:0">
           <div class="profile-name" id="profileName">-</div>
           <div class="profile-since" id="profileSince">-</div>
         </div>
       </div>
-      <div class="stat-grid">
+      <div class="id-row">
+        <span class="id-label">ID</span>
+        <span class="id-value" id="profileId">BANG_00000</span>
+        <button class="id-copy" id="copyIdBtn" onclick="copyProfileId()" title="Copy ID">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+      </div>
+      <div class="stat-grid" style="margin-top:16px">
         <div class="stat">
           <div class="stat-value" id="statPoints">0</div>
           <div class="stat-label">Điểm</div>
@@ -598,33 +633,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
         </svg>
         Đăng xuất
       </button>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-        </div>
-        <h3>Tìm kiếm phim</h3>
-      </div>
-      <div class="search-wrap">
-        <span class="lead">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-        </span>
-        <input id="profileSearchInput" placeholder="Nhập tên phim cần tìm..." oninput="onProfileSearch()">
-        <button class="search-clear" id="searchClearBtn" onclick="clearProfileSearch()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <div id="profileSearchResults"></div>
     </div>
 
     <div class="card">
@@ -755,9 +763,6 @@ const API_URL = "https://btzydzeciutkcsoqzatn.supabase.co";
 const API_KEY = "sb_publishable_b4Lu2kGv6bwmJw1MQJ3e2w_2PWqWHvF";
 const sb = supabase.createClient(API_URL, API_KEY);
 
-const GEMINI_API_KEY = "AQ.Ab8RN6Ib7TLLjf8XUI3hIbGQnaAIl-556MF9pjCqg5zE-l0EIg";
-const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
-
 let currentUser = null;
 let authMode = 'login';
 let currentMovies = [];
@@ -828,7 +833,9 @@ async function submitAuth(){
       if(password !== confirm){ showToast('Mật khẩu không khớp', 'Nhập lại mật khẩu giống nhau', 'error'); return; }
       const { data: existed } = await sb.from('users').select('id').eq('username', username).maybeSingle();
       if(existed){ showToast('Tên đã tồn tại', 'Hãy chọn tên khác', 'error'); return; }
-      const { data: newUser, error } = await sb.from('users').insert({ username, password, points: 0 }).select().single();
+      // Tạo ID dạng BANG_XXXXX
+      const userId = 'BANG_' + Math.random().toString(36).substring(2, 7).toUpperCase();
+      const { data: newUser, error } = await sb.from('users').insert({ username, password, points: 0, user_code: userId }).select().single();
       if(error) throw error;
       currentUser = newUser; saveSession(newUser);
       showToast('Đăng ký thành công', 'Chào mừng ' + username, 'success');
@@ -883,8 +890,58 @@ async function refreshUser(){
   document.getElementById('statPoints').textContent = currentUser.points || 0;
   const since = currentUser.created_at ? new Date(currentUser.created_at) : new Date();
   document.getElementById('profileSince').textContent = 'Thành viên từ ' + since.toLocaleDateString('vi-VN');
+
+  // Hiển thị ID dạng BANG_XXXXX
+  let userId = currentUser.user_code;
+  if (!userId) {
+    // Nếu user chưa có user_code, tạo và lưu
+    userId = 'BANG_' + Math.random().toString(36).substring(2, 7).toUpperCase();
+    await sb.from('users').update({ user_code: userId }).eq('id', currentUser.id);
+    currentUser.user_code = userId;
+  }
+  document.getElementById('profileId').textContent = userId;
+
   const { count } = await sb.from('code_redemptions').select('*', {count:'exact', head:true}).eq('user_id', currentUser.id);
   document.getElementById('statCodes').textContent = count || 0;
+}
+
+// ===== COPY ID =====
+function copyProfileId() {
+  const id = document.getElementById('profileId').textContent;
+  const btn = document.getElementById('copyIdBtn');
+  if (!id || id === 'BANG_00000') {
+    showToast('Chưa có ID', 'Đăng nhập để có ID', 'warning');
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(id).then(() => {
+      btn.classList.add('copied');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      showToast('Đã copy ID', id, 'success', 2000);
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      }, 1800);
+    }).catch(() => fallbackCopy(id, btn));
+  } else {
+    fallbackCopy(id, btn);
+  }
+}
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try {
+    document.execCommand('copy');
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    showToast('Đã copy ID', text, 'success', 2000);
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    }, 1800);
+  } catch(e) { showToast('Không copy được', 'Vui lòng copy thủ công', 'error'); }
+  document.body.removeChild(ta);
 }
 
 function switchPage(tab, fromRoute = false){
@@ -946,6 +1003,40 @@ async function loadMovies(){
     box.innerHTML = '<div class="loading">Lỗi tải phim: ' + esc(e.message) + '</div>';
     showToast('Không tải được phim', e.message, 'error');
   }
+}
+
+// ================= TÌM KIẾM PHIM TRONG HOME =================
+function onHomeSearch() {
+  const q = document.getElementById('homeSearchInput').value.trim().toLowerCase();
+  const clearBtn = document.getElementById('homeSearchClearBtn');
+  clearBtn.classList.toggle('show', q.length > 0);
+  const box = document.getElementById('homeSearchResults');
+  if (!q) { box.innerHTML = ''; return; }
+  const results = currentMovies.filter(mv => mv.name.toLowerCase().includes(q));
+  if (results.length === 0) {
+    box.innerHTML = '<div class="empty-history" style="padding:16px 12px"><div>Không tìm thấy phim nào</div></div>';
+    return;
+  }
+  box.innerHTML = results.slice(0, 20).map(mv => {
+    const idx = currentMovies.indexOf(mv);
+    const first = mv.episodes[0];
+    const total = mv.episodes.length;
+    return `
+      <div class="movie" onclick="openPlayer(${idx})" style="margin-bottom:10px">
+        <div class="movie-head">
+          <img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy">
+          <div class="movie-info">
+            <div class="movie-title">${esc(mv.name)}</div>
+            <div class="movie-meta">${total} tập</div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+function clearHomeSearch() {
+  document.getElementById('homeSearchInput').value = '';
+  document.getElementById('homeSearchClearBtn').classList.remove('show');
+  document.getElementById('homeSearchResults').innerHTML = '';
 }
 
 // ================= ROUTER =================
@@ -1109,40 +1200,6 @@ async function renderCodeHistory() {
   }
 }
 
-// ================= TÌM KIẾM PHIM TRONG HỒ SƠ =================
-function onProfileSearch() {
-  const q = document.getElementById('profileSearchInput').value.trim().toLowerCase();
-  const clearBtn = document.getElementById('searchClearBtn');
-  clearBtn.classList.toggle('show', q.length > 0);
-  const box = document.getElementById('profileSearchResults');
-  if (!q) { box.innerHTML = ''; return; }
-  const results = currentMovies.filter(mv => mv.name.toLowerCase().includes(q));
-  if (results.length === 0) {
-    box.innerHTML = '<div class="empty-history"><div>Không tìm thấy phim nào</div></div>';
-    return;
-  }
-  box.innerHTML = results.slice(0, 20).map(mv => {
-    const idx = currentMovies.indexOf(mv);
-    const first = mv.episodes[0];
-    const total = mv.episodes.length;
-    return `
-      <div class="movie" onclick="openPlayer(${idx})" style="margin-bottom:10px">
-        <div class="movie-head">
-          <img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy">
-          <div class="movie-info">
-            <div class="movie-title">${esc(mv.name)}</div>
-            <div class="movie-meta">${total} tập</div>
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-}
-function clearProfileSearch() {
-  document.getElementById('profileSearchInput').value = '';
-  document.getElementById('searchClearBtn').classList.remove('show');
-  document.getElementById('profileSearchResults').innerHTML = '';
-}
-
 // ================= PLAYER =================
 function openPlayer(idx, epIndex = 0, fromRoute = false) {
   const mv = currentMovies[idx];
@@ -1247,50 +1304,48 @@ async function redeemCode(){
   finally { btn.disabled = false; btnText.textContent = 'Nhận quà ngay'; }
 }
 
-// ================= AI CHAT =================
-const AI_SYSTEM_PROMPT = `Bạn là trợ lý AI của KhoPhimVN — website xem phim trực tuyến miễn phí của người Việt.
+// ================= AI CHAT (KHÔNG API - TRẢ LỜI NHANH BẰNG KỊCH BẢN) =================
+const AI_QUICK_ANSWERS = [
+  { label: '🎬 Phim nào đang hot?', q: 'Phim nào đang hot?', a: () => {
+    if (!currentMovies || currentMovies.length === 0) return 'Hiện chưa có phim nào trong hệ thống. Bạn quay lại sau nhé! 🎬';
+    const top = currentMovies.slice(0, 5).map((m, i) => `${i+1}. ${m.name} (${m.episodes.length} tập)`).join('\n');
+    return `🔥 Phim đang được xem nhiều nhất:\n\n${top}\n\nBạn bấm vào phim để xem ngay nhé!`;
+  }},
+  { label: '🎁 Cách nhập code quà tặng?', q: 'Cách nhập code quà tặng?', a: () =>
+    '🎁 Cách nhập code quà tặng:\n\n1. Bấm vào tab "Code" ở thanh dưới cùng\n2. Nhập mã code (dạng BHXXXXXXXX)\n3. Bấm "Nhận quà ngay"\n\nĐiểm sẽ được cộng vào tài khoản của bạn ngay lập tức! ✨' },
+  { label: '🍿 Giới thiệu phim hay', q: 'Giới thiệu phim hay cho tôi', a: () => {
+    if (!currentMovies || currentMovies.length === 0) return 'Hiện chưa có phim nào. Bạn quay lại sau nhé! 🎬';
+    const shuffled = [...currentMovies].sort(() => Math.random() - 0.5).slice(0, 5);
+    const list = shuffled.map((m, i) => `${i+1}. ${m.name}`).join('\n');
+    return `🍿 Mình gợi ý bạn mấy phim hay:\n\n${list}\n\nBạn thử xem nhé, chúc bạn xem phim vui vẻ! 😊`;
+  }},
+  { label: '📺 Cách xem phim?', q: 'Làm sao để xem phim?', a: () =>
+    '📺 Cách xem phim rất đơn giản:\n\n1. Ở trang chính, bấm vào phim bạn muốn xem\n2. Phim sẽ tự phát\n3. Nếu là phim bộ, bấm vào các tập ở thanh dưới để chuyển tập\n4. Bấm nút ← để quay lại\n\nChúc bạn xem phim vui vẻ! 🎬' },
+  { label: '🔍 Cách tìm phim?', q: 'Cách tìm phim?', a: () =>
+    '🔍 Cách tìm phim:\n\n1. Ở trang chính, có ô "Tìm kiếm phim" ở trên cùng\n2. Nhập tên phim bạn muốn tìm\n3. Kết quả sẽ hiện ra ngay bên dưới\n4. Bấm vào phim để xem\n\nRất nhanh và tiện lợi! 😊' },
+  { label: '👤 ID của tôi là gì?', q: 'ID của tôi là gì?', a: () => {
+    if (!currentUser) return 'Bạn chưa đăng nhập. Hãy đăng nhập để xem ID nhé!';
+    return `👤 ID của bạn là:\n\n${currentUser.user_code || 'BANG_?????'}\n\nBạn có thể vào tab "Hồ sơ" để xem và copy ID nhé! 📋` ;
+  }},
+  { label: '💬 Trò chuyện vui', q: 'Trò chuyện vui', a: () =>
+    '😊 Mình rất vui được trò chuyện với bạn!\n\nBạn có thể hỏi mình về:\n• Phim ảnh, giải trí\n• Cách dùng website\n• Mẹo xem phim hay\n• Hoặc bất cứ điều gì bạn muốn chia sẻ\n\nMình chỉ không hỗ trợ lập trình thôi nhé! 😄' },
+  { label: '❓ Câu hỏi khác', q: 'Câu hỏi khác', a: () =>
+    '🤔 Bạn muốn hỏi gì thêm?\n\nMình có thể giúp bạn:\n• 🎬 Gợi ý phim hay\n• 📺 Hướng dẫn xem phim\n• 🎁 Cách nhập code\n• 🔍 Cách tìm phim\n• 👤 Xem ID\n\nBạn chọn câu hỏi nhanh bên dưới nhé! 😊' }
+];
 
-## PHONG CÁCH TRẢ LỜI (QUAN TRỌNG)
-- Trả lời tự nhiên, chi tiết, có chiều sâu — giống ChatGPT.
-- Giải thích rõ ràng, có ví dụ cụ thể khi cần.
-- Dùng tiếng Việt tự nhiên, thân thiện, có thể dùng emoji nhẹ nhàng.
-- Khi câu hỏi phức tạp, chia thành các ý rõ ràng (dùng bullet, số thứ tự, hoặc đoạn văn ngắn).
-- Không trả lời cụt ngủn kiểu bot. Nếu cần, hỏi lại để làm rõ.
-- Có thể trò chuyện về mọi chủ đề đời sống: phim ảnh, âm nhạc, ẩm thực, du lịch, học tập, tâm sự, giải trí, kiến thức chung...
-
-## NHIỆM VỤ CHÍNH
-- Hỗ trợ người dùng xem phim: gợi ý phim hay theo thể loại/tâm trạng, giải đáp cách xem phim, cách tìm phim, cách nhập code quà tặng.
-- Trò chuyện thân thiện về mọi chủ đề đời sống (trừ lập trình).
-- Khi người dùng hỏi phim cụ thể, gợi ý dựa trên danh sách phim hiện có của hệ thống nếu phù hợp.
-
-## QUY TẮC NGHIÊM NGẶT — KHÔNG HỖ TRỢ LẬP TRÌNH
-- TUYỆT ĐỐI KHÔNG hỗ trợ: lập trình, code, HTML, CSS, JavaScript, Python, Java, C++, SQL, React, Vue, Node.js, bug, debug, algorithm, thuật toán, cấu trúc dữ liệu, API, database, server, deploy, git, docker, Linux command, hoặc bất kỳ câu hỏi kỹ thuật lập trình nào.
-- Nếu người dùng hỏi về lập trình, từ chối lịch sự nhưng vẫn thân thiện, ví dụ:
-  "Xin lỗi bạn, mình chỉ hỗ trợ về xem phim và trò chuyện đời sống thôi, mình không hỗ trợ lập trình nhé! 😊 Nhưng nếu bạn muốn gợi ý phim hay để thư giãn sau giờ code thì mình sẵn sàng giúp!"
-- Có thể gợi ý chuyển chủ đề khác thay vì chỉ từ chối.
-
-## DANH SÁCH PHIM HIỆN CÓ TRONG HỆ THỐNG
-`;
-
-let aiMessages = [];
-let aiSending = false;
-
-function getMovieListForAI() {
-  if (!currentMovies || currentMovies.length === 0) return 'Chưa có phim nào trong hệ thống.';
-  return currentMovies.slice(0, 50).map(m => {
-    const ep = m.episodes.length;
-    const type = ep > 1 ? `phim bộ ${ep} tập` : 'phim lẻ';
-    return `- ${m.name} (${type})`;
-  }).join('\n');
+function renderAiQuickList() {
+  const list = document.getElementById('aiQuickList');
+  list.innerHTML = AI_QUICK_ANSWERS.map((item, i) =>
+    `<button class="ai-quick-chip" onclick="askAiQuick(${i})">${item.label}</button>`
+  ).join('');
 }
 
 function openAiChat() {
   document.getElementById('aiChat').classList.add('show');
   document.body.style.overflow = 'hidden';
   if (aiMessages.length === 0) {
-    addAiMessage('bot', 'Xin chào! 👋 Mình là trợ lý AI của KhoPhimVN.\n\nMình có thể giúp bạn:\n• 🎬 Gợi ý phim hay theo tâm trạng, thể loại\n• 📺 Hướng dẫn cách xem phim, tìm phim\n• 🎁 Hướng dẫn nhập code quà tặng\n• 💬 Trò chuyện về mọi chủ đề đời sống\n\nLưu ý nhỏ: Mình chỉ hỗ trợ về xem phim và trò chuyện thôi, không hỗ trợ lập trình nhé! 😊\n\nBạn cần mình giúp gì hôm nay?');
+    addAiMessage('bot', 'Xin chào! 👋 Mình là trợ lý AI của KhoPhimVN.\n\nBạn chọn câu hỏi nhanh bên dưới để mình trả lời ngay nhé! 😊');
   }
-  setTimeout(() => document.getElementById('aiChatInput').focus(), 300);
 }
 
 function closeAiChat() {
@@ -1298,130 +1353,26 @@ function closeAiChat() {
   document.body.style.overflow = '';
 }
 
+let aiMessages = [];
+
 function addAiMessage(role, text) {
   const body = document.getElementById('aiChatBody');
   const div = document.createElement('div');
   div.className = `ai-msg ${role}`;
-  div.innerHTML = formatAiText(text);
+  div.textContent = text;
   body.appendChild(div);
   body.scrollTop = body.scrollHeight;
 }
 
-function formatAiText(text) {
-  let html = esc(text);
-  html = html.replace(/```([\s\S]*?)```/g, '<pre style="background:#0a0a14;padding:8px;border-radius:8px;overflow-x:auto;font-size:12px;margin:6px 0"><code>$1</code></pre>');
-  html = html.replace(/`([^`]+)`/g, '<code style="background:#0a0a14;padding:2px 6px;border-radius:4px;font-size:12.5px">$1</code>');
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  html = html.replace(/^[•\-]\s(.+)$/gm, '• $1');
-  html = html.replace(/\n/g, '<br>');
-  return html;
+function askAiQuick(idx) {
+  const item = AI_QUICK_ANSWERS[idx];
+  if (!item) return;
+  addAiMessage('user', item.q);
+  const answer = typeof item.a === 'function' ? item.a() : item.a;
+  setTimeout(() => {
+    addAiMessage('bot', answer);
+  }, 300);
 }
-
-function showTyping() {
-  const body = document.getElementById('aiChatBody');
-  const div = document.createElement('div');
-  div.className = 'ai-msg bot typing';
-  div.id = 'aiTyping';
-  div.innerHTML = '<span></span><span></span><span></span>';
-  body.appendChild(div);
-  body.scrollTop = body.scrollHeight;
-}
-function hideTyping() { const t = document.getElementById('aiTyping'); if (t) t.remove(); }
-
-function quickAsk(text) {
-  document.getElementById('aiChatInput').value = text;
-  sendAiMessage();
-}
-
-async function callGemini(contents, systemPrompt) {
-  let lastError = null;
-  for (const model of GEMINI_MODELS) {
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: systemPrompt }] },
-            contents,
-            generationConfig: { temperature: 0.9, topP: 0.95, topK: 40, maxOutputTokens: 2048, candidateCount: 1 },
-            safetySettings: [
-              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
-              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
-              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
-              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" }
-            ]
-          })
-        }
-      );
-      if (res.ok) { const data = await res.json(); return { data, model }; }
-      const errText = await res.text();
-      lastError = new Error(`HTTP ${res.status} (${model}): ${errText}`);
-    } catch (e) { lastError = e; }
-  }
-  throw lastError || new Error('Không gọi được Gemini API');
-}
-
-async function sendAiMessage() {
-  if (aiSending) return;
-  const input = document.getElementById('aiChatInput');
-  const text = input.value.trim();
-  if (!text) return;
-
-  addAiMessage('user', text);
-  aiMessages.push({ role: 'user', content: text });
-  input.value = '';
-  input.style.height = 'auto';
-
-  aiSending = true;
-  document.getElementById('aiChatSend').disabled = true;
-  showTyping();
-
-  try {
-    const systemPrompt = AI_SYSTEM_PROMPT + getMovieListForAI();
-    const contents = aiMessages.slice(-20).map(m => ({
-      role: m.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: m.content }]
-    }));
-
-    const { data } = await callGemini(contents, systemPrompt);
-
-    if (data?.promptFeedback?.blockReason) {
-      hideTyping();
-      addAiMessage('bot', 'Xin lỗi, mình không thể trả lời câu hỏi này. Bạn thử hỏi chủ đề khác nhé! 😊');
-      aiMessages.pop();
-      return;
-    }
-
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, mình chưa trả lời được. Bạn thử lại nhé!';
-    hideTyping();
-    addAiMessage('bot', reply);
-    aiMessages.push({ role: 'assistant', content: reply });
-  } catch (e) {
-    hideTyping();
-    console.error('AI error:', e);
-    let msg = 'Xin lỗi, trợ lý AI đang gặp lỗi. ';
-    const errStr = String(e);
-    if (errStr.includes('400')) msg += 'API key có thể không hợp lệ hoặc sai định dạng.';
-    else if (errStr.includes('403')) msg += 'API key bị chặn hoặc chưa bật Gemini API.';
-    else if (errStr.includes('404')) msg += 'Model không tồn tại.';
-    else if (errStr.includes('429')) msg += 'Đã hết quota miễn phí hôm nay, thử lại mai nhé.';
-    else if (errStr.includes('Failed to fetch')) msg += 'Kiểm tra kết nối mạng, tắt VPN nếu có.';
-    else msg += 'Bạn thử lại sau ít phút.';
-    addAiMessage('bot', msg);
-    aiMessages.pop();
-  } finally {
-    aiSending = false;
-    document.getElementById('aiChatSend').disabled = false;
-  }
-}
-
-document.getElementById('aiChatInput').addEventListener('input', function() {
-  this.style.height = 'auto';
-  this.style.height = Math.min(this.scrollHeight, 90) + 'px';
-});
 
 // ================= INIT =================
 (async function init(){
