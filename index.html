@@ -755,6 +755,9 @@ const API_URL = "https://btzydzeciutkcsoqzatn.supabase.co";
 const API_KEY = "sb_publishable_b4Lu2kGv6bwmJw1MQJ3e2w_2PWqWHvF";
 const sb = supabase.createClient(API_URL, API_KEY);
 
+const GEMINI_API_KEY = "AQ.Ab8RN6Ib7TLLjf8XUI3hIbGQnaAIl-556MF9pjCqg5zE-l0EIg";
+const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+
 let currentUser = null;
 let authMode = 'login';
 let currentMovies = [];
@@ -769,6 +772,8 @@ const TOAST_ICONS = {
   info:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
   gift:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'
 };
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function showToast(title, msg, type='info', duration=3500) {
   const c = document.getElementById('toastContainer');
@@ -852,6 +857,7 @@ function logout(){
   document.getElementById('authPass').value = '';
   document.getElementById('authConfirm').value = '';
   document.getElementById('authUser').value = '';
+  history.pushState(null, '', '#/');
   showToast('Đã đăng xuất', 'Hẹn gặp lại bạn', 'info');
 }
 
@@ -860,7 +866,12 @@ async function enterApp(){
   document.getElementById('appScreen').classList.remove('hidden');
   await refreshUser();
   await loadMovies();
-  switchPage('home');
+  const hash = location.hash.replace(/^#\/?/, '');
+  if (hash && !['home','profile','code'].includes(hash)) {
+    handleRoute();
+  } else {
+    switchPage('home', true);
+  }
 }
 
 async function refreshUser(){
@@ -876,12 +887,18 @@ async function refreshUser(){
   document.getElementById('statCodes').textContent = count || 0;
 }
 
-function switchPage(tab){
+function switchPage(tab, fromRoute = false){
   document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden'));
   document.getElementById('tab-'+tab).classList.remove('hidden');
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.tab===tab));
   if(tab==='profile') { refreshUser(); renderWatchHistory(); renderCodeHistory(); }
   if(tab==='home') loadMovies();
+
+  if (!fromRoute && currentUser) {
+    if (tab === 'profile') history.pushState(null, '', '#/hoso_' + currentUser.username);
+    else if (tab === 'code') history.pushState(null, '', '#/code_' + currentUser.username);
+    else history.pushState(null, '', '#/');
+  }
 }
 
 async function loadMovies(){
@@ -931,7 +948,49 @@ async function loadMovies(){
   }
 }
 
-function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// ================= ROUTER =================
+function slugify(str) {
+  return String(str).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim().replace(/\s+/g, '-').replace(/-+/g, '-');
+}
+
+function handleRoute() {
+  const hash = location.hash.replace(/^#\/?/, '');
+  if (!currentUser) return;
+
+  if (hash.startsWith('hoso_')) {
+    switchPage('profile', true);
+    return;
+  }
+  if (hash.startsWith('code_')) {
+    switchPage('code', true);
+    return;
+  }
+  if (hash && !['home','profile','code',''].includes(hash)) {
+    const parts = hash.split('/');
+    const movieSlug = parts[0];
+    const epSlug = parts[1] || '';
+
+    const movieIdx = currentMovies.findIndex(m => slugify(m.name) === movieSlug);
+    if (movieIdx !== -1) {
+      const mv = currentMovies[movieIdx];
+      let epIndex = 0;
+      if (epSlug.startsWith('tap-')) {
+        const epNum = parseInt(epSlug.replace('tap-', ''));
+        const found = mv.episodes.findIndex(e => e._ep === epNum);
+        if (found !== -1) epIndex = found;
+      }
+      openPlayer(movieIdx, epIndex, true);
+      return;
+    }
+  }
+  switchPage('home', true);
+}
+
+window.addEventListener('hashchange', handleRoute);
 
 // ================= LỊCH SỬ XEM PHIM =================
 const WATCH_HISTORY_KEY = 'kpvn_watch_history';
@@ -944,16 +1003,8 @@ function saveWatchHistory(list) {
 }
 function addWatchHistory(movieName, episode, thumbnail, youtubeId) {
   const list = loadWatchHistory();
-  const filtered = list.filter(item =>
-    !(item.movieName === movieName && item.episode === episode)
-  );
-  filtered.unshift({
-    movieName,
-    episode: episode || '',
-    thumbnail: thumbnail || '',
-    youtubeId: youtubeId || '',
-    watchedAt: Date.now()
-  });
+  const filtered = list.filter(item => !(item.movieName === movieName && item.episode === episode));
+  filtered.unshift({ movieName, episode: episode || '', thumbnail: thumbnail || '', youtubeId: youtubeId || '', watchedAt: Date.now() });
   saveWatchHistory(filtered);
 }
 
@@ -975,13 +1026,7 @@ function renderWatchHistory() {
   const list = loadWatchHistory();
   countEl.textContent = list.length > 0 ? list.length + ' phim' : '';
   if (list.length === 0) {
-    box.innerHTML = `<div class="empty-history">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/>
-        <polyline points="12 6 12 12 16 14"/>
-      </svg>
-      <div>Chưa có lịch sử xem phim</div>
-    </div>`;
+    box.innerHTML = `<div class="empty-history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div>Chưa có lịch sử xem phim</div></div>`;
     return;
   }
   box.innerHTML = list.map((item, idx) => `
@@ -1033,29 +1078,14 @@ async function renderCodeHistory() {
     return;
   }
   try {
-    const { data: redemptions, error } = await sb
-      .from('code_redemptions')
-      .select('*')
-      .eq('user_id', currentUser.id)
-      .order('redeemed_at', { ascending: false })
-      .limit(50);
+    const { data: redemptions, error } = await sb.from('code_redemptions').select('*').eq('user_id', currentUser.id).order('redeemed_at', { ascending: false }).limit(50);
     if (error) throw error;
     if (!redemptions || redemptions.length === 0) {
       countEl.textContent = '';
-      box.innerHTML = `<div class="empty-history">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 12 20 22 4 22 4 12"/>
-          <rect x="2" y="7" width="20" height="5"/>
-          <line x1="12" y1="22" x2="12" y2="7"/>
-          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-        </svg>
-        <div>Chưa có lịch sử nhập code</div>
-      </div>`;
+      box.innerHTML = `<div class="empty-history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><div>Chưa có lịch sử nhập code</div></div>`;
       return;
     }
     countEl.textContent = redemptions.length + ' code';
-    // Lấy thông tin points của từng code
     const codes = redemptions.map(r => r.code);
     const { data: gifts } = await sb.from('gift_codes').select('code, points').in('code', codes);
     const pointsMap = {};
@@ -1114,7 +1144,7 @@ function clearProfileSearch() {
 }
 
 // ================= PLAYER =================
-function openPlayer(idx, epIndex = 0) {
+function openPlayer(idx, epIndex = 0, fromRoute = false) {
   const mv = currentMovies[idx];
   if (!mv) return;
   currentMovieIndex = idx;
@@ -1139,8 +1169,13 @@ function openPlayer(idx, epIndex = 0) {
   document.getElementById('episodeBar').classList.remove('hidden-ui');
   resetUiTimer();
 
-  // Lưu lịch sử xem phim
   addWatchHistory(mv.name, ep._ep ? 'Tập ' + ep._ep : '', ep.thumbnail || '', ep.youtube_id || '');
+
+  if (!fromRoute) {
+    let path = slugify(mv.name);
+    if (ep._ep) path += '/tap-' + ep._ep;
+    history.pushState(null, '', '#/' + path);
+  }
 }
 
 function closePlayer() {
@@ -1151,6 +1186,12 @@ function closePlayer() {
   document.getElementById('episodeBar').classList.remove('hidden-ui');
   uiHidden = false;
   if (uiTimer) clearTimeout(uiTimer);
+
+  const hash = location.hash;
+  if (hash && !['#/','#/home','#/profile','#/code'].includes(hash) &&
+      !hash.startsWith('#/hoso_') && !hash.startsWith('#/code_')) {
+    history.pushState(null, '', '#/');
+  }
 }
 
 function resetUiTimer() {
@@ -1207,31 +1248,47 @@ async function redeemCode(){
 }
 
 // ================= AI CHAT =================
-const AI_SYSTEM_PROMPT = `Bạn là trợ lý AI của KhoPhimVN - website xem phim trực tuyến miễn phí. 
-NHIỆM VỤ của bạn:
-- Hỗ trợ người dùng xem phim: gợi ý phim, giải đáp cách xem phim, cách tìm phim, cách nhập code quà tặng.
-- Trò chuyện thân thiện bằng tiếng Việt.
-QUY TẮC NGHIÊM NGẶT:
-- KHÔNG hỗ trợ lập trình, code, lập trình web, lập trình app, HTML, CSS, JavaScript, Python, SQL, bug, debug, algorithm, hoặc bất kỳ câu hỏi kỹ thuật lập trình nào.
-- Nếu người dùng hỏi về lập trình, hãy từ chối lịch sự: "Xin lỗi, mình chỉ hỗ trợ về xem phim và trò chuyện thôi, mình không hỗ trợ lập trình nhé! 😊"
-- Nếu người dùng hỏi phim cụ thể, gợi ý dựa trên danh sách phim hiện có trong hệ thống nếu có thể.
-- Trả lời ngắn gọn, thân thiện, dùng emoji nhẹ nhàng.
-- Không hứa hẹn những gì bạn không thể làm.
-Danh sách phim hiện có: `;
+const AI_SYSTEM_PROMPT = `Bạn là trợ lý AI của KhoPhimVN — website xem phim trực tuyến miễn phí của người Việt.
+
+## PHONG CÁCH TRẢ LỜI (QUAN TRỌNG)
+- Trả lời tự nhiên, chi tiết, có chiều sâu — giống ChatGPT.
+- Giải thích rõ ràng, có ví dụ cụ thể khi cần.
+- Dùng tiếng Việt tự nhiên, thân thiện, có thể dùng emoji nhẹ nhàng.
+- Khi câu hỏi phức tạp, chia thành các ý rõ ràng (dùng bullet, số thứ tự, hoặc đoạn văn ngắn).
+- Không trả lời cụt ngủn kiểu bot. Nếu cần, hỏi lại để làm rõ.
+- Có thể trò chuyện về mọi chủ đề đời sống: phim ảnh, âm nhạc, ẩm thực, du lịch, học tập, tâm sự, giải trí, kiến thức chung...
+
+## NHIỆM VỤ CHÍNH
+- Hỗ trợ người dùng xem phim: gợi ý phim hay theo thể loại/tâm trạng, giải đáp cách xem phim, cách tìm phim, cách nhập code quà tặng.
+- Trò chuyện thân thiện về mọi chủ đề đời sống (trừ lập trình).
+- Khi người dùng hỏi phim cụ thể, gợi ý dựa trên danh sách phim hiện có của hệ thống nếu phù hợp.
+
+## QUY TẮC NGHIÊM NGẶT — KHÔNG HỖ TRỢ LẬP TRÌNH
+- TUYỆT ĐỐI KHÔNG hỗ trợ: lập trình, code, HTML, CSS, JavaScript, Python, Java, C++, SQL, React, Vue, Node.js, bug, debug, algorithm, thuật toán, cấu trúc dữ liệu, API, database, server, deploy, git, docker, Linux command, hoặc bất kỳ câu hỏi kỹ thuật lập trình nào.
+- Nếu người dùng hỏi về lập trình, từ chối lịch sự nhưng vẫn thân thiện, ví dụ:
+  "Xin lỗi bạn, mình chỉ hỗ trợ về xem phim và trò chuyện đời sống thôi, mình không hỗ trợ lập trình nhé! 😊 Nhưng nếu bạn muốn gợi ý phim hay để thư giãn sau giờ code thì mình sẵn sàng giúp!"
+- Có thể gợi ý chuyển chủ đề khác thay vì chỉ từ chối.
+
+## DANH SÁCH PHIM HIỆN CÓ TRONG HỆ THỐNG
+`;
 
 let aiMessages = [];
 let aiSending = false;
 
 function getMovieListForAI() {
   if (!currentMovies || currentMovies.length === 0) return 'Chưa có phim nào trong hệ thống.';
-  return currentMovies.slice(0, 30).map(m => `- ${m.name} (${m.episodes.length} tập)`).join('\n');
+  return currentMovies.slice(0, 50).map(m => {
+    const ep = m.episodes.length;
+    const type = ep > 1 ? `phim bộ ${ep} tập` : 'phim lẻ';
+    return `- ${m.name} (${type})`;
+  }).join('\n');
 }
 
 function openAiChat() {
   document.getElementById('aiChat').classList.add('show');
   document.body.style.overflow = 'hidden';
   if (aiMessages.length === 0) {
-    addAiMessage('bot', 'Xin chào! 👋 Mình là trợ lý AI của KhoPhimVN.\nMình có thể giúp bạn tìm phim, gợi ý phim hay, hướng dẫn xem phim và nhập code quà tặng.\n\nLưu ý: Mình chỉ hỗ trợ về xem phim và trò chuyện thôi, không hỗ trợ lập trình nhé! 😊\n\nBạn cần mình giúp gì?');
+    addAiMessage('bot', 'Xin chào! 👋 Mình là trợ lý AI của KhoPhimVN.\n\nMình có thể giúp bạn:\n• 🎬 Gợi ý phim hay theo tâm trạng, thể loại\n• 📺 Hướng dẫn cách xem phim, tìm phim\n• 🎁 Hướng dẫn nhập code quà tặng\n• 💬 Trò chuyện về mọi chủ đề đời sống\n\nLưu ý nhỏ: Mình chỉ hỗ trợ về xem phim và trò chuyện thôi, không hỗ trợ lập trình nhé! 😊\n\nBạn cần mình giúp gì hôm nay?');
   }
   setTimeout(() => document.getElementById('aiChatInput').focus(), 300);
 }
@@ -1245,9 +1302,20 @@ function addAiMessage(role, text) {
   const body = document.getElementById('aiChatBody');
   const div = document.createElement('div');
   div.className = `ai-msg ${role}`;
-  div.textContent = text;
+  div.innerHTML = formatAiText(text);
   body.appendChild(div);
   body.scrollTop = body.scrollHeight;
+}
+
+function formatAiText(text) {
+  let html = esc(text);
+  html = html.replace(/```([\s\S]*?)```/g, '<pre style="background:#0a0a14;padding:8px;border-radius:8px;overflow-x:auto;font-size:12px;margin:6px 0"><code>$1</code></pre>');
+  html = html.replace(/`([^`]+)`/g, '<code style="background:#0a0a14;padding:2px 6px;border-radius:4px;font-size:12.5px">$1</code>');
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  html = html.replace(/^[•\-]\s(.+)$/gm, '• $1');
+  html = html.replace(/\n/g, '<br>');
+  return html;
 }
 
 function showTyping() {
@@ -1259,14 +1327,41 @@ function showTyping() {
   body.appendChild(div);
   body.scrollTop = body.scrollHeight;
 }
-function hideTyping() {
-  const t = document.getElementById('aiTyping');
-  if (t) t.remove();
-}
+function hideTyping() { const t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
 function quickAsk(text) {
   document.getElementById('aiChatInput').value = text;
   sendAiMessage();
+}
+
+async function callGemini(contents, systemPrompt) {
+  let lastError = null;
+  for (const model of GEMINI_MODELS) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: { temperature: 0.9, topP: 0.95, topK: 40, maxOutputTokens: 2048, candidateCount: 1 },
+            safetySettings: [
+              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" }
+            ]
+          })
+        }
+      );
+      if (res.ok) { const data = await res.json(); return { data, model }; }
+      const errText = await res.text();
+      lastError = new Error(`HTTP ${res.status} (${model}): ${errText}`);
+    } catch (e) { lastError = e; }
+  }
+  throw lastError || new Error('Không gọi được Gemini API');
 }
 
 async function sendAiMessage() {
@@ -1286,30 +1381,43 @@ async function sendAiMessage() {
 
   try {
     const systemPrompt = AI_SYSTEM_PROMPT + getMovieListForAI();
-    const messagesToSend = [
-      { role: 'system', content: systemPrompt },
-      ...aiMessages.slice(-12) // giữ tối đa 12 tin nhắn gần nhất
-    ];
+    const contents = aiMessages.slice(-20).map(m => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }]
+    }));
 
-    const { data, error } = await sb.functions.invoke('ai-chat', {
-      body: { messages: messagesToSend }
-    });
-    if (error) throw error;
-    const reply = (data && (data.reply || data.content || data.message)) || 'Xin lỗi, mình chưa hiểu ý bạn. Bạn thử hỏi lại nhé!';
+    const { data } = await callGemini(contents, systemPrompt);
+
+    if (data?.promptFeedback?.blockReason) {
+      hideTyping();
+      addAiMessage('bot', 'Xin lỗi, mình không thể trả lời câu hỏi này. Bạn thử hỏi chủ đề khác nhé! 😊');
+      aiMessages.pop();
+      return;
+    }
+
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, mình chưa trả lời được. Bạn thử lại nhé!';
     hideTyping();
     addAiMessage('bot', reply);
     aiMessages.push({ role: 'assistant', content: reply });
   } catch (e) {
     hideTyping();
-    addAiMessage('bot', 'Xin lỗi, trợ lý AI đang bận hoặc chưa được cấu hình. Bạn thử lại sau nhé! 🙏');
     console.error('AI error:', e);
+    let msg = 'Xin lỗi, trợ lý AI đang gặp lỗi. ';
+    const errStr = String(e);
+    if (errStr.includes('400')) msg += 'API key có thể không hợp lệ hoặc sai định dạng.';
+    else if (errStr.includes('403')) msg += 'API key bị chặn hoặc chưa bật Gemini API.';
+    else if (errStr.includes('404')) msg += 'Model không tồn tại.';
+    else if (errStr.includes('429')) msg += 'Đã hết quota miễn phí hôm nay, thử lại mai nhé.';
+    else if (errStr.includes('Failed to fetch')) msg += 'Kiểm tra kết nối mạng, tắt VPN nếu có.';
+    else msg += 'Bạn thử lại sau ít phút.';
+    addAiMessage('bot', msg);
+    aiMessages.pop();
   } finally {
     aiSending = false;
     document.getElementById('aiChatSend').disabled = false;
   }
 }
 
-// Auto resize textarea
 document.getElementById('aiChatInput').addEventListener('input', function() {
   this.style.height = 'auto';
   this.style.height = Math.min(this.scrollHeight, 90) + 'px';
