@@ -833,11 +833,12 @@ async function submitAuth(){
       if(password !== confirm){ showToast('Mật khẩu không khớp', 'Nhập lại mật khẩu giống nhau', 'error'); return; }
       const { data: existed } = await sb.from('users').select('id').eq('username', username).maybeSingle();
       if(existed){ showToast('Tên đã tồn tại', 'Hãy chọn tên khác', 'error'); return; }
-      // Tạo ID dạng BANG_XXXXX
-      const userId = 'BANG_' + Math.random().toString(36).substring(2, 7).toUpperCase();
-      const { data: newUser, error } = await sb.from('users').insert({ username, password, points: 0, user_code: userId }).select().single();
+      const { data: newUser, error } = await sb.from('users').insert({ username, password, points: 0 }).select().single();
       if(error) throw error;
       currentUser = newUser; saveSession(newUser);
+      // Tạo ID BANG_XXXXX từ id Supabase (không cần cột user_code)
+      const bangId = 'BANG_' + String(newUser.id).replace(/-/g, '').substring(0, 5).toUpperCase();
+      localStorage.setItem('kpvn_bang_id_' + newUser.id, bangId);
       showToast('Đăng ký thành công', 'Chào mừng ' + username, 'success');
       setTimeout(enterApp, 700);
     } else {
@@ -891,15 +892,13 @@ async function refreshUser(){
   const since = currentUser.created_at ? new Date(currentUser.created_at) : new Date();
   document.getElementById('profileSince').textContent = 'Thành viên từ ' + since.toLocaleDateString('vi-VN');
 
-  // Hiển thị ID dạng BANG_XXXXX
-  let userId = currentUser.user_code;
-  if (!userId) {
-    // Nếu user chưa có user_code, tạo và lưu
-    userId = 'BANG_' + Math.random().toString(36).substring(2, 7).toUpperCase();
-    await sb.from('users').update({ user_code: userId }).eq('id', currentUser.id);
-    currentUser.user_code = userId;
+  // Lấy hoặc tạo ID BANG_XXXXX (lưu localStorage, fallback từ id)
+  let bangId = localStorage.getItem('kpvn_bang_id_' + currentUser.id);
+  if (!bangId) {
+    bangId = 'BANG_' + String(currentUser.id).replace(/-/g, '').substring(0, 5).toUpperCase();
+    localStorage.setItem('kpvn_bang_id_' + currentUser.id, bangId);
   }
-  document.getElementById('profileId').textContent = userId;
+  document.getElementById('profileId').textContent = bangId;
 
   const { count } = await sb.from('code_redemptions').select('*', {count:'exact', head:true}).eq('user_id', currentUser.id);
   document.getElementById('statCodes').textContent = count || 0;
@@ -1325,7 +1324,9 @@ const AI_QUICK_ANSWERS = [
     '🔍 Cách tìm phim:\n\n1. Ở trang chính, có ô "Tìm kiếm phim" ở trên cùng\n2. Nhập tên phim bạn muốn tìm\n3. Kết quả sẽ hiện ra ngay bên dưới\n4. Bấm vào phim để xem\n\nRất nhanh và tiện lợi! 😊' },
   { label: '👤 ID của tôi là gì?', q: 'ID của tôi là gì?', a: () => {
     if (!currentUser) return 'Bạn chưa đăng nhập. Hãy đăng nhập để xem ID nhé!';
-    return `👤 ID của bạn là:\n\n${currentUser.user_code || 'BANG_?????'}\n\nBạn có thể vào tab "Hồ sơ" để xem và copy ID nhé! 📋` ;
+    let bangId = localStorage.getItem('kpvn_bang_id_' + currentUser.id);
+    if (!bangId) bangId = 'BANG_' + String(currentUser.id).replace(/-/g, '').substring(0, 5).toUpperCase();
+    return `👤 ID của bạn là:\n\n${bangId}\n\nBạn có thể vào tab "Hồ sơ" để xem và copy ID nhé! 📋` ;
   }},
   { label: '💬 Trò chuyện vui', q: 'Trò chuyện vui', a: () =>
     '😊 Mình rất vui được trò chuyện với bạn!\n\nBạn có thể hỏi mình về:\n• Phim ảnh, giải trí\n• Cách dùng website\n• Mẹo xem phim hay\n• Hoặc bất cứ điều gì bạn muốn chia sẻ\n\nMình chỉ không hỗ trợ lập trình thôi nhé! 😄' },
@@ -1376,6 +1377,7 @@ function askAiQuick(idx) {
 
 // ================= INIT =================
 (async function init(){
+  renderAiQuickList();
   const session = loadSession();
   if(session){
     const { data } = await sb.from('users').select('*').eq('id', session.id).maybeSingle();
