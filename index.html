@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>KHO PHIM VN</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff2d55'/><rect x='15' y='30' width='70' height='45' rx='6' fill='white'/><polygon points='40,42 62,52 40,62' fill='%23ff2d55'/></svg>">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#08080f;--card:#13131f;--card2:#1b1b2c;--border:rgba(255,255,255,.07);
+  --primary:#ff2d55;--primary2:#ff6b8a;
+  --accent:#7c3aed;--accent2:#a855f7;
+  --gold:#fbbf24;--gold2:#f59e0b;
+  --success:#10b981;--danger:#ef4444;--warning:#f59e0b;--info:#3b82f6;
+  --text:#fff;--muted:#8b8b9e;
+  --shadow-primary:0 10px 30px rgba(255,45,85,.35);
+  --shadow-accent:0 10px 30px rgba(124,58,237,.35);
+}
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:radial-gradient(circle at 0% 0%,#1a0a1f 0%,#08080f 55%),
+             radial-gradient(circle at 100% 100%,#0a0a1f 0%,#08080f 60%);
+  color:var(--text);min-height:100vh;padding-bottom:96px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 15% 15%,rgba(255,45,85,.18),transparent 45%),
+             radial-gradient(circle at 85% 85%,rgba(124,58,237,.18),transparent 45%)}
+.app{position:relative;z-index:1;max-width:680px;margin:auto;padding:16px}
+
+/* ============ BRAND ============ */
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 0 14px}
+.brand-mark{width:44px;height:44px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-primary);position:relative;overflow:hidden}
+.brand-mark::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.25) 50%,transparent 60%)}
+.brand-mark svg{width:26px;height:26px;position:relative;z-index:1}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-title{font-size:19px;font-weight:900;letter-spacing:-.4px;
+  background:linear-gradient(135deg,#fff 30%,#ff6b8a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:2.5px;margin-top:3px}
+
+/* ============ CARD ============ */
+.card{background:linear-gradient(180deg,var(--card) 0%,#101018 100%);
+  border-radius:22px;padding:20px;margin-bottom:16px;border:1px solid var(--border);
+  box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
+  animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.card-head .mark{width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-head .mark svg{width:18px;height:18px}
+.card-head h3{font-size:15px;font-weight:800;letter-spacing:-.2px}
+
+/* ============ FIELD ============ */
+.field{position:relative;margin-bottom:12px}
+.field .lead{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;color:var(--muted);pointer-events:none;
+  display:flex;align-items:center;justify-content:center}
+.field .lead svg{width:100%;height:100%}
+.field input{width:100%;padding:15px 14px 15px 46px;background:var(--card2);color:var(--text);
+  border:1.5px solid var(--border);border-radius:14px;font-size:15px;outline:none;
+  transition:all .2s;font-family:inherit}
+.field input:focus{border-color:var(--primary);background:#22223a;box-shadow:0 0 0 3px rgba(255,45,85,.15)}
+.field input::placeholder{color:#4a4a60}
+
+/* ============ BTN ============ */
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:800;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .18s;font-family:inherit;position:relative;overflow:hidden;letter-spacing:.2px}
+.btn svg{width:18px;height:18px}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.2) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform .5s}
+.btn:hover::before{transform:translateX(100%)}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;box-shadow:var(--shadow-primary)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a0a00;box-shadow:0 10px 30px rgba(251,191,36,.35)}
+.btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:#fff;background:#25253a}
+
+/* ============ MOVIE ============ */
+.movie{background:var(--card2);border-radius:16px;overflow:hidden;margin-bottom:14px;
+  border:1px solid var(--border);transition:all .2s}
+.movie:hover{border-color:rgba(255,45,85,.3)}
+.movie-head{display:flex;gap:12px;padding:12px}
+.movie-thumb{width:120px;height:68px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#000}
+.movie-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.movie-title{font-size:14px;font-weight:800;line-height:1.3;margin-bottom:4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.movie-meta{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.movie-badge{display:inline-block;background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;letter-spacing:.5px}
+.episodes{padding:10px 12px 12px;border-top:1px solid var(--border);
+  display:flex;flex-wrap:wrap;gap:6px;background:rgba(0,0,0,.15)}
+.ep-btn{padding:6px 12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);font-size:12px;font-weight:700;
+  cursor:pointer;text-decoration:none;transition:all .15s;min-width:60px;text-align:center}
+.ep-btn:hover{background:linear-gradient(135deg,var(--primary),var(--accent));
+  border-color:transparent;transform:translateY(-1px)}
+.ep-btn.current{background:linear-gradient(135deg,var(--primary),var(--primary2));
+  border-color:transparent;box-shadow:0 4px 12px rgba(255,45,85,.4)}
+
+/* ============ NAV ============ */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(13,13,22,.92);backdrop-filter:blur(24px);
+  border-top:1px solid var(--border);display:flex;padding:10px 8px 14px;
+  max-width:680px;margin:auto}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:8px 4px;cursor:pointer;border-radius:14px;color:var(--muted);
+  font-size:10.5px;font-weight:700;transition:all .2s;position:relative;letter-spacing:.3px}
+.nav-item svg{width:22px;height:22px;transition:transform .2s}
+.nav-item.active{color:var(--primary)}
+.nav-item.active svg{transform:translateY(-1px) scale(1.1)}
+.nav-item.active::before{content:'';position:absolute;top:-10px;left:50%;
+  transform:translateX(-50%);width:36px;height:3px;border-radius:0 0 6px 6px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  box-shadow:0 2px 12px var(--primary)}
+
+/* ============ AUTH ============ */
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:20px;position:relative;z-index:1}
+.auth-box{width:100%;max-width:400px}
+.auth-logo-wrap{display:flex;justify-content:center;margin-bottom:16px}
+.auth-logo{width:72px;height:72px;border-radius:22px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-primary);position:relative;overflow:hidden}
+.auth-logo::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%)}
+.auth-logo svg{width:42px;height:42px;position:relative;z-index:1}
+.auth-title{text-align:center;font-size:26px;font-weight:900;margin-bottom:6px;
+  background:linear-gradient(135deg,#fff 30%,#ff6b8a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.5px}
+.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:24px;font-weight:500}
+.auth-tabs{display:flex;background:var(--card2);border-radius:14px;padding:4px;margin-bottom:16px}
+.auth-tab{flex:1;padding:11px;text-align:center;border-radius:10px;cursor:pointer;
+  font-size:13.5px;font-weight:700;color:var(--muted);transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.auth-tab svg{width:15px;height:15px}
+.auth-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;box-shadow:0 4px 12px rgba(255,45,85,.3)}
+
+/* ============ PROFILE ============ */
+.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.avatar{width:68px;height:68px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:900;color:#fff;
+  box-shadow:var(--shadow-primary);position:relative}
+.avatar::after{content:'';position:absolute;inset:-3px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.15)}
+.profile-name{font-size:19px;font-weight:900;letter-spacing:-.3px}
+.profile-since{font-size:12px;color:var(--muted);margin-top:2px;font-weight:600}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.stat{background:linear-gradient(180deg,var(--card2) 0%,#181828 100%);
+  padding:18px 14px;border-radius:16px;text-align:center;
+  border:1px solid var(--border);position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--primary),transparent)}
+.stat-value{font-size:26px;font-weight:900;letter-spacing:-.5px;
+  background:linear-gradient(135deg,var(--primary),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{font-size:10.5px;color:var(--muted);margin-top:4px;
+  text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+
+/* ============ REDEEM ============ */
+.redeem-hero{background:linear-gradient(135deg,rgba(255,45,85,.14),rgba(124,58,237,.14));
+  border:1px solid rgba(255,45,85,.28);padding:20px;border-radius:18px;
+  text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+.redeem-hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(255,45,85,.15) 90deg,transparent 180deg,rgba(124,58,237,.15) 270deg,transparent 360deg);
+  animation:rotate 12s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.redeem-hero > *{position:relative;z-index:1}
+.redeem-hero .icon-mark{width:52px;height:52px;border-radius:16px;margin:0 auto 10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(251,191,36,.4)}
+.redeem-hero .icon-mark svg{width:28px;height:28px;color:#1a0a00}
+.redeem-hero h3{font-size:16px;margin-bottom:4px;font-weight:800}
+.redeem-hero p{font-size:12.5px;color:var(--muted);font-weight:500}
+
+/* ============ STATE ============ */
+.hidden{display:none!important}
+.loading{text-align:center;padding:32px;color:var(--muted);font-size:14px;font-weight:500}
+.spinner{display:inline-block;width:20px;height:20px;
+  border:2.5px solid rgba(255,255,255,.15);
+  border-top-color:var(--primary);border-radius:50%;
+  animation:spin .8s linear infinite;margin-right:10px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ TOAST ============ */
+.toast-container{position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  z-index:9999;display:flex;flex-direction:column;gap:10px;
+  width:calc(100% - 32px);max-width:420px;pointer-events:none}
+.toast{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:16px;
+  background:rgba(19,19,31,.92);backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 20px 60px rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+  pointer-events:auto;cursor:pointer;
+  animation:toastIn .35s cubic-bezier(.21,1.02,.73,1);position:relative;overflow:hidden}
+@keyframes toastIn{from{opacity:0;transform:translateY(-20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.toast.out{animation:toastOut .3s ease forwards}
+@keyframes toastOut{to{opacity:0;transform:translateY(-16px) scale(.95)}}
+.toast::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--toast-color,var(--primary))}
+.toast::after{content:'';position:absolute;bottom:0;left:0;height:2px;background:var(--toast-color,var(--primary));
+  animation:toastProgress 3s linear forwards;opacity:.6}
+@keyframes toastProgress{from{width:100%}to{width:0}}
+.toast-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.08);color:var(--toast-color,var(--primary))}
+.toast-icon svg{width:20px;height:20px}
+.toast-content{flex:1;min-width:0}
+.toast-title{font-size:14px;font-weight:800;margin-bottom:2px;letter-spacing:-.2px}
+.toast-msg{font-size:13px;color:var(--muted);line-height:1.35;font-weight:500}
+.toast-close{width:22px;height:22px;border-radius:6px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;border:none;cursor:pointer;color:var(--muted);transition:all .15s}
+.toast-close:hover{background:rgba(255,255,255,.1);color:#fff}
+.toast-close svg{width:14px;height:14px}
+.toast.success{--toast-color:var(--success)}
+.toast.error{--toast-color:var(--danger)}
+.toast.warning{--toast-color:var(--warning)}
+.toast.info{--toast-color:var(--info)}
+.toast.gift{--toast-color:var(--gold)}
+.toast.gift .toast-icon{background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(245,158,11,.25))}
+
+/* ============ MODAL ============ */
+.modal-bg{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
+.modal-bg.show{display:flex}
+.modal{width:100%;max-width:360px;background:linear-gradient(180deg,var(--card) 0%,#101018 100%);
+  border-radius:22px;padding:24px;text-align:center;border:1px solid var(--border);
+  box-shadow:0 30px 80px rgba(0,0,0,.7);animation:modalIn .3s cubic-bezier(.21,1.02,.73,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-icon{width:60px;height:60px;border-radius:18px;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(255,45,85,.2),rgba(124,58,237,.2));color:var(--primary)}
+.modal-icon svg{width:32px;height:32px}
+.modal h3{font-size:18px;font-weight:800;margin-bottom:8px;letter-spacing:-.3px}
+.modal p{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.4}
+.modal-actions{display:flex;gap:10px}
+.modal-actions .btn{flex:1;padding:13px}
+</style>
+</head>
+<body>
+
+<!-- ============ TOAST ============ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-icon" id="modalIcon"></div>
+    <h3 id="modalTitle">Xác nhận</h3>
+    <p id="modalMsg">Bạn có chắc không?</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Hủy</button>
+      <button class="btn btn-primary" id="modalOk">Đồng ý</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo-wrap">
+      <div class="auth-logo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="9" width="20" height="12" rx="2" fill="#fff"/>
+          <rect x="2" y="9" width="20" height="3" fill="rgba(0,0,0,.25)"/>
+          <path d="M2 9l3-4 3.5 4M8.5 9l3.5-4 3.5 4M15.5 9l3.5-4 3 4"
+                stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <h1 class="auth-title">Kho Phim VN</h1>
+    <p class="auth-sub">Đăng nhập để xem phim và nhận quà</p>
+
+    <div class="card">
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login" onclick="switchTab('login')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Đăng nhập
+        </div>
+        <div class="auth-tab" data-tab="register" onclick="switchTab('register')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          Đăng ký
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <input id="authUser" placeholder="Tên đăng nhập" autocomplete="username">
+      </div>
+      <div class="field">
+        <span class="lead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </span>
+        <input id="authPass" type="password" placeholder="Mật khẩu" autocomplete="current-password">
+      </div>
+      <div class="field hidden" id="confirmField">
+        <span class="lead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 13l4 4L19 7"/>
+          </svg>
+        </span>
+        <input id="authConfirm" type="password" placeholder="Nhập lại mật khẩu">
+      </div>
+
+      <button id="authBtn" class="btn btn-primary" onclick="submitAuth()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+        <span id="authBtnText">Đăng nhập</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="appScreen" class="app hidden">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="9" width="20" height="12" rx="2" fill="#fff"/>
+        <rect x="2" y="9" width="20" height="3" fill="rgba(0,0,0,.25)"/>
+        <path d="M2 9l3-4 3.5 4M8.5 9l3.5-4 3.5 4M15.5 9l3.5-4 3 4"
+              stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-title">KhoPhimVN</div>
+      <div class="brand-sub">PHIM HAY MỖI NGÀY</div>
+    </div>
+  </div>
+
+  <!-- TAB HOME -->
+  <div id="tab-home" class="tab-content">
+    <div class="card">
+      <div class="card-head">
+        <div class="mark">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="9" width="20" height="12" rx="2" fill="#fff"/>
+            <rect x="2" y="9" width="20" height="3" fill="rgba(0,0,0,.25)"/>
+            <path d="M2 9l3-4 3.5 4M8.5 9l3.5-4 3.5 4M15.5 9l3.5-4 3 4"
+                  stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Phim mới mỗi ngày</h3>
+      </div>
+      <div id="moviesList"><div class="loading"><span class="spinner"></span>Đang tải phim...</div></div>
+    </div>
+  </div>
+
+  <!-- TAB PROFILE -->
+  <div id="tab-profile" class="tab-content hidden">
+    <div class="card">
+      <div class="profile-head">
+        <div class="avatar" id="avatarLetter">?</div>
+        <div>
+          <div class="profile-name" id="profileName">-</div>
+          <div class="profile-since" id="profileSince">-</div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-value" id="statPoints">0</div>
+          <div class="stat-label">Điểm</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statCodes">0</div>
+          <div class="stat-label">Code đã dùng</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost" onclick="confirmLogout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Đăng xuất
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB CODE -->
+  <div id="tab-code" class="tab-content hidden">
+    <div class="redeem-hero">
+      <div class="icon-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12"/>
+          <rect x="2" y="7" width="20" height="5"/>
+          <line x1="12" y1="22" x2="12" y2="7"/>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+      </div>
+      <h3>Nhập code quà tặng</h3>
+      <p>Admin gửi code qua Telegram bot</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+        </div>
+        <h3>Nhập mã code</h3>
+      </div>
+
+      <div class="field">
+        <span class="lead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+        </span>
+        <input id="codeInput" placeholder="BHXXXXXXXX"
+          style="text-transform:uppercase;letter-spacing:2px;font-weight:800;text-align:center">
+      </div>
+
+      <button class="btn btn-gold" id="redeemBtn" onclick="redeemCode()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12"/>
+          <rect x="2" y="7" width="20" height="5"/>
+          <line x1="12" y1="22" x2="12" y2="7"/>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+        <span id="redeemBtnText">Nhận quà ngay</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="nav-item active" data-tab="home" onclick="switchPage('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Chính</span>
+    </div>
+    <div class="nav-item" data-tab="profile" onclick="switchPage('profile')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>Hồ sơ</span>
+    </div>
+    <div class="nav-item" data-tab="code" onclick="switchPage('code')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 12 20 22 4 22 4 12"/>
+        <rect x="2" y="7" width="20" height="5"/>
+        <line x1="12" y1="22" x2="12" y2="7"/>
+        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+      </svg>
+      <span>Code</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== API CONFIG ====================
+const API_URL = "https://btzydzeciutkcsoqzatn.supabase.co";
+const API_KEY = "sb_publishable_b4Lu2kGv6bwmJw1MQJ3e2w_2PWqWHvF";
+const sb = supabase.createClient(API_URL, API_KEY);
+
+let currentUser = null;
+let authMode = 'login';
+
+// ==================== TOAST ====================
+const TOAST_ICONS = {
+  success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  error:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+  warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  info:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  gift:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'
+};
+
+function showToast(title, msg, type = 'info', duration = 3500) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `
+    <div class="toast-icon">${TOAST_ICONS[type] || TOAST_ICONS.info}</div>
+    <div class="toast-content">
+      <div class="toast-title">${esc(title)}</div>
+      ${msg ? `<div class="toast-msg">${esc(msg)}</div>` : ''}
+    </div>
+    <button class="toast-close" onclick="this.parentElement.remove()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  `;
+  container.appendChild(toast);
+  toast._timer = setTimeout(() => dismissToast(toast), duration);
+}
+function dismissToast(toast) {
+  if(!toast.parentElement) return;
+  clearTimeout(toast._timer);
+  toast.classList.add('out');
+  setTimeout(() => toast.remove(), 300);
+}
+
+// ==================== MODAL ====================
+function showModal(icon, title, msg, onConfirm) {
+  const bg = document.getElementById('modalBg');
+  document.getElementById('modalIcon').innerHTML = icon;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMsg').textContent = msg;
+  document.getElementById('modalOk').onclick = () => { closeModal(); onConfirm && onConfirm(); };
+  bg.classList.add('show');
+}
+function closeModal() { document.getElementById('modalBg').classList.remove('show'); }
+document.getElementById('modalBg').addEventListener('click', e => {
+  if(e.target.id === 'modalBg') closeModal();
+});
+
+// ==================== AUTH ====================
+function switchTab(mode){
+  authMode = mode;
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===mode));
+  document.getElementById('confirmField').classList.toggle('hidden', mode==='login');
+  document.getElementById('authBtnText').textContent = mode==='login' ? 'Đăng nhập' : 'Tạo tài khoản';
+}
+
+async function submitAuth(){
+  const username = document.getElementById('authUser').value.trim();
+  const password = document.getElementById('authPass').value;
+  const confirm  = document.getElementById('authConfirm').value;
+  const btn = document.getElementById('authBtn');
+  const txt = document.getElementById('authBtnText');
+
+  if(!username || !password) return showToast('Thiếu thông tin', 'Nhập đủ tên và mật khẩu', 'warning');
+  if(username.length < 3) return showToast('Tên quá ngắn', 'Tên phải từ 3 ký tự', 'warning');
+  if(password.length < 4) return showToast('Mật khẩu quá ngắn', 'Mật khẩu phải từ 4 ký tự', 'warning');
+
+  btn.disabled = true; txt.textContent = 'Đang xử lý...';
+  try {
+    if(authMode === 'register'){
+      if(password !== confirm){ showToast('Mật khẩu không khớp', 'Nhập lại mật khẩu giống nhau', 'error'); return; }
+      const { data: existed } = await sb.from('users').select('id').eq('username', username).maybeSingle();
+      if(existed){ showToast('Tên đã tồn tại', 'Hãy chọn tên khác', 'error'); return; }
+      const { data: newUser, error } = await sb.from('users')
+        .insert({ username, password, points: 0 }).select().single();
+      if(error) throw error;
+      currentUser = newUser; saveSession(newUser);
+      showToast('Đăng ký thành công', 'Chào mừng ' + username, 'success');
+      setTimeout(enterApp, 700);
+    } else {
+      const { data: user } = await sb.from('users')
+        .select('*').eq('username', username).eq('password', password).maybeSingle();
+      if(!user){ showToast('Đăng nhập thất bại', 'Sai tên hoặc mật khẩu', 'error'); return; }
+      currentUser = user; saveSession(user);
+      showToast('Đăng nhập thành công', 'Chào mừng trở lại, ' + username, 'success');
+      setTimeout(enterApp, 700);
+    }
+  } catch(e){
+    showToast('Có lỗi xảy ra', e.message || String(e), 'error');
+  } finally {
+    btn.disabled = false;
+    txt.textContent = authMode==='login' ? 'Đăng nhập' : 'Tạo tài khoản';
+  }
+}
+
+function saveSession(user){
+  localStorage.setItem('kpvn_user', JSON.stringify({ id: user.id, username: user.username }));
+}
+function loadSession(){
+  try { return JSON.parse(localStorage.getItem('kpvn_user')); } catch { return null; }
+}
+function confirmLogout(){
+  showModal(
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+    'Đăng xuất', 'Bạn có chắc muốn đăng xuất không?', logout
+  );
+}
+function logout(){
+  localStorage.removeItem('kpvn_user');
+  currentUser = null;
+  document.getElementById('appScreen').classList.add('hidden');
+  document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('authPass').value = '';
+  document.getElementById('authConfirm').value = '';
+  document.getElementById('authUser').value = '';
+  showToast('Đã đăng xuất', 'Hẹn gặp lại bạn', 'info');
+}
+
+// ==================== APP ====================
+async function enterApp(){
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appScreen').classList.remove('hidden');
+  await refreshUser();
+  await loadMovies();
+  switchPage('home');
+}
+
+async function refreshUser(){
+  if(!currentUser) return;
+  const { data } = await sb.from('users').select('*').eq('id', currentUser.id).maybeSingle();
+  if(data) currentUser = data;
+  document.getElementById('avatarLetter').textContent = currentUser.username[0].toUpperCase();
+  document.getElementById('profileName').textContent = currentUser.username;
+  document.getElementById('statPoints').textContent = currentUser.points || 0;
+  const since = currentUser.created_at ? new Date(currentUser.created_at) : new Date();
+  document.getElementById('profileSince').textContent = 'Thành viên từ ' + since.toLocaleDateString('vi-VN');
+  const { count } = await sb.from('code_redemptions').select('*', {count:'exact', head:true})
+    .eq('user_id', currentUser.id);
+  document.getElementById('statCodes').textContent = count || 0;
+}
+
+function switchPage(tab){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden'));
+  document.getElementById('tab-' + tab).classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.tab===tab));
+  if(tab === 'profile') refreshUser();
+  if(tab === 'home') loadMovies();
+}
+
+// ==================== MOVIES ====================
+async function loadMovies(){
+  const box = document.getElementById('moviesList');
+  try {
+    const { data: songs, error } = await sb.from('songs').select('*')
+      .order('added_at', {ascending:false}).limit(200);
+    if(error) throw error;
+    if(!songs || songs.length === 0){
+      box.innerHTML = '<div class="loading">Chưa có phim. Admin sẽ cập nhật sớm.</div>';
+      return;
+    }
+
+    // Nhóm các tập theo tên phim
+    const groups = {};
+    for (const s of songs) {
+      const title = s.title || 'Không có tên';
+      // Tách tên phim và số tập: "Em Của Anh - Tập 3"
+      const m = title.match(/^(.*?)\s*[-–]\s*Tập\s*(\d+)/i);
+      const seriesName = m ? m[1].trim() : title;
+      const epNum = m ? parseInt(m[2]) : null;
+      if (!groups[seriesName]) groups[seriesName] = [];
+      groups[seriesName].push({ ...s, _ep: epNum });
+    }
+
+    // Render
+    const seriesNames = Object.keys(groups);
+    box.innerHTML = seriesNames.map(name => {
+      const eps = groups[name].sort((a,b) => (a._ep || 0) - (b._ep || 0));
+      const first = eps[0];
+      const isSeries = eps.length > 1 || eps[0]._ep;
+      const epList = eps.map(e => {
+        const epNum = e._ep;
+        const label = epNum ? `Tập ${epNum}` : 'Xem';
+        return `<a class="ep-btn" href="https://youtu.be/${esc(e.youtube_id)}" target="_blank">${label}</a>`;
+      }).join('');
+      return `
+        <div class="movie">
+          <div class="movie-head">
+            <img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy">
+            <div class="movie-info">
+              <div class="movie-title">${esc(name)}</div>
+              <div class="movie-meta">${eps.length} tập • Kho Phim VN</div>
+              <span class="movie-badge">${isSeries ? 'PHIM BỘ' : 'PHIM LẺ'}</span>
+            </div>
+          </div>
+          <div class="episodes">${epList}</div>
+        </div>
+      `;
+    }).join('');
+  } catch(e){
+    box.innerHTML = '<div class="loading">Lỗi tải phim: ' + esc(e.message) + '</div>';
+    showToast('Không tải được phim', e.message, 'error');
+  }
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// ==================== REDEEM ====================
+async function redeemCode(){
+  const input = document.getElementById('codeInput');
+  const code = input.value.trim().toUpperCase();
+  const btn = document.getElementById('redeemBtn');
+  const btnText = document.getElementById('redeemBtnText');
+  if(!code) return showToast('Chưa nhập code', 'Nhập mã code để nhận quà', 'warning');
+
+  btn.disabled = true; btnText.textContent = 'Đang xử lý...';
+  try {
+    const { data: gift } = await sb.from('gift_codes').select('*').eq('code', code).maybeSingle();
+    if(!gift) throw new Error('Code không tồn tại');
+    if(gift.expires_at && new Date(gift.expires_at) < new Date()) throw new Error('Code đã hết hạn');
+    if(gift.used_count >= gift.max_uses) throw new Error('Code đã hết lượt sử dụng');
+
+    const { data: used } = await sb.from('code_redemptions').select('id')
+      .eq('code', code).eq('user_id', currentUser.id).maybeSingle();
+    if(used) throw new Error('Bạn đã dùng code này rồi');
+
+    const { error: e1 } = await sb.from('code_redemptions').insert({ code, user_id: currentUser.id });
+    if(e1) throw e1;
+
+    const newPoints = (currentUser.points || 0) + gift.points;
+    const { error: e2 } = await sb.from('users').update({ points: newPoints }).eq('id', currentUser.id);
+    if(e2) throw e2;
+
+    await sb.from('gift_codes').update({ used_count: gift.used_count + 1 }).eq('code', code);
+
+    currentUser.points = newPoints;
+    showToast('Nhận quà thành công!', `+${gift.points} điểm — Tổng: ${newPoints} điểm`, 'gift', 4500);
+    input.value = '';
+    refreshUser();
+  } catch(e){
+    showToast('Không thể nhận quà', e.message || String(e), 'error');
+  } finally {
+    btn.disabled = false; btnText.textContent = 'Nhận quà ngay';
+  }
+}
+
+// ==================== INIT ====================
+(async function init(){
+  const session = loadSession();
+  if(session){
+    const { data } = await sb.from('users').select('*').eq('id', session.id).maybeSingle();
+    if(data){ currentUser = data; enterApp(); }
+    else { logout(); }
+  }
+})();
+
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Enter' && !document.getElementById('authScreen').classList.contains('hidden')) submitAuth();
+  if(e.key === 'Enter' && !document.getElementById('tab-code').classList.contains('hidden')) redeemCode();
+  if(e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
