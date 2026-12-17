@@ -49,6 +49,57 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .card-head .mark svg{width:18px;height:18px}
 .card-head h3{font-size:15px;font-weight:800;letter-spacing:-.2px}
+
+/* ============ TOP 10 HOT ============ */
+.hot-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.hot-item{
+  position:relative;border-radius:14px;overflow:hidden;
+  background:var(--card2);cursor:pointer;
+  transition:all .2s;border:1px solid var(--border);
+  aspect-ratio:2/3;
+}
+.hot-item:hover{transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+  border-color:rgba(255,45,85,.4)}
+.hot-thumb{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.hot-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,
+    rgba(0,0,0,.3) 0%,
+    transparent 30%,
+    transparent 50%,
+    rgba(0,0,0,.9) 100%);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:8px;
+}
+.hot-rank{
+  width:26px;height:26px;border-radius:8px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;color:#1a0a00;
+  box-shadow:0 4px 12px rgba(251,191,36,.5);
+}
+.hot-rank.top1{background:linear-gradient(135deg,#ffd700,#f59e0b)}
+.hot-rank.top2{background:linear-gradient(135deg,#c0c0c0,#a8a8a8);color:#000}
+.hot-rank.top3{background:linear-gradient(135deg,#cd7f32,#a05a1e)}
+.hot-info{text-align:left}
+.hot-title{
+  font-size:11px;font-weight:800;line-height:1.2;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;text-shadow:0 2px 6px rgba(0,0,0,.9);
+  margin-bottom:3px;
+}
+.hot-views{
+  font-size:10px;color:var(--gold);font-weight:700;
+  display:flex;align-items:center;gap:3px;
+  text-shadow:0 2px 6px rgba(0,0,0,.9);
+}
+.hot-views svg{width:10px;height:10px;fill:var(--gold)}
+
 .field{position:relative;margin-bottom:12px}
 .field .lead{position:absolute;left:14px;top:50%;transform:translateY(-50%);
   width:20px;height:20px;color:var(--muted);pointer-events:none;
@@ -74,7 +125,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
 .btn-ghost:hover{color:#fff;background:#25253a}
 
-/* MOVIE CARD */
 .movie{background:var(--card2);border-radius:16px;overflow:hidden;margin-bottom:14px;
   border:1px solid var(--border);transition:all .2s;cursor:pointer;position:relative}
 .movie:hover{border-color:rgba(255,45,85,.3);transform:translateY(-2px);
@@ -93,6 +143,47 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 4px 12px rgba(255,45,85,.5)}
 .movie-play svg{width:14px;height:14px;fill:#fff}
+
+/* HISTORY ITEM */
+.hist-item{
+  display:flex;gap:12px;padding:10px;background:var(--card2);
+  border-radius:14px;margin-bottom:10px;border:1px solid var(--border);
+  transition:all .2s;
+}
+.hist-item:hover{border-color:rgba(255,45,85,.25);transform:translateY(-1px)}
+.hist-thumb{width:100px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#000}
+.hist-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.hist-title{font-size:13px;font-weight:800;line-height:1.3;margin-bottom:4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hist-meta{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.hist-time{font-size:10px;color:#606070;font-weight:600}
+.hist-replay{color:var(--primary);font-size:11px;font-weight:800;text-decoration:none;margin-top:4px}
+
+/* ACTIVITY ITEM */
+.act-item{
+  display:flex;gap:10px;padding:12px;background:var(--card2);
+  border-radius:14px;margin-bottom:8px;border:1px solid var(--border);
+  align-items:center;
+}
+.act-icon{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(255,45,85,.2),rgba(124,58,237,.2));
+  color:var(--primary);
+}
+.act-icon svg{width:18px;height:18px}
+.act-icon.code{background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(245,158,11,.2));color:var(--gold)}
+.act-icon.watch{background:linear-gradient(135deg,rgba(255,45,85,.2),rgba(255,107,138,.2));color:var(--primary)}
+.act-icon.login{background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(5,150,105,.2));color:var(--success)}
+.act-icon.register{background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(37,99,235,.2));color:var(--info)}
+.act-body{flex:1;min-width:0}
+.act-action{font-size:13px;font-weight:800;margin-bottom:2px}
+.act-detail{font-size:11.5px;color:var(--muted);font-weight:600;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.act-time{font-size:10px;color:#606070;font-weight:600;margin-top:2px}
+
+.empty-state{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;font-weight:500}
+.empty-state svg{width:48px;height:48px;opacity:.4;margin-bottom:8px}
 
 /* PLAYER */
 .player-page{position:fixed;inset:0;z-index:200;background:#000;display:none;
@@ -135,7 +226,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .ep-chip.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
   border-color:transparent;box-shadow:0 4px 16px rgba(255,45,85,.6)}
 
-/* NAV */
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:100;
   background:rgba(13,13,22,.92);backdrop-filter:blur(24px);
   border-top:1px solid var(--border);display:flex;padding:10px 8px 14px;
@@ -151,7 +241,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:linear-gradient(90deg,var(--primary),var(--accent));
   box-shadow:0 2px 12px var(--primary)}
 
-/* AUTH */
 .auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;
   padding:20px;position:relative;z-index:1}
 .auth-box{width:100%;max-width:400px}
@@ -175,7 +264,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .auth-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
   color:#fff;box-shadow:0 4px 12px rgba(255,45,85,.3)}
 
-/* PROFILE */
 .profile-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .avatar{width:68px;height:68px;border-radius:50%;flex-shrink:0;
   background:linear-gradient(135deg,var(--primary),var(--accent));
@@ -185,6 +273,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .avatar::after{content:'';position:absolute;inset:-3px;border-radius:50%;
   border:2px solid rgba(255,255,255,.15)}
 .profile-name{font-size:19px;font-weight:900;letter-spacing:-.3px}
+.profile-id{font-size:11px;color:var(--gold);font-weight:800;margin-top:2px;
+  letter-spacing:1px;font-family:monospace}
 .profile-since{font-size:12px;color:var(--muted);margin-top:2px;font-weight:600}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .stat{background:linear-gradient(180deg,var(--card2) 0%,#181828 100%);
@@ -198,7 +288,13 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .stat-label{font-size:10.5px;color:var(--muted);margin-top:4px;
   text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
 
-/* REDEEM */
+.tab-inner{display:flex;gap:8px;margin-bottom:14px;background:var(--card2);
+  border-radius:14px;padding:4px}
+.tab-inner-btn{flex:1;padding:10px;text-align:center;border-radius:10px;cursor:pointer;
+  font-size:12.5px;font-weight:700;color:var(--muted);transition:all .2s}
+.tab-inner-btn.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;box-shadow:0 4px 12px rgba(255,45,85,.3)}
+
 .redeem-hero{background:linear-gradient(135deg,rgba(255,45,85,.14),rgba(124,58,237,.14));
   border:1px solid rgba(255,45,85,.28);padding:20px;border-radius:18px;
   text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
@@ -223,7 +319,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   animation:spin .8s linear infinite;margin-right:10px;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* TOAST */
 .toast-container{position:fixed;top:16px;left:50%;transform:translateX(-50%);
   z-index:9999;display:flex;flex-direction:column;gap:10px;
   width:calc(100% - 32px);max-width:420px;pointer-events:none}
@@ -259,7 +354,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .toast.gift{--toast-color:var(--gold)}
 .toast.gift .toast-icon{background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(245,158,11,.25))}
 
-/* MODAL */
 .modal-bg{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
   display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
 .modal-bg.show{display:flex}
@@ -276,7 +370,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .modal-actions{display:flex;gap:10px}
 .modal-actions .btn{flex:1;padding:13px}
 
-/* BAN SCREEN */
 .ban-screen{position:fixed;inset:0;z-index:9997;display:none;
   align-items:center;justify-content:center;padding:20px;
   background:radial-gradient(circle at 50% 50%,#2a0a0f 0%,#08080f 70%);}
@@ -311,7 +404,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   border:1px solid var(--border);transition:all .2s;width:100%}
 .ban-btn:hover{background:#25253a;color:#fff}
 
-/* POINT MODAL */
 .point-modal-bg{position:fixed;inset:0;z-index:9999;display:none;
   align-items:center;justify-content:center;padding:20px;
   background:rgba(0,0,0,.8);backdrop-filter:blur(12px);}
@@ -336,120 +428,81 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .point-actions{display:flex;gap:10px}
 .point-actions .btn{flex:1;padding:13px}
 
-/* ============ CHAT FLOATING BUTTON ============ */
-.chat-fab{
-  position:fixed;top:16px;right:16px;z-index:150;
+/* CHAT FAB */
+.chat-fab{position:fixed;top:16px;right:16px;z-index:150;
   width:52px;height:52px;border-radius:50%;
   background:linear-gradient(135deg,var(--primary),var(--accent));
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;box-shadow:0 8px 24px rgba(255,45,85,.5);
   transition:all .2s;color:#fff;
-  animation:fabPulse 2s ease-in-out infinite;
-}
-.chat-fab:hover{transform:scale(1.08);box-shadow:0 12px 32px rgba(255,45,85,.7)}
-.chat-fab:active{transform:scale(.95)}
-.chat-fab svg{width:24px;height:24px;pointer-events:none}
+  animation:fabPulse 2s ease-in-out infinite;}
 @keyframes fabPulse{0%,100%{box-shadow:0 8px 24px rgba(255,45,85,.5)}
   50%{box-shadow:0 8px 32px rgba(255,45,85,.8),0 0 0 8px rgba(255,45,85,.15)}}
-.chat-fab-badge{
-  position:absolute;top:-2px;right:-2px;
+.chat-fab:hover{transform:scale(1.08)}
+.chat-fab svg{width:24px;height:24px;pointer-events:none}
+.chat-fab-badge{position:absolute;top:-2px;right:-2px;
   width:18px;height:18px;border-radius:50%;
   background:#10b981;border:2px solid var(--bg);
   font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;
-  color:#fff;
-}
+  color:#fff;}
 .chat-fab-badge.hidden{display:none}
 
-/* ============ CHAT PANEL ============ */
-.chat-panel{
-  position:fixed;inset:0;z-index:160;display:none;
-  align-items:flex-end;justify-content:flex-end;
-  padding:16px;pointer-events:none;
-}
+.chat-panel{position:fixed;inset:0;z-index:160;display:none;
+  align-items:flex-end;justify-content:flex-end;padding:16px;pointer-events:none;}
 .chat-panel.show{display:flex;pointer-events:auto}
-.chat-window{
-  width:100%;max-width:400px;height:min(80vh,600px);
+.chat-window{width:100%;max-width:400px;height:min(80vh,600px);
   background:linear-gradient(180deg,var(--card) 0%,#0a0a12 100%);
   border-radius:22px;border:1px solid var(--border);
   box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(124,58,237,.2);
   display:flex;flex-direction:column;overflow:hidden;
-  animation:chatIn .3s cubic-bezier(.21,1.02,.73,1);
-}
+  animation:chatIn .3s cubic-bezier(.21,1.02,.73,1);}
 @keyframes chatIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-.chat-head{
-  padding:14px 16px;display:flex;align-items:center;gap:10px;
+.chat-head{padding:14px 16px;display:flex;align-items:center;gap:10px;
   border-bottom:1px solid var(--border);
-  background:linear-gradient(135deg,rgba(255,45,85,.15),rgba(124,58,237,.15));
-}
-.chat-head-icon{
-  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(255,45,85,.15),rgba(124,58,237,.15));}
+.chat-head-icon{width:36px;height:36px;border-radius:10px;
   background:linear-gradient(135deg,var(--primary),var(--accent));
-  display:flex;align-items:center;justify-content:center;
-  color:#fff;
-}
+  display:flex;align-items:center;justify-content:center;color:#fff;}
 .chat-head-icon svg{width:18px;height:18px}
 .chat-head-title{flex:1;font-size:15px;font-weight:900;letter-spacing:-.2px}
 .chat-head-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:1px}
-.chat-close{
-  width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);
+.chat-close{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);
   border:none;color:#fff;cursor:pointer;display:flex;
-  align-items:center;justify-content:center;transition:all .2s;
-}
+  align-items:center;justify-content:center;transition:all .2s;}
 .chat-close:hover{background:rgba(239,68,68,.6)}
 .chat-close svg{width:16px;height:16px}
-
-.chat-messages{
-  flex:1;overflow-y:auto;padding:14px;
-  display:flex;flex-direction:column;gap:10px;
-  scroll-behavior:smooth;
-}
+.chat-messages{flex:1;overflow-y:auto;padding:14px;
+  display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;}
 .chat-messages::-webkit-scrollbar{width:6px}
 .chat-messages::-webkit-scrollbar-thumb{background:var(--card2);border-radius:3px}
-
 .chat-msg{display:flex;gap:8px;animation:msgIn .25s ease}
 @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .chat-msg.me{flex-direction:row-reverse}
-.chat-msg-avatar{
-  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+.chat-msg-avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;
   background:linear-gradient(135deg,var(--accent),var(--primary));
   display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:900;color:#fff;
-}
+  font-size:12px;font-weight:900;color:#fff;}
 .chat-msg.me .chat-msg-avatar{background:linear-gradient(135deg,var(--primary),var(--primary2))}
 .chat-msg-body{max-width:75%;display:flex;flex-direction:column;gap:2px}
 .chat-msg.me .chat-msg-body{align-items:flex-end}
 .chat-msg-name{font-size:10px;font-weight:700;color:var(--muted);padding:0 6px}
-.chat-msg-text{
-  background:var(--card2);padding:8px 12px;border-radius:14px;
-  font-size:13px;line-height:1.4;word-wrap:break-word;color:#fff;
-  font-weight:500;
-}
-.chat-msg.me .chat-msg-text{
-  background:linear-gradient(135deg,var(--primary),var(--primary2));
-  color:#fff;
-}
+.chat-msg-text{background:var(--card2);padding:8px 12px;border-radius:14px;
+  font-size:13px;line-height:1.4;word-wrap:break-word;color:#fff;font-weight:500;}
+.chat-msg.me .chat-msg-text{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;}
 .chat-msg-time{font-size:9px;color:#606070;padding:0 6px}
 .chat-empty{text-align:center;color:var(--muted);font-size:13px;padding:40px 20px;font-weight:500}
-
-.chat-input-wrap{
-  padding:12px;display:flex;gap:8px;align-items:center;
-  border-top:1px solid var(--border);
-  background:rgba(0,0,0,.2);
-}
-.chat-input{
-  flex:1;padding:11px 14px;background:var(--card2);color:#fff;
+.chat-input-wrap{padding:12px;display:flex;gap:8px;align-items:center;
+  border-top:1px solid var(--border);background:rgba(0,0,0,.2);}
+.chat-input{flex:1;padding:11px 14px;background:var(--card2);color:#fff;
   border:1.5px solid var(--border);border-radius:22px;
-  font-size:13px;outline:none;font-family:inherit;
-}
+  font-size:13px;outline:none;font-family:inherit;}
 .chat-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,45,85,.15)}
 .chat-input::placeholder{color:#4a4a60}
-.chat-send{
-  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+.chat-send{width:40px;height:40px;border-radius:50%;flex-shrink:0;
   background:linear-gradient(135deg,var(--primary),var(--primary2));
   border:none;color:#fff;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  transition:all .2s;box-shadow:0 4px 12px rgba(255,45,85,.4);
-}
+  transition:all .2s;box-shadow:0 4px 12px rgba(255,45,85,.4);}
 .chat-send:hover{transform:scale(1.08)}
 .chat-send:active{transform:scale(.95)}
 .chat-send:disabled{opacity:.5;cursor:not-allowed}
@@ -620,7 +673,22 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
   </div>
 
+  <!-- TAB HOME -->
   <div id="tab-home" class="tab-content">
+    <!-- TOP 10 HOT -->
+    <div class="card" id="topHotCard" style="display:none">
+      <div class="card-head">
+        <div class="mark" style="background:linear-gradient(135deg,var(--gold),var(--gold2))">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a0a00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+          </svg>
+        </div>
+        <h3>Phim Hot Nhất</h3>
+      </div>
+      <div class="hot-grid" id="hotMovies"></div>
+    </div>
+
+    <!-- PHIM MỚI -->
     <div class="card">
       <div class="card-head">
         <div class="mark">
@@ -637,12 +705,14 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
   </div>
 
+  <!-- TAB PROFILE -->
   <div id="tab-profile" class="tab-content hidden">
     <div class="card">
       <div class="profile-head">
         <div class="avatar" id="avatarLetter">?</div>
-        <div>
+        <div style="flex:1;min-width:0">
           <div class="profile-name" id="profileName">-</div>
+          <div class="profile-id" id="profileId">-</div>
           <div class="profile-since" id="profileSince">-</div>
         </div>
       </div>
@@ -667,6 +737,30 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
   </div>
 
+  <!-- TAB HISTORY -->
+  <div id="tab-history" class="tab-content hidden">
+    <div class="card">
+      <div class="card-head">
+        <div class="mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h3>Lịch sử</h3>
+      </div>
+
+      <div class="tab-inner">
+        <div class="tab-inner-btn active" data-htab="watch" onclick="switchHistoryTab('watch')">Phim đã xem</div>
+        <div class="tab-inner-btn" data-htab="activity" onclick="switchHistoryTab('activity')">Hoạt động</div>
+      </div>
+
+      <div id="historyWatch"><div class="empty-state">Chưa có lịch sử xem phim</div></div>
+      <div id="historyActivity" class="hidden"><div class="empty-state">Chưa có hoạt động</div></div>
+    </div>
+  </div>
+
+  <!-- TAB CODE -->
   <div id="tab-code" class="tab-content hidden">
     <div class="redeem-hero">
       <div class="icon-mark">
@@ -713,6 +807,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
   </div>
 
+  <!-- NAV -->
   <div class="nav">
     <div class="nav-item active" data-tab="home" onclick="switchPage('home')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -728,6 +823,13 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       </svg>
       <span>Hồ sơ</span>
     </div>
+    <div class="nav-item" data-tab="history" onclick="switchPage('history')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span>Lịch sử</span>
+    </div>
     <div class="nav-item" data-tab="code" onclick="switchPage('code')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 12 20 22 4 22 4 12"/>
@@ -741,8 +843,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- ============ CHAT FAB (NÚT TRÒN AI GÓC TRÊN PHẢI) ============ -->
-<button class="chat-fab" id="chatFab" onclick="openChat()" title="Chat cộng đồng">
+<!-- CHAT FAB -->
+<button class="chat-fab" id="chatFab" onclick="openChat()" title="Chat cộng đồng" style="display:none">
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
     <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/>
@@ -751,7 +853,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   <span class="chat-fab-badge hidden" id="chatBadge">0</span>
 </button>
 
-<!-- ============ CHAT PANEL ============ -->
+<!-- CHAT PANEL -->
 <div class="chat-panel" id="chatPanel">
   <div class="chat-window">
     <div class="chat-head">
@@ -772,11 +874,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
         </svg>
       </button>
     </div>
-
     <div class="chat-messages" id="chatMessages">
       <div class="chat-empty">Đang tải tin nhắn...</div>
     </div>
-
     <div class="chat-input-wrap">
       <input class="chat-input" id="chatInput" placeholder="Nhập tin nhắn..."
         onkeydown="if(event.key==='Enter') sendChat()" maxlength="500">
@@ -805,11 +905,10 @@ let currentEpisodeIndex = 0;
 let pendingPlayer = null;
 let uiHidden = false;
 let uiTimer = null;
-
-// Chat state
 let chatInterval = null;
 let chatLastCount = 0;
 let chatOpened = false;
+let historyTab = 'watch';
 
 const TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -818,6 +917,8 @@ const TOAST_ICONS = {
   info:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
   gift:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'
 };
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function showToast(title, msg, type='info', duration=3500) {
   const c = document.getElementById('toastContainer');
@@ -848,6 +949,20 @@ function showModal(icon, title, msg, onConfirm) {
 function closeModal(){ document.getElementById('modalBg').classList.remove('show'); }
 document.getElementById('modalBg').addEventListener('click', e => { if(e.target.id==='modalBg') closeModal(); });
 
+// ==================== LOG ACTIVITY ====================
+async function logActivity(action, detail){
+  if(!currentUser) return;
+  try {
+    await sb.from('activity_log').insert({
+      user_id: currentUser.id,
+      username: currentUser.username,
+      action: action,
+      detail: detail,
+    });
+  } catch(e){ console.error('log activity:', e); }
+}
+
+// ==================== BAN SCREEN ====================
 function showBanScreen(user){
   document.getElementById('banReasonText').textContent = user.ban_reason || 'Vi phạm quy định của hệ thống';
   document.getElementById('banScreen').classList.add('show');
@@ -856,6 +971,7 @@ function showBanScreen(user){
   document.getElementById('chatFab').style.display = 'none';
 }
 
+// ==================== AUTH ====================
 function switchTab(mode){
   authMode = mode;
   document.querySelectorAll('.auth-tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===mode));
@@ -880,17 +996,21 @@ async function submitAuth(){
       if(password !== confirm){ showToast('Mật khẩu không khớp', 'Nhập lại mật khẩu giống nhau', 'error'); return; }
       const { data: existed } = await sb.from('users').select('id').eq('username', username).maybeSingle();
       if(existed){ showToast('Tên đã tồn tại', 'Hãy chọn tên khác', 'error'); return; }
-      const { data: newUser, error } = await sb.from('users').insert({ username, password, points: 0 }).select().single();
+      const siteId = 'BANG_SOHO_10' + String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+      const { data: newUser, error } = await sb.from('users')
+        .insert({ username, password, points: 0, site_id: siteId }).select().single();
       if(error) throw error;
       currentUser = newUser; saveSession(newUser);
-      showToast('Đăng ký thành công', 'Chào mừng ' + username, 'success');
+      await logActivity('register', 'Đã tạo tài khoản mới');
+      showToast('Đăng ký thành công', 'ID: ' + siteId, 'success');
       setTimeout(enterApp, 700);
     } else {
       const { data: user } = await sb.from('users').select('*').eq('username', username).eq('password', password).maybeSingle();
       if(!user){ showToast('Đăng nhập thất bại', 'Sai tên hoặc mật khẩu', 'error'); return; }
       if(user.banned){ showBanScreen(user); btn.disabled = false; txt.textContent = 'Đăng nhập'; return; }
       currentUser = user; saveSession(user);
-      showToast('Đăng nhập thành công', 'Chào mừng trở lại, ' + username, 'success');
+      await logActivity('login', 'Đăng nhập');
+      showToast('Đăng nhập thành công', 'Chào mừng, ' + username, 'success');
       setTimeout(enterApp, 700);
     }
   } catch(e){ showToast('Có lỗi xảy ra', e.message || String(e), 'error'); }
@@ -899,6 +1019,7 @@ async function submitAuth(){
 
 function saveSession(u){ localStorage.setItem('kpvn_user', JSON.stringify({ id: u.id, username: u.username })); }
 function loadSession(){ try { return JSON.parse(localStorage.getItem('kpvn_user')); } catch { return null; } }
+
 function confirmLogout(){
   showModal('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>', 'Đăng xuất', 'Bạn có chắc muốn đăng xuất?', logout);
 }
@@ -908,7 +1029,7 @@ function logout(){
   document.getElementById('appScreen').classList.add('hidden');
   document.getElementById('authScreen').classList.remove('hidden');
   document.getElementById('banScreen').classList.remove('show');
-  document.getElementById('chatFab').style.display = 'flex';
+  document.getElementById('chatFab').style.display = 'none';
   closeChat();
   document.getElementById('authPass').value = '';
   document.getElementById('authConfirm').value = '';
@@ -923,7 +1044,6 @@ async function enterApp(){
   await refreshUser();
   await loadMovies();
   switchPage('home');
-  // Bắt đầu load chat ngầm
   loadChatMessages();
 }
 
@@ -934,6 +1054,7 @@ async function refreshUser(){
   if(currentUser.banned){ showBanScreen(currentUser); return; }
   document.getElementById('avatarLetter').textContent = currentUser.username[0].toUpperCase();
   document.getElementById('profileName').textContent = currentUser.username;
+  document.getElementById('profileId').textContent = currentUser.site_id ? '🆔 ' + currentUser.site_id : '';
   document.getElementById('statPoints').textContent = currentUser.points || 0;
   const since = currentUser.created_at ? new Date(currentUser.created_at) : new Date();
   document.getElementById('profileSince').textContent = 'Thành viên từ ' + since.toLocaleDateString('vi-VN');
@@ -947,8 +1068,10 @@ function switchPage(tab){
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.tab===tab));
   if(tab==='profile') refreshUser();
   if(tab==='home') loadMovies();
+  if(tab==='history'){ switchHistoryTab(historyTab); }
 }
 
+// ==================== MOVIES ====================
 async function loadMovies(){
   const box = document.getElementById('moviesList');
   try {
@@ -967,10 +1090,49 @@ async function loadMovies(){
       if (!groups[seriesName]) groups[seriesName] = [];
       groups[seriesName].push({ ...s, _ep: epNum });
     }
-    currentMovies = Object.keys(groups).map(name => ({
-      name,
-      episodes: groups[name].sort((a,b) => (a._ep || 0) - (b._ep || 0)),
-    }));
+    currentMovies = Object.keys(groups).map(name => {
+      const eps = groups[name].sort((a,b) => (a._ep || 0) - (b._ep || 0));
+      const totalViews = eps.reduce((sum, e) => sum + (e.views || 0), 0);
+      return {
+        name,
+        episodes: eps,
+        totalViews,
+      };
+    });
+    // Sắp xếp theo tổng views giảm dần cho top hot
+    const sorted = [...currentMovies].sort((a,b) => b.totalViews - a.totalViews);
+
+    // Render TOP HOT (>=10 views)
+    const hotMovies = sorted.filter(m => m.totalViews >= 10).slice(0, 10);
+    const hotCard = document.getElementById('topHotCard');
+    const hotBox = document.getElementById('hotMovies');
+
+    if (hotMovies.length > 0) {
+      hotCard.style.display = 'block';
+      hotBox.innerHTML = hotMovies.map((mv, i) => {
+        const first = mv.episodes[0];
+        const rankClass = i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : '';
+        const idx = currentMovies.findIndex(x => x.name === mv.name);
+        return `
+          <div class="hot-item" onclick="openPointModal(${idx})">
+            <img class="hot-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy">
+            <div class="hot-overlay">
+              <div class="hot-rank ${rankClass}">${i + 1}</div>
+              <div class="hot-info">
+                <div class="hot-title">${esc(mv.name)}</div>
+                <div class="hot-views">
+                  <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                  ${mv.totalViews}
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    } else {
+      hotCard.style.display = 'none';
+    }
+
+    // Render danh sách phim
     box.innerHTML = currentMovies.map((mv, idx) => {
       const first = mv.episodes[0];
       const total = mv.episodes.length;
@@ -981,7 +1143,7 @@ async function loadMovies(){
             <img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy">
             <div class="movie-info">
               <div class="movie-title">${esc(mv.name)}</div>
-              <div class="movie-meta">${total} tập • Kho Phim VN</div>
+              <div class="movie-meta">${total} tập • ${mv.totalViews} lượt xem</div>
               <span class="movie-badge">${isSeries ? 'PHIM BỘ' : 'PHIM LẺ'}</span>
             </div>
           </div>
@@ -996,8 +1158,7 @@ async function loadMovies(){
   }
 }
 
-function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
+// ==================== POINT MODAL ====================
 function openPointModal(idx, epIndex = 0){
   const mv = currentMovies[idx];
   if(!mv) return;
@@ -1010,7 +1171,6 @@ function openPointModal(idx, epIndex = 0){
   document.getElementById('pointBalance').textContent = balance;
   document.getElementById('pointModalBg').classList.add('show');
 }
-
 function closePointModal(){
   document.getElementById('pointModalBg').classList.remove('show');
   pendingPlayer = null;
@@ -1032,16 +1192,21 @@ async function confirmWatch(){
   } catch(e){ showToast('Lỗi trừ điểm', e.message || String(e), 'error'); }
 }
 
-function openPlayer(idx, epIndex = 0) {
+// ==================== PLAYER ====================
+async function openPlayer(idx, epIndex = 0) {
   const mv = currentMovies[idx];
   if (!mv) return;
   currentMovieIndex = idx;
   currentEpisodeIndex = epIndex;
   const ep = mv.episodes[epIndex];
   if (!ep) return;
+
+  // Cập nhật iframe
   document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0`;
   const epLabel = ep._ep ? ` - Tập ${ep._ep}` : '';
   document.getElementById('playerTitle').textContent = mv.name + epLabel;
+
+  // Render episode list
   const epList = document.getElementById('episodeList');
   if (mv.episodes.length > 1) {
     epList.innerHTML = mv.episodes.map((e, i) => `
@@ -1051,12 +1216,31 @@ function openPlayer(idx, epIndex = 0) {
   } else {
     epList.innerHTML = '<div style="color:#aaa;font-size:12px">Phim lẻ - chỉ có 1 tập</div>';
   }
+
+  // Show player
   document.getElementById('playerPage').classList.add('show');
   document.body.style.overflow = 'hidden';
   uiHidden = false;
   document.getElementById('playerTitle').classList.remove('hidden-ui');
   document.getElementById('episodeBar').classList.remove('hidden-ui');
   resetUiTimer();
+
+  // ⚠️ LƯU LỊCH SỬ XEM + TĂNG VIEWS
+  try {
+    // Lưu watch_history
+    await sb.from('watch_history').insert({
+      user_id: currentUser.id,
+      username: currentUser.username,
+      youtube_id: ep.youtube_id,
+      movie_title: mv.name,
+      episode: ep._ep ? 'Tập ' + ep._ep : '',
+      thumbnail: ep.thumbnail || '',
+    });
+    // Tăng views
+    await sb.rpc('increment_views', { p_youtube_id: ep.youtube_id });
+    // Log activity
+    await logActivity('watch', `Đã xem "${mv.name}"${ep._ep ? ' Tập ' + ep._ep : ''}`);
+  } catch(e){ console.error('Watch log:', e); }
 }
 
 function switchEpisode(idx, epIndex){
@@ -1100,14 +1284,105 @@ document.getElementById('playerIframeWrap').addEventListener('click', () => {
   }
 });
 
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    if (document.getElementById('playerPage').classList.contains('show')) closePlayer();
-    closePointModal();
-    if (document.getElementById('chatPanel').classList.contains('show')) closeChat();
+// ==================== HISTORY ====================
+function switchHistoryTab(tab){
+  historyTab = tab;
+  document.querySelectorAll('.tab-inner-btn').forEach(el=>el.classList.toggle('active', el.dataset.htab===tab));
+  if(tab === 'watch'){
+    document.getElementById('historyWatch').classList.remove('hidden');
+    document.getElementById('historyActivity').classList.add('hidden');
+    loadWatchHistory();
+  } else {
+    document.getElementById('historyWatch').classList.add('hidden');
+    document.getElementById('historyActivity').classList.remove('hidden');
+    loadActivityHistory();
   }
-});
+}
 
+async function loadWatchHistory(){
+  if(!currentUser) return;
+  const box = document.getElementById('historyWatch');
+  try {
+    const { data } = await sb.from('watch_history')
+      .select('*').eq('user_id', currentUser.id)
+      .order('watched_at', {ascending:false}).limit(50);
+    if(!data || data.length === 0){
+      box.innerHTML = '<div class="empty-state">Chưa có lịch sử xem phim</div>';
+      return;
+    }
+    box.innerHTML = data.map(h => {
+      const time = new Date(h.watched_at).toLocaleString('vi-VN', {
+        day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'
+      });
+      return `
+        <div class="hist-item" onclick="replayMovie('${esc(h.youtube_id)}','${esc(h.movie_title)}','${esc(h.episode||'')}')">
+          <img class="hist-thumb" src="${esc(h.thumbnail||'')}" alt="" loading="lazy">
+          <div class="hist-info">
+            <div class="hist-title">${esc(h.movie_title)}${h.episode ? ' - ' + esc(h.episode) : ''}</div>
+            <div class="hist-meta">Đã xem phim</div>
+            <div class="hist-time">${time}</div>
+          </div>
+        </div>`;
+    }).join('');
+  } catch(e){
+    box.innerHTML = '<div class="empty-state">Lỗi: ' + esc(e.message) + '</div>';
+  }
+}
+
+async function loadActivityHistory(){
+  if(!currentUser) return;
+  const box = document.getElementById('historyActivity');
+  try {
+    const { data } = await sb.from('activity_log')
+      .select('*').eq('user_id', currentUser.id)
+      .order('created_at', {ascending:false}).limit(50);
+    if(!data || data.length === 0){
+      box.innerHTML = '<div class="empty-state">Chưa có hoạt động</div>';
+      return;
+    }
+    box.innerHTML = data.map(a => {
+      const time = new Date(a.created_at).toLocaleString('vi-VN', {
+        day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'
+      });
+      const icons = {
+        login: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>',
+        register: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
+        code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+        watch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+        chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      };
+      return `
+        <div class="act-item">
+          <div class="act-icon ${a.action}">${icons[a.action] || icons.register}</div>
+          <div class="act-body">
+            <div class="act-action">${esc(a.action === 'login' ? 'Đăng nhập' : a.action === 'register' ? 'Đăng ký' : a.action === 'code' ? 'Nhập code' : a.action === 'watch' ? 'Xem phim' : a.action === 'chat' ? 'Chat' : a.action)}</div>
+            <div class="act-detail">${esc(a.detail || '')}</div>
+            <div class="act-time">${time}</div>
+          </div>
+        </div>`;
+    }).join('');
+  } catch(e){
+    box.innerHTML = '<div class="empty-state">Lỗi: ' + esc(e.message) + '</div>';
+  }
+}
+
+function replayMovie(youtubeId, movieName, episode){
+  // Tìm phim trong currentMovies
+  const idx = currentMovies.findIndex(m => m.name === movieName);
+  if (idx === -1) {
+    showToast('Không tìm thấy phim', 'Phim có thể đã bị xóa', 'warning');
+    return;
+  }
+  // Tìm tập
+  const epIndex = episode ? currentMovies[idx].episodes.findIndex(e => e._ep && 'Tập ' + e._ep === episode) : 0;
+  if (epIndex === -1) {
+    showToast('Không tìm thấy tập', 'Tập phim có thể đã bị xóa', 'warning');
+    return;
+  }
+  openPointModal(idx, epIndex >= 0 ? epIndex : 0);
+}
+
+// ==================== REDEEM ====================
 async function redeemCode(){
   const input = document.getElementById('codeInput');
   const code = input.value.trim().toUpperCase();
@@ -1129,6 +1404,7 @@ async function redeemCode(){
     if(e2) throw e2;
     await sb.from('gift_codes').update({ used_count: gift.used_count + 1 }).eq('code', code);
     currentUser.points = newPoints;
+    await logActivity('code', `Nhập code ${code} — +${gift.points} điểm`);
     showToast('Nhận quà thành công!', `+${gift.points} điểm — Tổng: ${newPoints} điểm`, 'gift', 4500);
     input.value = '';
     refreshUser();
@@ -1136,7 +1412,7 @@ async function redeemCode(){
   finally { btn.disabled = false; btnText.textContent = 'Nhận quà ngay'; }
 }
 
-// ==================== CHAT CỘNG ĐỒNG ====================
+// ==================== CHAT ====================
 function openChat(){
   document.getElementById('chatPanel').classList.add('show');
   chatOpened = true;
@@ -1146,7 +1422,6 @@ function openChat(){
   chatInterval = setInterval(loadChatMessages, 3000);
   setTimeout(() => document.getElementById('chatInput').focus(), 300);
 }
-
 function closeChat(){
   document.getElementById('chatPanel').classList.remove('show');
   chatOpened = false;
@@ -1157,10 +1432,8 @@ async function loadChatMessages(){
   try {
     const { data: msgs } = await sb.from('chat_messages').select('*')
       .order('created_at', {ascending: true}).limit(100);
-
     const box = document.getElementById('chatMessages');
     if(!box) return;
-
     if(chatOpened){
       if(!msgs || msgs.length === 0){
         box.innerHTML = '<div class="chat-empty">Chưa có tin nhắn nào. Hãy là người đầu tiên!</div>';
@@ -1191,7 +1464,7 @@ async function loadChatMessages(){
       }
       chatLastCount = msgs ? msgs.length : 0;
     }
-  } catch(e){ console.error('Chat load error:', e); }
+  } catch(e){ console.error('Chat load:', e); }
 }
 
 async function sendChat(){
@@ -1201,7 +1474,6 @@ async function sendChat(){
   if(!msg) return;
   if(!currentUser) return showToast('Lỗi', 'Bạn chưa đăng nhập', 'error');
   if(msg.length > 500) return showToast('Lỗi', 'Tin nhắn quá dài', 'warning');
-
   btn.disabled = true;
   try {
     const { error } = await sb.from('chat_messages').insert({
@@ -1211,6 +1483,7 @@ async function sendChat(){
     });
     if(error) throw error;
     input.value = '';
+    await logActivity('chat', `Nhắn: ${msg.substring(0, 50)}${msg.length > 50 ? '...' : ''}`);
     await loadChatMessages();
   } catch(e){
     showToast('Lỗi gửi tin nhắn', e.message || String(e), 'error');
@@ -1220,13 +1493,21 @@ async function sendChat(){
   }
 }
 
-// Cập nhật badge chat ngầm khi đóng chat
 setInterval(() => {
   if(currentUser && !chatOpened) loadChatMessages();
 }, 5000);
 
 document.getElementById('chatPanel').addEventListener('click', e => {
   if(e.target.id === 'chatPanel') closeChat();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('playerPage').classList.contains('show')) closePlayer();
+    closePointModal();
+    if (document.getElementById('chatPanel').classList.contains('show')) closeChat();
+    closeModal();
+  }
 });
 
 // ==================== INIT ====================
@@ -1245,7 +1526,6 @@ document.getElementById('chatPanel').addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && !document.getElementById('authScreen').classList.contains('hidden')) submitAuth();
   if(e.key === 'Enter' && !document.getElementById('tab-code').classList.contains('hidden')) redeemCode();
-  if(e.key === 'Escape') closeModal();
 });
 </script>
 </body>
