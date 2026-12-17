@@ -25,8 +25,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(circle at 15% 15%,rgba(255,45,85,.18),transparent 45%),
              radial-gradient(circle at 85% 85%,rgba(124,58,237,.18),transparent 45%)}
 .app{position:relative;z-index:1;max-width:680px;margin:auto;padding:16px}
-
-/* ============ BRAND ============ */
 .brand{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 0 14px}
 .brand-mark{width:44px;height:44px;border-radius:14px;flex-shrink:0;
   background:linear-gradient(135deg,var(--primary),var(--accent));
@@ -40,8 +38,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:linear-gradient(135deg,#fff 30%,#ff6b8a 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-sub{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:2.5px;margin-top:3px}
-
-/* ============ CARD ============ */
 .card{background:linear-gradient(180deg,var(--card) 0%,#101018 100%);
   border-radius:22px;padding:20px;margin-bottom:16px;border:1px solid var(--border);
   box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
@@ -53,8 +49,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .card-head .mark svg{width:18px;height:18px}
 .card-head h3{font-size:15px;font-weight:800;letter-spacing:-.2px}
-
-/* ============ FIELD ============ */
 .field{position:relative;margin-bottom:12px}
 .field .lead{position:absolute;left:14px;top:50%;transform:translateY(-50%);
   width:20px;height:20px;color:var(--muted);pointer-events:none;
@@ -65,8 +59,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   transition:all .2s;font-family:inherit}
 .field input:focus{border-color:var(--primary);background:#22223a;box-shadow:0 0 0 3px rgba(255,45,85,.15)}
 .field input::placeholder{color:#4a4a60}
-
-/* ============ BTN ============ */
 .btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:800;
   cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
   transition:all .18s;font-family:inherit;position:relative;overflow:hidden;letter-spacing:.2px}
@@ -81,10 +73,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a0a00;box-shadow:0 10px 30px rgba(251,191,36,.35)}
 .btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
 .btn-ghost:hover{color:#fff;background:#25253a}
-
-/* ============ MOVIE CARD ============ */
 .movie{background:var(--card2);border-radius:16px;overflow:hidden;margin-bottom:14px;
-  border:1px solid var(--border);transition:all .2s;cursor:pointer}
+  border:1px solid var(--border);transition:all .2s;cursor:pointer;position:relative}
 .movie:hover{border-color:rgba(255,45,85,.3);transform:translateY(-2px);
   box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .movie-head{display:flex;gap:12px;padding:12px}
@@ -102,72 +92,47 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   box-shadow:0 4px 12px rgba(255,45,85,.5)}
 .movie-play svg{width:14px;height:14px;fill:#fff}
 
-/* ============ MOVIE PLAYER PAGE ============ */
-.player-page{
-  position:fixed;inset:0;z-index:200;
-  background:#000;display:none;flex-direction:column;
-  animation:pageIn .3s ease;
-}
+/* PLAYER */
+.player-page{position:fixed;inset:0;z-index:200;background:#000;display:none;
+  flex-direction:column;animation:pageIn .3s ease}
 .player-page.show{display:flex}
 @keyframes pageIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-
-.player-topbar{
-  position:absolute;top:0;left:0;right:0;z-index:10;
+.player-topbar{position:absolute;top:0;left:0;right:0;z-index:10;
   padding:14px 16px;display:flex;align-items:center;gap:10px;
   background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,transparent 100%);
-  transition:opacity .3s;
-}
-.player-topbar.hidden-ui{opacity:0;pointer-events:none}
-.back-btn{
-  width:42px;height:42px;border-radius:12px;flex-shrink:0;
-  background:rgba(255,255,255,.15);backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.2);
+  pointer-events:none}
+.player-topbar > *{pointer-events:auto}
+.back-btn{width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.25);
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;transition:all .2s;color:#fff;
-}
-.back-btn:hover{background:rgba(255,255,255,.25);transform:scale(1.05)}
+  box-shadow:0 4px 12px rgba(0,0,0,.5);position:relative;z-index:20}
+.back-btn:hover{background:rgba(255,45,85,.8);transform:scale(1.05)}
 .back-btn:active{transform:scale(.95)}
-.back-btn svg{width:20px;height:20px}
-.player-title{
-  flex:1;min-width:0;font-size:14px;font-weight:800;color:#fff;
+.back-btn svg{width:20px;height:20px;pointer-events:none}
+.player-title{flex:1;min-width:0;font-size:14px;font-weight:800;color:#fff;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  text-shadow:0 2px 8px rgba(0,0,0,.8);
-}
-
-.player-iframe-wrap{
-  position:relative;width:100%;height:100%;
-  display:flex;align-items:center;justify-content:center;
-  background:#000;
-}
-.player-iframe-wrap iframe{
-  width:100%;height:100%;border:none;
-}
-
-.episode-bar{
-  position:absolute;bottom:0;left:0;right:0;z-index:10;
+  text-shadow:0 2px 8px rgba(0,0,0,.8);transition:opacity .3s}
+.player-title.hidden-ui{opacity:0;pointer-events:none}
+.player-iframe-wrap{position:relative;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;background:#000}
+.player-iframe-wrap iframe{width:100%;height:100%;border:none}
+.episode-bar{position:absolute;bottom:0;left:0;right:0;z-index:10;
   background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,transparent 100%);
-  padding:16px 12px;
-  max-height:40vh;overflow-y:auto;
-  transition:opacity .3s;
-}
+  padding:16px 12px;max-height:40vh;overflow-y:auto;transition:opacity .3s}
 .episode-bar.hidden-ui{opacity:0;pointer-events:none}
-.episode-bar-label{
-  font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;
-  letter-spacing:1.5px;margin-bottom:10px;opacity:.8;
-}
+.episode-bar-label{font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;
+  letter-spacing:1.5px;margin-bottom:10px;opacity:.8}
 .episode-list{display:flex;flex-wrap:wrap;gap:8px}
-.ep-chip{
-  padding:8px 14px;border-radius:10px;
-  background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.15);
+.ep-chip{padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.12);
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);
   color:#fff;font-size:12px;font-weight:700;cursor:pointer;
-  transition:all .2s;min-width:64px;text-align:center;
-}
+  transition:all .2s;min-width:64px;text-align:center}
 .ep-chip:hover{background:rgba(255,255,255,.25);transform:translateY(-1px)}
 .ep-chip.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
   border-color:transparent;box-shadow:0 4px 16px rgba(255,45,85,.6)}
 
-/* ============ NAV ============ */
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:100;
   background:rgba(13,13,22,.92);backdrop-filter:blur(24px);
   border-top:1px solid var(--border);display:flex;padding:10px 8px 14px;
@@ -182,8 +147,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   transform:translateX(-50%);width:36px;height:3px;border-radius:0 0 6px 6px;
   background:linear-gradient(90deg,var(--primary),var(--accent));
   box-shadow:0 2px 12px var(--primary)}
-
-/* ============ AUTH ============ */
 .auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;
   padding:20px;position:relative;z-index:1}
 .auth-box{width:100%;max-width:400px}
@@ -206,8 +169,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .auth-tab svg{width:15px;height:15px}
 .auth-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
   color:#fff;box-shadow:0 4px 12px rgba(255,45,85,.3)}
-
-/* ============ PROFILE ============ */
 .profile-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .avatar{width:68px;height:68px;border-radius:50%;flex-shrink:0;
   background:linear-gradient(135deg,var(--primary),var(--accent));
@@ -229,8 +190,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .stat-label{font-size:10.5px;color:var(--muted);margin-top:4px;
   text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
-
-/* ============ REDEEM ============ */
 .redeem-hero{background:linear-gradient(135deg,rgba(255,45,85,.14),rgba(124,58,237,.14));
   border:1px solid rgba(255,45,85,.28);padding:20px;border-radius:18px;
   text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
@@ -246,8 +205,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .redeem-hero .icon-mark svg{width:28px;height:28px;color:#1a0a00}
 .redeem-hero h3{font-size:16px;margin-bottom:4px;font-weight:800}
 .redeem-hero p{font-size:12.5px;color:var(--muted);font-weight:500}
-
-/* ============ STATE ============ */
 .hidden{display:none!important}
 .loading{text-align:center;padding:32px;color:var(--muted);font-size:14px;font-weight:500}
 .spinner{display:inline-block;width:20px;height:20px;
@@ -255,8 +212,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   border-top-color:var(--primary);border-radius:50%;
   animation:spin .8s linear infinite;margin-right:10px;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* ============ TOAST ============ */
 .toast-container{position:fixed;top:16px;left:50%;transform:translateX(-50%);
   z-index:9999;display:flex;flex-direction:column;gap:10px;
   width:calc(100% - 32px);max-width:420px;pointer-events:none}
@@ -291,8 +246,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .toast.info{--toast-color:var(--info)}
 .toast.gift{--toast-color:var(--gold)}
 .toast.gift .toast-icon{background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(245,158,11,.25))}
-
-/* ============ MODAL ============ */
 .modal-bg{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
   display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
 .modal-bg.show{display:flex}
@@ -312,10 +265,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 </head>
 <body>
 
-<!-- ============ TOAST ============ -->
 <div class="toast-container" id="toastContainer"></div>
 
-<!-- ============ MODAL ============ -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <div class="modal-icon" id="modalIcon"></div>
@@ -328,9 +279,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- ============ PLAYER PAGE (XEM PHIM) ============ -->
 <div id="playerPage" class="player-page">
-  <div class="player-topbar" id="playerTopbar">
+  <div class="player-topbar">
     <button class="back-btn" onclick="closePlayer()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 18 9 12 15 6"/>
@@ -338,18 +288,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </button>
     <div class="player-title" id="playerTitle">Đang tải...</div>
   </div>
-
   <div class="player-iframe-wrap" id="playerIframeWrap">
     <iframe id="playerIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
-
   <div class="episode-bar" id="episodeBar">
     <div class="episode-bar-label">Chọn tập khác</div>
     <div class="episode-list" id="episodeList"></div>
   </div>
 </div>
 
-<!-- ============ AUTH SCREEN ============ -->
 <div id="authScreen" class="auth-screen">
   <div class="auth-box">
     <div class="auth-logo-wrap">
@@ -364,7 +311,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     </div>
     <h1 class="auth-title">Kho Phim VN</h1>
     <p class="auth-sub">Đăng nhập để xem phim và nhận quà</p>
-
     <div class="card">
       <div class="auth-tabs">
         <div class="auth-tab active" data-tab="login" onclick="switchTab('login')">
@@ -381,7 +327,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
           Đăng ký
         </div>
       </div>
-
       <div class="field">
         <span class="lead">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -408,7 +353,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
         </span>
         <input id="authConfirm" type="password" placeholder="Nhập lại mật khẩu">
       </div>
-
       <button id="authBtn" class="btn btn-primary" onclick="submitAuth()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
@@ -421,7 +365,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   </div>
 </div>
 
-<!-- ============ APP ============ -->
 <div id="appScreen" class="app hidden">
   <div class="brand">
     <div class="brand-mark">
@@ -437,8 +380,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       <div class="brand-sub">PHIM HAY MỖI NGÀY</div>
     </div>
   </div>
-
-  <!-- TAB HOME -->
   <div id="tab-home" class="tab-content">
     <div class="card">
       <div class="card-head">
@@ -455,8 +396,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       <div id="moviesList"><div class="loading"><span class="spinner"></span>Đang tải phim...</div></div>
     </div>
   </div>
-
-  <!-- TAB PROFILE -->
   <div id="tab-profile" class="tab-content hidden">
     <div class="card">
       <div class="profile-head">
@@ -486,8 +425,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       </button>
     </div>
   </div>
-
-  <!-- TAB CODE -->
   <div id="tab-code" class="tab-content hidden">
     <div class="redeem-hero">
       <div class="icon-mark">
@@ -502,7 +439,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       <h3>Nhập code quà tặng</h3>
       <p>Admin gửi code qua Telegram bot</p>
     </div>
-
     <div class="card">
       <div class="card-head">
         <div class="mark">
@@ -512,7 +448,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
         </div>
         <h3>Nhập mã code</h3>
       </div>
-
       <div class="field">
         <span class="lead">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -523,7 +458,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
         <input id="codeInput" placeholder="BHXXXXXXXX"
           style="text-transform:uppercase;letter-spacing:2px;font-weight:800;text-align:center">
       </div>
-
       <button class="btn btn-gold" id="redeemBtn" onclick="redeemCode()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 12 20 22 4 22 4 12"/>
@@ -536,8 +470,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
       </button>
     </div>
   </div>
-
-  <!-- NAV -->
   <div class="nav">
     <div class="nav-item active" data-tab="home" onclick="switchPage('home')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -573,12 +505,11 @@ const sb = supabase.createClient(API_URL, API_KEY);
 
 let currentUser = null;
 let authMode = 'login';
-let currentMovies = [];   // lưu để dùng cho player
+let currentMovies = [];
 let currentMovieIndex = -1;
 let uiHidden = false;
 let uiTimer = null;
 
-// ==================== TOAST ====================
 const TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
   error:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
@@ -587,33 +518,24 @@ const TOAST_ICONS = {
   gift:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'
 };
 
-function showToast(title, msg, type = 'info', duration = 3500) {
-  const container = document.getElementById('toastContainer');
-  const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
-  toast.innerHTML = `
+function showToast(title, msg, type='info', duration=3500) {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `
     <div class="toast-icon">${TOAST_ICONS[type] || TOAST_ICONS.info}</div>
     <div class="toast-content">
       <div class="toast-title">${esc(title)}</div>
       ${msg ? `<div class="toast-msg">${esc(msg)}</div>` : ''}
     </div>
     <button class="toast-close" onclick="this.parentElement.remove()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
-    </button>
-  `;
-  container.appendChild(toast);
-  toast._timer = setTimeout(() => dismissToast(toast), duration);
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>`;
+  c.appendChild(t);
+  t._timer = setTimeout(() => dismissToast(t), duration);
 }
-function dismissToast(toast) {
-  if(!toast.parentElement) return;
-  clearTimeout(toast._timer);
-  toast.classList.add('out');
-  setTimeout(() => toast.remove(), 300);
-}
+function dismissToast(t){ if(!t.parentElement) return; clearTimeout(t._timer); t.classList.add('out'); setTimeout(()=>t.remove(),300); }
 
-// ==================== MODAL ====================
 function showModal(icon, title, msg, onConfirm) {
   const bg = document.getElementById('modalBg');
   document.getElementById('modalIcon').innerHTML = icon;
@@ -622,12 +544,9 @@ function showModal(icon, title, msg, onConfirm) {
   document.getElementById('modalOk').onclick = () => { closeModal(); onConfirm && onConfirm(); };
   bg.classList.add('show');
 }
-function closeModal() { document.getElementById('modalBg').classList.remove('show'); }
-document.getElementById('modalBg').addEventListener('click', e => {
-  if(e.target.id === 'modalBg') closeModal();
-});
+function closeModal(){ document.getElementById('modalBg').classList.remove('show'); }
+document.getElementById('modalBg').addEventListener('click', e => { if(e.target.id==='modalBg') closeModal(); });
 
-// ==================== AUTH ====================
 function switchTab(mode){
   authMode = mode;
   document.querySelectorAll('.auth-tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===mode));
@@ -638,7 +557,7 @@ function switchTab(mode){
 async function submitAuth(){
   const username = document.getElementById('authUser').value.trim();
   const password = document.getElementById('authPass').value;
-  const confirm  = document.getElementById('authConfirm').value;
+  const confirm = document.getElementById('authConfirm').value;
   const btn = document.getElementById('authBtn');
   const txt = document.getElementById('authBtnText');
 
@@ -652,39 +571,26 @@ async function submitAuth(){
       if(password !== confirm){ showToast('Mật khẩu không khớp', 'Nhập lại mật khẩu giống nhau', 'error'); return; }
       const { data: existed } = await sb.from('users').select('id').eq('username', username).maybeSingle();
       if(existed){ showToast('Tên đã tồn tại', 'Hãy chọn tên khác', 'error'); return; }
-      const { data: newUser, error } = await sb.from('users')
-        .insert({ username, password, points: 0 }).select().single();
+      const { data: newUser, error } = await sb.from('users').insert({ username, password, points: 0 }).select().single();
       if(error) throw error;
       currentUser = newUser; saveSession(newUser);
       showToast('Đăng ký thành công', 'Chào mừng ' + username, 'success');
       setTimeout(enterApp, 700);
     } else {
-      const { data: user } = await sb.from('users')
-        .select('*').eq('username', username).eq('password', password).maybeSingle();
+      const { data: user } = await sb.from('users').select('*').eq('username', username).eq('password', password).maybeSingle();
       if(!user){ showToast('Đăng nhập thất bại', 'Sai tên hoặc mật khẩu', 'error'); return; }
       currentUser = user; saveSession(user);
       showToast('Đăng nhập thành công', 'Chào mừng trở lại, ' + username, 'success');
       setTimeout(enterApp, 700);
     }
-  } catch(e){
-    showToast('Có lỗi xảy ra', e.message || String(e), 'error');
-  } finally {
-    btn.disabled = false;
-    txt.textContent = authMode==='login' ? 'Đăng nhập' : 'Tạo tài khoản';
-  }
+  } catch(e){ showToast('Có lỗi xảy ra', e.message || String(e), 'error'); }
+  finally { btn.disabled = false; txt.textContent = authMode==='login' ? 'Đăng nhập' : 'Tạo tài khoản'; }
 }
 
-function saveSession(user){
-  localStorage.setItem('kpvn_user', JSON.stringify({ id: user.id, username: user.username }));
-}
-function loadSession(){
-  try { return JSON.parse(localStorage.getItem('kpvn_user')); } catch { return null; }
-}
+function saveSession(u){ localStorage.setItem('kpvn_user', JSON.stringify({ id: u.id, username: u.username })); }
+function loadSession(){ try { return JSON.parse(localStorage.getItem('kpvn_user')); } catch { return null; } }
 function confirmLogout(){
-  showModal(
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
-    'Đăng xuất', 'Bạn có chắc muốn đăng xuất không?', logout
-  );
+  showModal('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>', 'Đăng xuất', 'Bạn có chắc muốn đăng xuất?', logout);
 }
 function logout(){
   localStorage.removeItem('kpvn_user');
@@ -697,7 +603,6 @@ function logout(){
   showToast('Đã đăng xuất', 'Hẹn gặp lại bạn', 'info');
 }
 
-// ==================== APP ====================
 async function enterApp(){
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appScreen').classList.remove('hidden');
@@ -715,32 +620,27 @@ async function refreshUser(){
   document.getElementById('statPoints').textContent = currentUser.points || 0;
   const since = currentUser.created_at ? new Date(currentUser.created_at) : new Date();
   document.getElementById('profileSince').textContent = 'Thành viên từ ' + since.toLocaleDateString('vi-VN');
-  const { count } = await sb.from('code_redemptions').select('*', {count:'exact', head:true})
-    .eq('user_id', currentUser.id);
+  const { count } = await sb.from('code_redemptions').select('*', {count:'exact', head:true}).eq('user_id', currentUser.id);
   document.getElementById('statCodes').textContent = count || 0;
 }
 
 function switchPage(tab){
   document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden'));
-  document.getElementById('tab-' + tab).classList.remove('hidden');
+  document.getElementById('tab-'+tab).classList.remove('hidden');
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.tab===tab));
-  if(tab === 'profile') refreshUser();
-  if(tab === 'home') loadMovies();
+  if(tab==='profile') refreshUser();
+  if(tab==='home') loadMovies();
 }
 
-// ==================== MOVIES ====================
 async function loadMovies(){
   const box = document.getElementById('moviesList');
   try {
-    const { data: songs, error } = await sb.from('songs').select('*')
-      .order('added_at', {ascending:false}).limit(200);
+    const { data: songs, error } = await sb.from('songs').select('*').order('added_at', {ascending:false}).limit(200);
     if(error) throw error;
     if(!songs || songs.length === 0){
       box.innerHTML = '<div class="loading">Chưa có phim. Admin sẽ cập nhật sớm.</div>';
       return;
     }
-
-    // Nhóm theo tên phim
     const groups = {};
     for (const s of songs) {
       const title = s.title || 'Không có tên';
@@ -750,19 +650,16 @@ async function loadMovies(){
       if (!groups[seriesName]) groups[seriesName] = [];
       groups[seriesName].push({ ...s, _ep: epNum });
     }
-
-    // Sắp xếp tập
     currentMovies = Object.keys(groups).map(name => ({
       name,
       episodes: groups[name].sort((a,b) => (a._ep || 0) - (b._ep || 0)),
     }));
-
     box.innerHTML = currentMovies.map((mv, idx) => {
       const first = mv.episodes[0];
       const total = mv.episodes.length;
       const isSeries = total > 1 || first._ep;
       return `
-        <div class="movie" onclick="openPlayer(${idx})" style="position:relative">
+        <div class="movie" onclick="openPlayer(${idx})">
           <div class="movie-head">
             <img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy">
             <div class="movie-info">
@@ -774,8 +671,7 @@ async function loadMovies(){
           <div class="movie-play">
             <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </div>
-        </div>
-      `;
+        </div>`;
     }).join('');
   } catch(e){
     box.innerHTML = '<div class="loading">Lỗi tải phim: ' + esc(e.message) + '</div>';
@@ -785,43 +681,28 @@ async function loadMovies(){
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-// ==================== PLAYER ====================
 function openPlayer(idx, epIndex = 0) {
   const mv = currentMovies[idx];
   if (!mv) return;
   currentMovieIndex = idx;
-
   const ep = mv.episodes[epIndex];
   if (!ep) return;
-
-  // Cập nhật iframe
-  document.getElementById('playerIframe').src =
-    `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0`;
-
-  // Cập nhật tiêu đề
+  document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0`;
   const epLabel = ep._ep ? ` - Tập ${ep._ep}` : '';
   document.getElementById('playerTitle').textContent = mv.name + epLabel;
-
-  // Render danh sách tập
   const epList = document.getElementById('episodeList');
   if (mv.episodes.length > 1) {
     epList.innerHTML = mv.episodes.map((e, i) => `
-      <button class="ep-chip ${i === epIndex ? 'active' : ''}"
-              onclick="openPlayer(${idx}, ${i})">
+      <button class="ep-chip ${i === epIndex ? 'active' : ''}" onclick="openPlayer(${idx}, ${i})">
         ${e._ep ? 'Tập ' + e._ep : 'Xem'}
-      </button>
-    `).join('');
+      </button>`).join('');
   } else {
     epList.innerHTML = '<div style="color:#aaa;font-size:12px">Phim lẻ - chỉ có 1 tập</div>';
   }
-
-  // Hiện player
   document.getElementById('playerPage').classList.add('show');
   document.body.style.overflow = 'hidden';
-
-  // Khôi phục UI
   uiHidden = false;
-  document.getElementById('playerTopbar').classList.remove('hidden-ui');
+  document.getElementById('playerTitle').classList.remove('hidden-ui');
   document.getElementById('episodeBar').classList.remove('hidden-ui');
   resetUiTimer();
 }
@@ -830,7 +711,7 @@ function closePlayer() {
   document.getElementById('playerPage').classList.remove('show');
   document.getElementById('playerIframe').src = '';
   document.body.style.overflow = '';
-  document.getElementById('playerTopbar').classList.remove('hidden-ui');
+  document.getElementById('playerTitle').classList.remove('hidden-ui');
   document.getElementById('episodeBar').classList.remove('hidden-ui');
   uiHidden = false;
   if (uiTimer) clearTimeout(uiTimer);
@@ -840,70 +721,54 @@ function resetUiTimer() {
   if (uiTimer) clearTimeout(uiTimer);
   uiTimer = setTimeout(() => {
     if (document.getElementById('playerPage').classList.contains('show')) {
-      document.getElementById('playerTopbar').classList.add('hidden-ui');
+      document.getElementById('playerTitle').classList.add('hidden-ui');
       document.getElementById('episodeBar').classList.add('hidden-ui');
       uiHidden = true;
     }
-  }, 4000); // ẩn sau 4s
+  }, 4000);
 }
 
-// Bấm vào vùng player để hiện/ẩn UI
 document.getElementById('playerIframeWrap').addEventListener('click', () => {
   if (uiHidden) {
-    document.getElementById('playerTopbar').classList.remove('hidden-ui');
+    document.getElementById('playerTitle').classList.remove('hidden-ui');
     document.getElementById('episodeBar').classList.remove('hidden-ui');
     uiHidden = false;
     resetUiTimer();
   }
 });
 
-// Nút ESC để đóng player
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && document.getElementById('playerPage').classList.contains('show')) {
-    closePlayer();
-  }
+  if (e.key === 'Escape' && document.getElementById('playerPage').classList.contains('show')) closePlayer();
 });
 
-// ==================== REDEEM ====================
 async function redeemCode(){
   const input = document.getElementById('codeInput');
   const code = input.value.trim().toUpperCase();
   const btn = document.getElementById('redeemBtn');
   const btnText = document.getElementById('redeemBtnText');
   if(!code) return showToast('Chưa nhập code', 'Nhập mã code để nhận quà', 'warning');
-
   btn.disabled = true; btnText.textContent = 'Đang xử lý...';
   try {
     const { data: gift } = await sb.from('gift_codes').select('*').eq('code', code).maybeSingle();
     if(!gift) throw new Error('Code không tồn tại');
     if(gift.expires_at && new Date(gift.expires_at) < new Date()) throw new Error('Code đã hết hạn');
     if(gift.used_count >= gift.max_uses) throw new Error('Code đã hết lượt sử dụng');
-
-    const { data: used } = await sb.from('code_redemptions').select('id')
-      .eq('code', code).eq('user_id', currentUser.id).maybeSingle();
+    const { data: used } = await sb.from('code_redemptions').select('id').eq('code', code).eq('user_id', currentUser.id).maybeSingle();
     if(used) throw new Error('Bạn đã dùng code này rồi');
-
     const { error: e1 } = await sb.from('code_redemptions').insert({ code, user_id: currentUser.id });
     if(e1) throw e1;
-
     const newPoints = (currentUser.points || 0) + gift.points;
     const { error: e2 } = await sb.from('users').update({ points: newPoints }).eq('id', currentUser.id);
     if(e2) throw e2;
-
     await sb.from('gift_codes').update({ used_count: gift.used_count + 1 }).eq('code', code);
-
     currentUser.points = newPoints;
     showToast('Nhận quà thành công!', `+${gift.points} điểm — Tổng: ${newPoints} điểm`, 'gift', 4500);
     input.value = '';
     refreshUser();
-  } catch(e){
-    showToast('Không thể nhận quà', e.message || String(e), 'error');
-  } finally {
-    btn.disabled = false; btnText.textContent = 'Nhận quà ngay';
-  }
+  } catch(e){ showToast('Không thể nhận quà', e.message || String(e), 'error'); }
+  finally { btn.disabled = false; btnText.textContent = 'Nhận quà ngay'; }
 }
 
-// ==================== INIT ====================
 (async function init(){
   const session = loadSession();
   if(session){
