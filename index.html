@@ -292,7 +292,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .token-actions .btn{flex:1;padding:13px}
 .forgot-link{text-align:center;margin-top:14px;font-size:13px;color:var(--primary);cursor:pointer;font-weight:700;text-decoration:underline}
 .forgot-link:hover{color:var(--primary2)}
-/* YOUTUBE AI SECTION */
+/* YOUTUBE AI */
 .yt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .yt-card{background:var(--card2);border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:all .2s;cursor:pointer;position:relative}
 .yt-card:hover{transform:translateY(-3px);border-color:rgba(255,45,85,.4);box-shadow:0 12px 30px rgba(0,0,0,.5)}
@@ -302,9 +302,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .yt-meta{font-size:10px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:4px}
 .yt-play{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,45,85,.9);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.5);pointer-events:none}
 .yt-play svg{width:12px;height:12px;fill:#fff;margin-left:1px}
-.yt-shimmer{background:linear-gradient(90deg,var(--card2) 25%,#25253a 50%,var(--card2) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:14px;height:140px}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-/* TOKEN SETTINGS IN PROFILE */
+.yt-search-box{display:flex;gap:8px;margin-bottom:14px}
+.yt-search-box input{flex:1;padding:12px 14px;background:var(--card2);color:#fff;border:1.5px solid var(--border);border-radius:14px;font-size:13.5px;outline:none;font-family:inherit}
+.yt-search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,45,85,.15)}
+.yt-search-box button{padding:12px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;font-family:inherit;white-space:nowrap}
+/* TOKEN SETTINGS */
 .token-settings-box{margin-top:16px;border-top:1px solid var(--border);padding-top:16px}
 .token-toggle-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 16px;background:var(--card2);border:1px solid var(--border);border-radius:14px;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
 .token-toggle-btn:hover{background:#25253a;color:#fff}
@@ -313,36 +315,20 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .token-panel{margin-top:10px;padding:16px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.25);border-radius:16px;display:none;animation:fadeIn .3s ease}
 .token-panel.show{display:block}
 .token-panel h4{font-size:13px;font-weight:800;color:var(--accent2);margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.token-panel h4 svg{width:16px;height:16px}
-.token-panel .field{margin-bottom:10px}
-.token-panel .field input{padding:13px 14px 13px 42px;font-size:13.5px}
-.token-panel .btn{padding:13px;font-size:13.5px}
-/* COPY TOAST */
 .copy-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);z-index:10001;background:rgba(16,185,129,.95);color:#fff;padding:12px 24px;border-radius:14px;font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(16,185,129,.4);opacity:0;transition:all .3s cubic-bezier(.21,1.02,.73,1);pointer-events:none;display:flex;align-items:center;gap:8px}
 .copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .copy-toast svg{width:16px;height:16px}
-/* SEARCH BOX FOR YOUTUBE */
-.yt-search-box{display:flex;gap:8px;margin-bottom:14px}
-.yt-search-box input{flex:1;padding:12px 14px;background:var(--card2);color:#fff;border:1.5px solid var(--border);border-radius:14px;font-size:13.5px;outline:none;font-family:inherit}
-.yt-search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,45,85,.15)}
-.yt-search-box input::placeholder{color:#4a4a60}
-.yt-search-box button{padding:12px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;font-family:inherit;white-space:nowrap}
-.yt-search-box button:hover{transform:scale(1.03)}
-.yt-search-box button svg{width:15px;height:15px}
 </style>
 </head>
 <body>
 
-<!-- TOAST -->
 <div class="toast-container" id="toastContainer"></div>
 
-<!-- COPY TOAST -->
 <div class="copy-toast" id="copyToast">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
   Đã sao chép!
 </div>
 
-<!-- BAN SCREEN -->
 <div class="ban-screen" id="banScreen">
   <div class="ban-box">
     <div class="ban-icon">
@@ -361,14 +347,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
   </div>
 </div>
 
-<!-- POINT MODAL -->
 <div class="point-modal-bg" id="pointModalBg">
   <div class="point-modal">
     <div class="point-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/>
-        <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
-        <line x1="12" y1="6" x2="12" y2="18"/>
+        <circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="18"/>
       </svg>
     </div>
     <h3 class="point-title">Xem Phim Mất Điểm</h3>
@@ -382,7 +365,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
   </div>
 </div>
 
-<!-- MODAL XÁC NHẬN -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <div class="modal-icon" id="modalIcon"></div>
@@ -395,34 +377,25 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
   </div>
 </div>
 
-<!-- MODAL QUÊN MẬT KHẨU -->
 <div class="token-modal-bg" id="forgotModal">
   <div class="token-modal">
     <h3>🔐 Quên Mật Khẩu</h3>
     <p>Nhập <b>token</b> được admin gửi cho bạn để đặt lại mật khẩu</p>
     <div class="field">
       <span class="lead">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </span>
       <input id="forgotToken" placeholder="BANG_XXXX_XXXX" style="text-transform:uppercase;letter-spacing:2px;font-weight:700;text-align:center">
     </div>
     <div class="field">
       <span class="lead">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </span>
-      <input id="forgotNewPass" type="password" placeholder="Mật khẩu mới (từ 4 ký tự)">
+      <input id="forgotNewPass" type="password" placeholder="Mật khẩu mới">
     </div>
     <div class="field">
       <span class="lead">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 13l4 4L19 7"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
       </span>
       <input id="forgotConfirm" type="password" placeholder="Nhập lại mật khẩu mới">
     </div>
@@ -433,13 +406,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
   </div>
 </div>
 
-<!-- PLAYER -->
 <div id="playerPage" class="player-page">
   <div class="player-topbar">
     <button class="back-btn" onclick="closePlayer()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
     </button>
     <div class="player-title" id="playerTitle">Đang tải...</div>
   </div>
@@ -452,7 +422,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
   </div>
 </div>
 
-<!-- AUTH -->
 <div id="authScreen" class="auth-screen">
   <div class="auth-box">
     <div class="auth-logo-wrap">
@@ -469,51 +438,34 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
     <div class="card">
       <div class="auth-tabs">
         <div class="auth-tab active" data-tab="login" onclick="switchTab('login')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           Đăng nhập
         </div>
         <div class="auth-tab" data-tab="register" onclick="switchTab('register')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14M5 12h14"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
           Đăng ký
         </div>
       </div>
       <div class="field">
         <span class="lead">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </span>
         <input id="authUser" placeholder="Tên đăng nhập" autocomplete="username">
       </div>
       <div class="field">
         <span class="lead">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </span>
         <input id="authPass" type="password" placeholder="Mật khẩu" autocomplete="current-password">
       </div>
       <div class="field hidden" id="confirmField">
         <span class="lead">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 13l4 4L19 7"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
         </span>
         <input id="authConfirm" type="password" placeholder="Nhập lại mật khẩu">
       </div>
       <button id="authBtn" class="btn btn-primary" onclick="submitAuth()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-          <polyline points="10 17 15 12 10 7"/>
-          <line x1="15" y1="12" x2="3" y2="12"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
         <span id="authBtnText">Đăng nhập</span>
       </button>
       <div class="forgot-link" onclick="openForgot()">🔐 Quên mật khẩu?</div>
@@ -521,7 +473,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
   </div>
 </div>
 
-<!-- APP -->
 <div id="appScreen" class="app hidden">
   <div class="brand">
     <div class="brand-mark">
@@ -537,40 +488,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
     </div>
   </div>
 
-  <!-- TAB HOME -->
   <div id="tab-home" class="tab-content">
     <div class="card" id="topHotCard" style="display:none">
       <div class="card-head">
         <div class="mark" style="background:linear-gradient(135deg,var(--gold),var(--gold2))">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#1a0a00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a0a00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
         </div>
         <h3>Phim Hot Nhất</h3>
       </div>
       <div class="hot-grid" id="hotMovies"></div>
-    </div>
-
-    <!-- YOUTUBE AI SECTION -->
-    <div class="card" id="ytSection">
-      <div class="card-head">
-        <div class="mark" style="background:linear-gradient(135deg,#ff0000,#cc0000)">
-          <svg viewBox="0 0 24 24" fill="#fff">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-        </div>
-        <h3>Phim Hay YouTube</h3>
-      </div>
-      <div class="yt-search-box">
-        <input id="ytSearchInput" placeholder="Tìm phim hay trên YouTube..." onkeydown="if(event.key==='Enter') searchYouTubeMovies()">
-        <button onclick="searchYouTubeMovies()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          Tìm
-        </button>
-      </div>
-      <div id="ytMoviesList">
-        <div class="loading"><span class="spinner"></span>Đang tải phim hay...</div>
-      </div>
     </div>
 
     <div class="card">
@@ -588,19 +514,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
     </div>
   </div>
 
-  <!-- TAB PROFILE -->
   <div id="tab-profile" class="tab-content hidden">
     <div class="card">
       <div class="profile-head">
         <div class="avatar" id="avatarLetter">?</div>
         <div style="flex:1;min-width:0">
           <div class="profile-name" id="profileName">-</div>
-          <div class="profile-id" id="profileId" onclick="copyProfileId()" title="Nhấn để sao chép ID Site">
+          <div class="profile-id" id="profileId" onclick="copyProfileId()" title="Nhấn để sao chép ID">
             🆔 <span id="profileIdText">-</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </div>
           <div class="profile-since" id="profileSince">-</div>
         </div>
@@ -610,68 +532,39 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
         <div class="stat"><div class="stat-value" id="statCodes">0</div><div class="stat-label">Code đã dùng</div></div>
       </div>
       <button class="btn btn-ghost" onclick="confirmLogout()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-          <polyline points="16 17 21 12 16 7"/>
-          <line x1="21" y1="12" x2="9" y2="12"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         Đăng xuất
       </button>
     </div>
-
-    <!-- TOKEN SETTINGS (ẨN) -->
     <div class="card">
       <div class="token-settings-box" style="border-top:none;padding-top:0;margin-top:0">
         <button class="token-toggle-btn" id="tokenToggleBtn" onclick="toggleTokenPanel()">
           <span style="display:flex;align-items:center;gap:8px">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px">
-              <rect x="3" y="11" width="18" height="11" rx="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             Đổi mật khẩu bằng Token
           </span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="token-panel" id="tokenPanel">
           <h4>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
             Token đổi mật khẩu
           </h4>
-          <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;line-height:1.4">Nhập token admin gửi (dạng BANG_XXXXXXXXXXXXXX_XXXXXXXXXX) để đổi mật khẩu mới.</p>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;line-height:1.4">Nhập token admin gửi để đổi mật khẩu mới.</p>
           <div class="field">
-            <span class="lead">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-            </span>
-            <input id="profileToken" placeholder="BANG_XXXXXXXXXXXXXX_XXXXXXXXXX" style="text-transform:uppercase;letter-spacing:1px;font-weight:700;font-size:12px">
+            <span class="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input id="profileToken" placeholder="BANG_XXXX_XXXX" style="text-transform:uppercase;letter-spacing:1px;font-weight:700">
           </div>
           <div class="field">
-            <span class="lead">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-            </span>
+            <span class="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
             <input id="profileNewPass" type="password" placeholder="Mật khẩu mới (từ 4 ký tự)">
           </div>
           <div class="field">
-            <span class="lead">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 13l4 4L19 7"/>
-              </svg>
-            </span>
+            <span class="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
             <input id="profileConfirmPass" type="password" placeholder="Nhập lại mật khẩu mới">
           </div>
           <button class="btn btn-primary" id="profileTokenBtn" onclick="submitProfileToken()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             <span id="profileTokenBtnText">Đổi mật khẩu</span>
           </button>
         </div>
@@ -679,15 +572,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
     </div>
   </div>
 
-  <!-- TAB HISTORY -->
   <div id="tab-history" class="tab-content hidden">
     <div class="card">
       <div class="card-head">
         <div class="mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <h3>Lịch sử</h3>
       </div>
@@ -700,17 +589,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
     </div>
   </div>
 
-  <!-- TAB CODE -->
   <div id="tab-code" class="tab-content hidden">
     <div class="redeem-hero">
       <div class="icon-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 12 20 22 4 22 4 12"/>
-          <rect x="2" y="7" width="20" height="5"/>
-          <line x1="12" y1="22" x2="12" y2="7"/>
-          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
       </div>
       <h3>Nhập code quà tặng</h3>
       <p>Admin gửi code qua Telegram bot</p>
@@ -718,164 +600,97 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
     <div class="card">
       <div class="card-head">
         <div class="mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
         </div>
         <h3>Nhập mã code</h3>
       </div>
       <div class="field">
         <span class="lead">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="5" width="20" height="14" rx="2"/>
-            <line x1="2" y1="10" x2="22" y2="10"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         </span>
         <input id="codeInput" placeholder="BHXXXXXXXX" style="text-transform:uppercase;letter-spacing:2px;font-weight:800;text-align:center">
       </div>
       <button class="btn btn-gold" id="redeemBtn" onclick="redeemCode()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 12 20 22 4 22 4 12"/>
-          <rect x="2" y="7" width="20" height="5"/>
-          <line x1="12" y1="22" x2="12" y2="7"/>
-          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
         <span id="redeemBtnText">Nhận quà ngay</span>
       </button>
     </div>
   </div>
 
-  <!-- NAV -->
   <div class="nav">
     <div class="nav-item active" data-tab="home" onclick="switchPage('home')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-        <polyline points="9 22 9 12 15 12 15 22"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Chính</span>
     </div>
     <div class="nav-item" data-tab="profile" onclick="switchPage('profile')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-        <circle cx="12" cy="7" r="4"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span>Hồ sơ</span>
     </div>
     <div class="nav-item" data-tab="history" onclick="switchPage('history')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/>
-        <polyline points="12 6 12 12 16 14"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span>Lịch sử</span>
     </div>
     <div class="nav-item" data-tab="code" onclick="switchPage('code')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 12 20 22 4 22 4 12"/>
-        <rect x="2" y="7" width="20" height="5"/>
-        <line x1="12" y1="22" x2="12" y2="7"/>
-        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
       <span>Code</span>
     </div>
   </div>
 </div>
 
-<!-- CHAT FAB -->
 <button class="chat-fab" id="chatFab" onclick="openChat()" style="display:none">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
-    <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/>
-    <path d="M8 6v8"/>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg>
   <span class="chat-fab-badge hidden" id="chatBadge">0</span>
 </button>
 
-<!-- MAIL FAB -->
 <button class="mail-fab" id="mailFab" onclick="openMail()" style="display:none">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M22 15V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/>
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-    <path d="M16 19h6"/>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 15V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M16 19h6"/></svg>
   <span class="mail-fab-badge hidden" id="mailBadge">0</span>
 </button>
 
-<!-- MAIL MODAL -->
 <div class="mail-modal" id="mailModal">
   <div class="mail-box">
     <div class="mail-head">
       <div class="mail-head-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 15V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-          <path d="M16 19h6"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 15V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M16 19h6"/></svg>
       </div>
       <div class="mail-head-title">Thư Máy Chủ</div>
       <button class="mail-close" onclick="closeMail()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <div class="mail-tabs">
       <div class="mail-tab active" data-mtab="notice" onclick="switchMailTab('notice')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         Thông báo
       </div>
       <div class="mail-tab" data-mtab="gift" onclick="switchMailTab('gift')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 12 20 22 4 22 4 12"/>
-          <rect x="2" y="7" width="20" height="5"/>
-          <line x1="12" y1="22" x2="12" y2="7"/>
-          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
         Quà tặng
       </div>
     </div>
-    <div class="mail-list" id="mailList">
-      <div class="empty-state">Đang tải thư...</div>
-    </div>
+    <div class="mail-list" id="mailList"><div class="empty-state">Đang tải thư...</div></div>
   </div>
 </div>
 
-<!-- CHAT PANEL -->
 <div class="chat-panel" id="chatPanel">
   <div class="chat-window">
     <div class="chat-head">
       <div class="chat-head-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
-          <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/>
-          <path d="M8 6v8"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg>
       </div>
       <div>
         <div class="chat-head-title">Chat Cộng Đồng</div>
         <div class="chat-head-sub">Toàn máy chủ • Reset 2 giờ</div>
       </div>
       <button class="chat-close" onclick="closeChat()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <div class="chat-messages" id="chatMessages">
-      <div class="chat-empty">Đang tải...</div>
-    </div>
+    <div class="chat-messages" id="chatMessages"><div class="chat-empty">Đang tải...</div></div>
     <div class="chat-input-wrap">
       <input class="chat-input" id="chatInput" placeholder="Nhập tin nhắn..." onkeydown="if(event.key==='Enter') sendChat()" maxlength="500">
       <button class="chat-send" id="chatSend" onclick="sendChat()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="22" y1="2" x2="11" y2="13"/>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
     </div>
   </div>
@@ -928,17 +743,12 @@ function dismissToast(t){ if(!t.parentElement) return; clearTimeout(t._timer); t
 function copyToClipboard(text, label = 'Đã sao chép!'){
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(() => showCopyToast(label)).catch(() => fallbackCopy(text, label));
-  } else {
-    fallbackCopy(text, label);
-  }
+  } else fallbackCopy(text, label);
 }
 function fallbackCopy(text, label){
   const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
   try { document.execCommand('copy'); showCopyToast(label); } catch(e){}
   document.body.removeChild(ta);
 }
@@ -962,7 +772,7 @@ document.getElementById('modalBg').addEventListener('click', e => { if(e.target.
 
 async function logActivity(action, detail){
   if(!currentUser) return;
-  try { await sb.from('activity_log').insert({ user_id: currentUser.id, username: currentUser.username, action: action, detail: detail }); } catch(e){}
+  try { await sb.from('activity_log').insert({ user_id: currentUser.id, username: currentUser.username, action, detail }); } catch(e){}
 }
 
 function showBanScreen(user){
@@ -1000,7 +810,7 @@ async function submitAuth(){
       if(error) throw error;
       currentUser = newUser; saveSession(newUser);
       await logActivity('register', 'Đã tạo tài khoản mới');
-      const sid = newUser.site_id ? newUser.site_id : '100_0000';
+      const sid = newUser.site_id ? newUser.site_id : 'Đang tạo...';
       showToast('Đăng ký thành công', `ID Site: ${sid} — Chào mừng ${username}`, 'success', 5000);
       setTimeout(enterApp, 700);
     } else {
@@ -1043,7 +853,6 @@ async function enterApp(){
   document.getElementById('mailFab').style.display = 'flex';
   await refreshUser();
   await loadMovies();
-  loadYouTubeMovies();
   switchPage('home');
   loadChatMessages();
   checkNewMail();
@@ -1057,8 +866,7 @@ async function refreshUser(){
   if(currentUser.banned){ showBanScreen(currentUser); return; }
   document.getElementById('avatarLetter').textContent = currentUser.username[0].toUpperCase();
   document.getElementById('profileName').textContent = currentUser.username;
-  const sid = currentUser.site_id || '100_0000';
-  document.getElementById('profileIdText').textContent = sid;
+  document.getElementById('profileIdText').textContent = currentUser.site_id || '100_0000';
   document.getElementById('statPoints').textContent = currentUser.points || 0;
   const since = currentUser.created_at ? new Date(currentUser.created_at) : new Date();
   document.getElementById('profileSince').textContent = 'Thành viên từ ' + since.toLocaleDateString('vi-VN');
@@ -1069,7 +877,7 @@ async function refreshUser(){
 function copyProfileId(){
   if(!currentUser) return;
   const sid = currentUser.site_id || '100_0000';
-  copyToClipboard(sid, 'Đã sao chép ID Site: ' + sid);
+  copyToClipboard(sid, 'Đã sao chép ID: ' + sid);
 }
 
 function switchPage(tab){
@@ -1077,7 +885,7 @@ function switchPage(tab){
   document.getElementById('tab-'+tab).classList.remove('hidden');
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.tab===tab));
   if(tab==='profile') refreshUser();
-  if(tab==='home'){ loadMovies(); loadYouTubeMovies(); }
+  if(tab==='home') loadMovies();
   if(tab==='history'){ switchHistoryTab(historyTab); }
 }
 
@@ -1117,88 +925,33 @@ async function loadMovies(){
         const idx = currentMovies.findIndex(x => x.name === mv.name);
         return `<div class="hot-item" onclick="openPointModal(${idx})"><img class="hot-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy"><div class="hot-overlay"><div class="hot-rank ${rankClass}">${i + 1}</div><div class="hot-info"><div class="hot-title">${esc(mv.name)}</div><div class="hot-views"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>${mv.totalViews}</div></div></div></div>`;
       }).join('');
-    } else {
-      hotCard.style.display = 'none';
-    }
+    } else hotCard.style.display = 'none';
+
     box.innerHTML = currentMovies.map((mv, idx) => {
       const first = mv.episodes[0];
       const total = mv.episodes.length;
       const isSeries = total > 1 || first._ep;
       const sid = first.site_id || '100_0000';
-      return `<div class="movie" onclick="openPointModal(${idx})"><div class="movie-head"><img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy"><div class="movie-info"><div class="movie-title">${esc(mv.name)}</div><div class="movie-meta"><button class="copy-id-btn" onclick="event.stopPropagation(); copyMovieSiteId('${esc(sid)}')" title="Sao chép ID Site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>ID: ${esc(sid)}</button> • ${total} tập • ${mv.totalViews} lượt xem</div><span class="movie-badge">${isSeries ? 'PHIM BỘ' : 'PHIM LẺ'}</span></div></div><div class="movie-play"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div></div>`;
+      const link = `${location.origin}${location.pathname}?phim=${sid}`;
+      return `<div class="movie" onclick="openPointModal(${idx})"><div class="movie-head"><img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy"><div class="movie-info"><div class="movie-title">${esc(mv.name)}</div><div class="movie-meta"><button class="copy-id-btn" onclick="event.stopPropagation(); copyMovieSiteId('${esc(sid)}','${esc(link)}')" title="Sao chép ID và link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>ID: ${esc(sid)}</button> • ${total} tập • ${mv.totalViews} lượt xem</div><span class="movie-badge">${isSeries ? 'PHIM BỘ' : 'PHIM LẺ'}</span></div></div><div class="movie-play"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div></div>`;
     }).join('');
+
+    // Tự mở phim nếu URL có ?phim=ID
+    const params = new URLSearchParams(location.search);
+    const pid = params.get('phim');
+    if(pid){
+      const idx = currentMovies.findIndex(mv => mv.episodes.some(e => e.site_id === pid));
+      if(idx >= 0){ openPointModal(idx); }
+    }
   } catch(e){
     box.innerHTML = '<div class="loading">Lỗi tải phim: ' + esc(e.message) + '</div>';
-    showToast('Không tải được phim', e.message, 'error');
   }
 }
 
-function copyMovieSiteId(sid){
-  copyToClipboard(sid, 'Đã sao chép ID Site: ' + sid);
+function copyMovieSiteId(sid, link){
+  const text = `ID: ${sid}\nLink: ${link}`;
+  copyToClipboard(text, 'Đã sao chép ID và link phim!');
 }
-
-// ==================== YOUTUBE MOVIES ====================
-async function searchYouTubeMovies(){
-  const q = document.getElementById('ytSearchInput').value.trim() || 'phim hay vietsub';
-  await loadYouTubeMovies(q);
-}
-
-async function loadYouTubeMovies(query){
-  const box = document.getElementById('ytMoviesList');
-  if(!box) return;
-  box.innerHTML = '<div class="loading"><span class="spinner"></span>Đang tải phim hay...</div>';
-  try {
-    const searchQuery = query || 'phim hay vietsub 2024';
-    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=12&q=${encodeURIComponent(searchQuery)}&type=video&videoCategoryId=1&key=${YOUTUBE_API_KEY}&regionCode=VN&relevanceLanguage=vi`;
-    const res = await fetch(url);
-    const data = await res.json();
-    if(data.error){
-      box.innerHTML = `<div class="loading">Lỗi YouTube API: ${esc(data.error.message)}</div>`;
-      return;
-    }
-    if(!data.items || data.items.length === 0){
-      box.innerHTML = '<div class="loading">Không tìm thấy phim nào.</div>';
-      return;
-    }
-    ytMovies = data.items.map(item => ({
-      videoId: item.id.videoId,
-      title: item.snippet.title,
-      thumb: item.snippet.thumbnails.medium ? item.snippet.thumbnails.medium.url : item.snippet.thumbnails.default.url,
-      channel: item.snippet.channelTitle,
-      published: item.snippet.publishedAt
-    }));
-    box.innerHTML = `<div class="yt-grid">${ytMovies.map((m, i) => `
-      <div class="yt-card" onclick="playYouTubeMovie(${i})">
-        <img class="yt-thumb" src="${esc(m.thumb)}" alt="" loading="lazy">
-        <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
-        <div class="yt-body">
-          <div class="yt-title">${esc(m.title)}</div>
-          <div class="yt-meta">🎬 ${esc(m.channel)}</div>
-        </div>
-      </div>
-    `).join('')}</div>`;
-  } catch(e){
-    box.innerHTML = `<div class="loading">Lỗi tải YouTube: ${esc(e.message)}</div>`;
-  }
-}
-
-function playYouTubeMovie(index){
-  const mv = ytMovies[index];
-  if(!mv) return;
-  // Mở player trực tiếp không trừ điểm cho phim YouTube AI
-  document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${mv.videoId}?autoplay=1&rel=0`;
-  document.getElementById('playerTitle').textContent = mv.title;
-  const epList = document.getElementById('episodeList');
-  epList.innerHTML = '<div style="color:#aaa;font-size:12px">Phim YouTube AI — không có tập</div>';
-  document.getElementById('playerPage').classList.add('show');
-  document.body.style.overflow = 'hidden';
-  uiHidden = false;
-  document.getElementById('playerTitle').classList.remove('hidden-ui');
-  document.getElementById('episodeBar').classList.remove('hidden-ui');
-  resetUiTimer();
-}
-
-// ==================== END YOUTUBE ====================
 
 function openPointModal(idx, epIndex = 0){
   const mv = currentMovies[idx];
@@ -1223,7 +976,7 @@ async function confirmWatch(){
   closePointModal();
   try {
     const newPoints = (currentUser.points || 0) - WATCH_COST;
-    if(newPoints < 0){ showToast('Không đủ điểm', 'Số điểm không đủ để xem phim', 'error'); return; }
+    if(newPoints < 0){ showToast('Không đủ điểm', 'Số điểm không đủ', 'error'); return; }
     const { error } = await sb.from('users').update({ points: newPoints }).eq('id', currentUser.id);
     if(error) throw error;
     currentUser.points = newPoints;
@@ -1236,8 +989,7 @@ async function confirmWatch(){
 async function openPlayer(idx, epIndex = 0) {
   const mv = currentMovies[idx];
   if (!mv) return;
-  currentMovieIndex = idx;
-  currentEpisodeIndex = epIndex;
+  currentMovieIndex = idx; currentEpisodeIndex = epIndex;
   const ep = mv.episodes[epIndex];
   if (!ep) return;
   document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${ep.youtube_id}?autoplay=1&rel=0`;
@@ -1246,9 +998,7 @@ async function openPlayer(idx, epIndex = 0) {
   const epList = document.getElementById('episodeList');
   if (mv.episodes.length > 1) {
     epList.innerHTML = mv.episodes.map((e, i) => `<button class="ep-chip ${i === epIndex ? 'active' : ''}" onclick="switchEpisode(${idx}, ${i})">${e._ep ? 'Tập ' + e._ep : 'Xem'}</button>`).join('');
-  } else {
-    epList.innerHTML = '<div style="color:#aaa;font-size:12px">Phim lẻ - chỉ có 1 tập</div>';
-  }
+  } else epList.innerHTML = '<div style="color:#aaa;font-size:12px">Phim lẻ - chỉ có 1 tập</div>';
   document.getElementById('playerPage').classList.add('show');
   document.body.style.overflow = 'hidden';
   uiHidden = false;
@@ -1346,7 +1096,7 @@ async function loadActivityHistory(){
         register: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
         code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
         watch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
-        chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+        chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
       };
       return `<div class="act-item"><div class="act-icon ${a.action}">${icons[a.action] || icons.register}</div><div class="act-body"><div class="act-action">${esc(a.action === 'login' ? 'Đăng nhập' : a.action === 'register' ? 'Đăng ký' : a.action === 'code' ? 'Nhập code' : a.action === 'watch' ? 'Xem phim' : a.action === 'chat' ? 'Chat' : a.action)}</div><div class="act-detail">${esc(a.detail || '')}</div><div class="act-time">${time}</div></div></div>`;
     }).join('');
@@ -1372,7 +1122,7 @@ async function redeemCode(){
     const { data: gift } = await sb.from('gift_codes').select('*').eq('code', code).maybeSingle();
     if(!gift) throw new Error('Code không tồn tại');
     if(gift.expires_at && new Date(gift.expires_at) < new Date()) throw new Error('Code đã hết hạn');
-    if(gift.used_count >= gift.max_uses) throw new Error('Code đã hết lượt sử dụng');
+    if(gift.used_count >= gift.max_uses) throw new Error('Code đã hết lượt');
     const { data: used } = await sb.from('code_redemptions').select('id').eq('code', code).eq('user_id', currentUser.id).maybeSingle();
     if(used) throw new Error('Bạn đã dùng code này rồi');
     const { error: e1 } = await sb.from('code_redemptions').insert({ code, user_id: currentUser.id });
@@ -1404,36 +1154,73 @@ async function submitProfileToken(){
   const confirm = document.getElementById('profileConfirmPass').value;
   const btn = document.getElementById('profileTokenBtn');
   const btnText = document.getElementById('profileTokenBtnText');
-  if(!token) return showToast('Thiếu token', 'Nhập token được admin gửi', 'warning');
-  if(!token.match(/^BANG_[A-Z0-9]{14}_[A-Z0-9]{10}$/)) {
-    return showToast('Token không đúng định dạng', 'Token phải có dạng BANG_XXXXXXXXXXXXXX_XXXXXXXXXX', 'warning');
-  }
+  if(!token) return showToast('Thiếu token', 'Nhập token admin gửi', 'warning');
   if(!newPass) return showToast('Thiếu mật khẩu', 'Nhập mật khẩu mới', 'warning');
-  if(newPass.length < 4) return showToast('Mật khẩu quá ngắn', 'Mật khẩu phải từ 4 ký tự', 'warning');
-  if(newPass !== confirm) return showToast('Mật khẩu không khớp', 'Nhập lại mật khẩu giống nhau', 'error');
+  if(newPass.length < 4) return showToast('Mật khẩu quá ngắn', 'Từ 4 ký tự', 'warning');
+  if(newPass !== confirm) return showToast('Mật khẩu không khớp', 'Nhập lại cho khớp', 'error');
   btn.disabled = true; btnText.textContent = 'Đang xử lý...';
   try {
     const { data: tokenData, error: tErr } = await sb.from('user_tokens').select('*').eq('token', token).maybeSingle();
-    if(tErr || !tokenData){ throw new Error('Token không tồn tại hoặc đã bị xóa'); }
-    // Kiểm tra token có khớp với user hiện tại không
-    if(tokenData.user_id !== currentUser.id){
+    if(tErr || !tokenData) throw new Error('Token không tồn tại hoặc đã bị xóa');
+    // Kiểm tra token thuộc về user hiện tại
+    if(tokenData.user_id && tokenData.user_id !== currentUser.id){
       throw new Error('Token này không thuộc tài khoản của bạn');
+    }
+    // Nếu tokenData.user_id null (token tạo tay bởi admin) → gán cho user hiện tại
+    if(!tokenData.user_id){
+      await sb.from('user_tokens').update({ user_id: currentUser.id, username: currentUser.username }).eq('id', tokenData.id);
     }
     const { error: uErr } = await sb.from('users').update({ password: newPass }).eq('id', currentUser.id);
     if(uErr) throw uErr;
     try { await sb.from('activity_log').insert({ user_id: currentUser.id, username: currentUser.username, action: 'account', detail: 'Đổi mật khẩu qua token trong hồ sơ' }); } catch(e){}
-    // Xóa token đã dùng
-    await sb.from('user_tokens').delete().eq('token', token);
+    // Đánh dấu token đã dùng (KHÔNG xóa để giữ lịch sử)
+    await sb.from('user_tokens').update({ used: true }).eq('token', token);
     document.getElementById('profileToken').value = '';
     document.getElementById('profileNewPass').value = '';
     document.getElementById('profileConfirmPass').value = '';
-    showToast('✅ Đổi mật khẩu thành công!', `Mật khẩu mới đã được cập nhật cho ${currentUser.username}`, 'success', 5000);
+    showToast('✅ Đổi mật khẩu thành công!', `Mật khẩu mới cho ${currentUser.username}`, 'success', 5000);
     toggleTokenPanel();
   } catch(e){ showToast('Lỗi đổi mật khẩu', e.message || String(e), 'error', 5000); }
   finally { btn.disabled = false; btnText.textContent = 'Đổi mật khẩu'; }
 }
 
-// MAIL
+// ==================== QUÊN MẬT KHẨU (AUTH SCREEN) ====================
+function openForgot(){
+  document.getElementById('forgotModal').classList.add('show');
+  document.getElementById('forgotToken').value = '';
+  document.getElementById('forgotNewPass').value = '';
+  document.getElementById('forgotConfirm').value = '';
+}
+function closeForgot(){ document.getElementById('forgotModal').classList.remove('show'); }
+
+async function submitForgot(){
+  const token = document.getElementById('forgotToken').value.trim().toUpperCase();
+  const newPass = document.getElementById('forgotNewPass').value;
+  const confirm = document.getElementById('forgotConfirm').value;
+  const btn = document.getElementById('forgotBtn');
+  if(!token) return showToast('Thiếu token', 'Nhập token admin gửi', 'warning');
+  if(!newPass) return showToast('Thiếu mật khẩu', 'Nhập mật khẩu mới', 'warning');
+  if(newPass.length < 4) return showToast('Mật khẩu quá ngắn', 'Từ 4 ký tự', 'warning');
+  if(newPass !== confirm) return showToast('Mật khẩu không khớp', 'Nhập lại cho khớp', 'error');
+  btn.disabled = true; btn.textContent = 'Đang xử lý...';
+  try {
+    const { data: tokenData, error: tErr } = await sb.from('user_tokens').select('*').eq('token', token).maybeSingle();
+    if(tErr || !tokenData) throw new Error('Token không tồn tại hoặc đã bị xóa');
+    if(!tokenData.user_id) throw new Error('Token chưa gắn với tài khoản nào');
+    const { error: uErr } = await sb.from('users').update({ password: newPass }).eq('id', tokenData.user_id);
+    if(uErr) throw uErr;
+    await sb.from('user_tokens').update({ used: true }).eq('token', token);
+    try { await sb.from('activity_log').insert({ user_id: tokenData.user_id, username: tokenData.username, action: 'account', detail: 'Đổi mật khẩu qua token khi quên' }); } catch(e){}
+    closeForgot();
+    showToast('✅ Đổi mật khẩu thành công!', `Đăng nhập với mật khẩu mới: ${tokenData.username}`, 'success', 5000);
+    document.getElementById('authUser').value = tokenData.username;
+    document.getElementById('authPass').value = '';
+  } catch(e){ showToast('Lỗi đổi mật khẩu', e.message || String(e), 'error', 5000); }
+  finally { btn.disabled = false; btn.textContent = 'Đổi mật khẩu'; }
+}
+document.getElementById('forgotModal').addEventListener('click', e => { if(e.target.id === 'forgotModal') closeForgot(); });
+
+// ==================== MAIL ====================
 function openMail(){
   document.getElementById('mailModal').classList.add('show');
   mailOpened = true;
@@ -1520,7 +1307,7 @@ async function checkNewMail(){
 setInterval(() => { if(currentUser) checkNewMail(); }, 8000);
 document.getElementById('mailModal').addEventListener('click', e => { if(e.target.id === 'mailModal') closeMail(); });
 
-// CHAT
+// ==================== CHAT ====================
 function openChat(){
   document.getElementById('chatPanel').classList.add('show');
   chatOpened = true;
@@ -1539,8 +1326,7 @@ function closeChat(){
 async function loadChatMessages(){
   try {
     const twoHoursAgo = new Date(Date.now() - 2*60*60*1000).toISOString();
-    const { data: msgs } = await sb.from('chat_messages').select('*')
-      .gte('created_at', twoHoursAgo).order('created_at', {ascending: true}).limit(100);
+    const { data: msgs } = await sb.from('chat_messages').select('*').gte('created_at', twoHoursAgo).order('created_at', {ascending: true}).limit(100);
     const box = document.getElementById('chatMessages');
     if(!box) return;
     if(chatOpened){
@@ -1589,43 +1375,7 @@ async function sendChat(){
 setInterval(() => { if(currentUser && !chatOpened) loadChatMessages(); }, 5000);
 document.getElementById('chatPanel').addEventListener('click', e => { if(e.target.id === 'chatPanel') closeChat(); });
 
-// ==================== QUÊN MẬT KHẨU ====================
-function openForgot(){
-  document.getElementById('forgotModal').classList.add('show');
-  document.getElementById('forgotToken').value = '';
-  document.getElementById('forgotNewPass').value = '';
-  document.getElementById('forgotConfirm').value = '';
-}
-function closeForgot(){ document.getElementById('forgotModal').classList.remove('show'); }
-
-async function submitForgot(){
-  const token = document.getElementById('forgotToken').value.trim().toUpperCase();
-  const newPass = document.getElementById('forgotNewPass').value;
-  const confirm = document.getElementById('forgotConfirm').value;
-  const btn = document.getElementById('forgotBtn');
-  if(!token) return showToast('Thiếu token', 'Nhập token được admin gửi', 'warning');
-  if(!newPass) return showToast('Thiếu mật khẩu', 'Nhập mật khẩu mới', 'warning');
-  if(newPass.length < 4) return showToast('Mật khẩu quá ngắn', 'Mật khẩu phải từ 4 ký tự', 'warning');
-  if(newPass !== confirm) return showToast('Mật khẩu không khớp', 'Nhập lại mật khẩu giống nhau', 'error');
-  btn.disabled = true; btn.textContent = 'Đang xử lý...';
-  try {
-    const { data: tokenData, error: tErr } = await sb.from('user_tokens').select('*').eq('token', token).maybeSingle();
-    if(tErr || !tokenData){ throw new Error('Token không tồn tại hoặc đã bị xóa'); }
-    const { error: uErr } = await sb.from('users').update({ password: newPass }).eq('id', tokenData.user_id);
-    if(uErr) throw uErr;
-    try { await sb.from('activity_log').insert({ user_id: tokenData.user_id, username: tokenData.username, action: 'account', detail: 'Đổi mật khẩu qua token' }); } catch(e){}
-    // Xóa token đã dùng
-    await sb.from('user_tokens').delete().eq('token', token);
-    closeForgot();
-    showToast('✅ Đổi mật khẩu thành công!', `Đăng nhập với mật khẩu mới: ${tokenData.username}`, 'success', 5000);
-    document.getElementById('authUser').value = tokenData.username;
-    document.getElementById('authPass').value = '';
-  } catch(e){ showToast('Lỗi đổi mật khẩu', e.message || String(e), 'error', 5000); }
-  finally { btn.disabled = false; btn.textContent = 'Đổi mật khẩu'; }
-}
-document.getElementById('forgotModal').addEventListener('click', e => { if(e.target.id === 'forgotModal') closeForgot(); });
-
-// ONLINE PING
+// ==================== ONLINE PING ====================
 async function pingOnline(){
   if(!currentUser) return;
   try {
@@ -1634,7 +1384,7 @@ async function pingOnline(){
 }
 setInterval(() => { if(currentUser) pingOnline(); }, 30000);
 
-// AUTO REFRESH MOVIES
+// ==================== AUTO REFRESH MOVIES ====================
 async function checkNewMovies(){
   if(!currentUser) return;
   if(document.getElementById('tab-home').classList.contains('hidden')) return;
@@ -1642,7 +1392,7 @@ async function checkNewMovies(){
     const { count } = await sb.from('songs').select('*', {count:'exact', head:true});
     if(count !== null && count !== lastMovieCount){
       if(lastMovieCount > 0 && count > lastMovieCount){
-        showToast('🎬 Phim mới!', `Có ${count - lastMovieCount} phim mới vừa được thêm`, 'success', 3000);
+        showToast('🎬 Phim mới!', `Có ${count - lastMovieCount} phim mới vừa thêm`, 'success', 3000);
       }
       lastMovieCount = count;
       await loadMovies();
@@ -1653,7 +1403,7 @@ setInterval(() => {
   if(currentUser && !document.getElementById('tab-home').classList.contains('hidden')) checkNewMovies();
 }, 5000);
 
-// INIT
+// ==================== INIT ====================
 (async function init(){
   const session = loadSession();
   if(session){
@@ -1675,9 +1425,6 @@ document.addEventListener('keydown', e => {
     if (document.getElementById('forgotModal').classList.contains('show')) closeForgot();
     closeModal();
   }
-});
-
-document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && !document.getElementById('authScreen').classList.contains('hidden')) submitAuth();
   if(e.key === 'Enter' && !document.getElementById('tab-code').classList.contains('hidden')) redeemCode();
 });
