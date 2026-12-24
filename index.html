@@ -60,10 +60,13 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .movie-thumb{width:120px;height:68px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#000}
 .movie-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .movie-title{font-size:14px;font-weight:800;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.movie-meta{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.movie-meta{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .movie-badge{display:inline-block;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;letter-spacing:.5px;width:fit-content}
 .movie-play{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary2));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(255,45,85,.5)}
 .movie-play svg{width:14px;height:14px;fill:#fff}
+.copy-id-btn{display:inline-flex;align-items:center;gap:4px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.35);color:var(--gold);font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;cursor:pointer;font-family:monospace;letter-spacing:.5px;transition:all .2s}
+.copy-id-btn:hover{background:rgba(251,191,36,.3);transform:scale(1.03)}
+.copy-id-btn svg{width:10px;height:10px}
 .hist-item{display:flex;gap:12px;padding:10px;background:var(--card2);border-radius:14px;margin-bottom:10px;border:1px solid var(--border);transition:all .2s;cursor:pointer}
 .hist-item:hover{border-color:rgba(255,45,85,.25);transform:translateY(-1px)}
 .hist-thumb{width:100px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#000}
@@ -125,7 +128,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .avatar{width:68px;height:68px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;box-shadow:var(--shadow-primary);position:relative}
 .avatar::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(255,255,255,.15)}
 .profile-name{font-size:19px;font-weight:900;letter-spacing:-.3px}
-.profile-id{font-size:12px;color:var(--gold);font-weight:800;margin-top:4px;letter-spacing:1.5px;font-family:monospace;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);padding:3px 8px;border-radius:8px;display:inline-block}
+.profile-id{font-size:12px;color:var(--gold);font-weight:800;margin-top:4px;letter-spacing:1.5px;font-family:monospace;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);padding:3px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;transition:all .2s}
+.profile-id:hover{background:rgba(251,191,36,.2);transform:scale(1.02)}
+.profile-id svg{width:11px;height:11px}
 .profile-since{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .stat{background:linear-gradient(180deg,var(--card2) 0%,#181828 100%);padding:18px 14px;border-radius:16px;text-align:center;border:1px solid var(--border);position:relative;overflow:hidden}
@@ -287,12 +292,55 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .token-actions .btn{flex:1;padding:13px}
 .forgot-link{text-align:center;margin-top:14px;font-size:13px;color:var(--primary);cursor:pointer;font-weight:700;text-decoration:underline}
 .forgot-link:hover{color:var(--primary2)}
+/* YOUTUBE AI SECTION */
+.yt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.yt-card{background:var(--card2);border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:all .2s;cursor:pointer;position:relative}
+.yt-card:hover{transform:translateY(-3px);border-color:rgba(255,45,85,.4);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.yt-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.yt-body{padding:10px}
+.yt-title{font-size:12px;font-weight:800;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px}
+.yt-meta{font-size:10px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:4px}
+.yt-play{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,45,85,.9);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.5);pointer-events:none}
+.yt-play svg{width:12px;height:12px;fill:#fff;margin-left:1px}
+.yt-shimmer{background:linear-gradient(90deg,var(--card2) 25%,#25253a 50%,var(--card2) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:14px;height:140px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+/* TOKEN SETTINGS IN PROFILE */
+.token-settings-box{margin-top:16px;border-top:1px solid var(--border);padding-top:16px}
+.token-toggle-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 16px;background:var(--card2);border:1px solid var(--border);border-radius:14px;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
+.token-toggle-btn:hover{background:#25253a;color:#fff}
+.token-toggle-btn svg{width:16px;height:16px;transition:transform .2s}
+.token-toggle-btn.open svg{transform:rotate(180deg)}
+.token-panel{margin-top:10px;padding:16px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.25);border-radius:16px;display:none;animation:fadeIn .3s ease}
+.token-panel.show{display:block}
+.token-panel h4{font-size:13px;font-weight:800;color:var(--accent2);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.token-panel h4 svg{width:16px;height:16px}
+.token-panel .field{margin-bottom:10px}
+.token-panel .field input{padding:13px 14px 13px 42px;font-size:13.5px}
+.token-panel .btn{padding:13px;font-size:13.5px}
+/* COPY TOAST */
+.copy-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);z-index:10001;background:rgba(16,185,129,.95);color:#fff;padding:12px 24px;border-radius:14px;font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(16,185,129,.4);opacity:0;transition:all .3s cubic-bezier(.21,1.02,.73,1);pointer-events:none;display:flex;align-items:center;gap:8px}
+.copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.copy-toast svg{width:16px;height:16px}
+/* SEARCH BOX FOR YOUTUBE */
+.yt-search-box{display:flex;gap:8px;margin-bottom:14px}
+.yt-search-box input{flex:1;padding:12px 14px;background:var(--card2);color:#fff;border:1.5px solid var(--border);border-radius:14px;font-size:13.5px;outline:none;font-family:inherit}
+.yt-search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,45,85,.15)}
+.yt-search-box input::placeholder{color:#4a4a60}
+.yt-search-box button{padding:12px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;font-family:inherit;white-space:nowrap}
+.yt-search-box button:hover{transform:scale(1.03)}
+.yt-search-box button svg{width:15px;height:15px}
 </style>
 </head>
 <body>
 
 <!-- TOAST -->
 <div class="toast-container" id="toastContainer"></div>
+
+<!-- COPY TOAST -->
+<div class="copy-toast" id="copyToast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  Đã sao chép!
+</div>
 
 <!-- BAN SCREEN -->
 <div class="ban-screen" id="banScreen">
@@ -502,6 +550,29 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
       </div>
       <div class="hot-grid" id="hotMovies"></div>
     </div>
+
+    <!-- YOUTUBE AI SECTION -->
+    <div class="card" id="ytSection">
+      <div class="card-head">
+        <div class="mark" style="background:linear-gradient(135deg,#ff0000,#cc0000)">
+          <svg viewBox="0 0 24 24" fill="#fff">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </div>
+        <h3>Phim Hay YouTube</h3>
+      </div>
+      <div class="yt-search-box">
+        <input id="ytSearchInput" placeholder="Tìm phim hay trên YouTube..." onkeydown="if(event.key==='Enter') searchYouTubeMovies()">
+        <button onclick="searchYouTubeMovies()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Tìm
+        </button>
+      </div>
+      <div id="ytMoviesList">
+        <div class="loading"><span class="spinner"></span>Đang tải phim hay...</div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-head">
         <div class="mark">
@@ -524,7 +595,13 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
         <div class="avatar" id="avatarLetter">?</div>
         <div style="flex:1;min-width:0">
           <div class="profile-name" id="profileName">-</div>
-          <div class="profile-id" id="profileId">-</div>
+          <div class="profile-id" id="profileId" onclick="copyProfileId()" title="Nhấn để sao chép ID Site">
+            🆔 <span id="profileIdText">-</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </div>
           <div class="profile-since" id="profileSince">-</div>
         </div>
       </div>
@@ -540,6 +617,65 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
         </svg>
         Đăng xuất
       </button>
+    </div>
+
+    <!-- TOKEN SETTINGS (ẨN) -->
+    <div class="card">
+      <div class="token-settings-box" style="border-top:none;padding-top:0;margin-top:0">
+        <button class="token-toggle-btn" id="tokenToggleBtn" onclick="toggleTokenPanel()">
+          <span style="display:flex;align-items:center;gap:8px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Đổi mật khẩu bằng Token
+          </span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="token-panel" id="tokenPanel">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+            </svg>
+            Token đổi mật khẩu
+          </h4>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;line-height:1.4">Nhập token admin gửi (dạng BANG_XXXXXXXXXXXXXX_XXXXXXXXXX) để đổi mật khẩu mới.</p>
+          <div class="field">
+            <span class="lead">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input id="profileToken" placeholder="BANG_XXXXXXXXXXXXXX_XXXXXXXXXX" style="text-transform:uppercase;letter-spacing:1px;font-weight:700;font-size:12px">
+          </div>
+          <div class="field">
+            <span class="lead">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input id="profileNewPass" type="password" placeholder="Mật khẩu mới (từ 4 ký tự)">
+          </div>
+          <div class="field">
+            <span class="lead">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 13l4 4L19 7"/>
+              </svg>
+            </span>
+            <input id="profileConfirmPass" type="password" placeholder="Nhập lại mật khẩu mới">
+          </div>
+          <button class="btn btn-primary" id="profileTokenBtn" onclick="submitProfileToken()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span id="profileTokenBtnText">Đổi mật khẩu</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -748,6 +884,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 <script>
 const API_URL = "https://btzydzeciutkcsoqzatn.supabase.co";
 const API_KEY = "sb_publishable_b4Lu2kGv6bwmJw1MQJ3e2w_2PWqWHvF";
+const YOUTUBE_API_KEY = "AIzaSyBi7PiLVLMkK_0piKGCAkkAhzcH2A85CUc";
 const sb = supabase.createClient(API_URL, API_KEY);
 
 const WATCH_COST = 100;
@@ -766,6 +903,7 @@ let historyTab = 'watch';
 let mailTab = 'notice';
 let mailOpened = false;
 let lastMovieCount = 0;
+let ytMovies = [];
 
 const TOAST_ICONS = {
   success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -786,6 +924,30 @@ function showToast(title, msg, type='info', duration=3500) {
   t._timer = setTimeout(() => dismissToast(t), duration);
 }
 function dismissToast(t){ if(!t.parentElement) return; clearTimeout(t._timer); t.classList.add('out'); setTimeout(()=>t.remove(),300); }
+
+function copyToClipboard(text, label = 'Đã sao chép!'){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => showCopyToast(label)).catch(() => fallbackCopy(text, label));
+  } else {
+    fallbackCopy(text, label);
+  }
+}
+function fallbackCopy(text, label){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showCopyToast(label); } catch(e){}
+  document.body.removeChild(ta);
+}
+function showCopyToast(label){
+  const el = document.getElementById('copyToast');
+  el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> ${label}`;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
 
 function showModal(icon, title, msg, onConfirm) {
   const bg = document.getElementById('modalBg');
@@ -838,7 +1000,8 @@ async function submitAuth(){
       if(error) throw error;
       currentUser = newUser; saveSession(newUser);
       await logActivity('register', 'Đã tạo tài khoản mới');
-      showToast('Đăng ký thành công', newUser.site_id ? 'ID: ' + newUser.site_id : 'Chào mừng ' + username, 'success');
+      const sid = newUser.site_id ? newUser.site_id : '100_0000';
+      showToast('Đăng ký thành công', `ID Site: ${sid} — Chào mừng ${username}`, 'success', 5000);
       setTimeout(enterApp, 700);
     } else {
       const { data: user } = await sb.from('users').select('*').eq('username', username).eq('password', password).maybeSingle();
@@ -880,6 +1043,7 @@ async function enterApp(){
   document.getElementById('mailFab').style.display = 'flex';
   await refreshUser();
   await loadMovies();
+  loadYouTubeMovies();
   switchPage('home');
   loadChatMessages();
   checkNewMail();
@@ -893,7 +1057,8 @@ async function refreshUser(){
   if(currentUser.banned){ showBanScreen(currentUser); return; }
   document.getElementById('avatarLetter').textContent = currentUser.username[0].toUpperCase();
   document.getElementById('profileName').textContent = currentUser.username;
-  document.getElementById('profileId').textContent = currentUser.site_id ? '🆔 ' + currentUser.site_id : '';
+  const sid = currentUser.site_id || '100_0000';
+  document.getElementById('profileIdText').textContent = sid;
   document.getElementById('statPoints').textContent = currentUser.points || 0;
   const since = currentUser.created_at ? new Date(currentUser.created_at) : new Date();
   document.getElementById('profileSince').textContent = 'Thành viên từ ' + since.toLocaleDateString('vi-VN');
@@ -901,12 +1066,18 @@ async function refreshUser(){
   document.getElementById('statCodes').textContent = count || 0;
 }
 
+function copyProfileId(){
+  if(!currentUser) return;
+  const sid = currentUser.site_id || '100_0000';
+  copyToClipboard(sid, 'Đã sao chép ID Site: ' + sid);
+}
+
 function switchPage(tab){
   document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden'));
   document.getElementById('tab-'+tab).classList.remove('hidden');
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.tab===tab));
   if(tab==='profile') refreshUser();
-  if(tab==='home') loadMovies();
+  if(tab==='home'){ loadMovies(); loadYouTubeMovies(); }
   if(tab==='history'){ switchHistoryTab(historyTab); }
 }
 
@@ -953,13 +1124,81 @@ async function loadMovies(){
       const first = mv.episodes[0];
       const total = mv.episodes.length;
       const isSeries = total > 1 || first._ep;
-      return `<div class="movie" onclick="openPointModal(${idx})"><div class="movie-head"><img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy"><div class="movie-info"><div class="movie-title">${esc(mv.name)}</div><div class="movie-meta">🆔 ${esc(first.site_id || '100_0000')} • ${total} tập • ${mv.totalViews} lượt xem</div><span class="movie-badge">${isSeries ? 'PHIM BỘ' : 'PHIM LẺ'}</span></div></div><div class="movie-play"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div></div>`;
+      const sid = first.site_id || '100_0000';
+      return `<div class="movie" onclick="openPointModal(${idx})"><div class="movie-head"><img class="movie-thumb" src="${esc(first.thumbnail||'')}" alt="" loading="lazy"><div class="movie-info"><div class="movie-title">${esc(mv.name)}</div><div class="movie-meta"><button class="copy-id-btn" onclick="event.stopPropagation(); copyMovieSiteId('${esc(sid)}')" title="Sao chép ID Site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>ID: ${esc(sid)}</button> • ${total} tập • ${mv.totalViews} lượt xem</div><span class="movie-badge">${isSeries ? 'PHIM BỘ' : 'PHIM LẺ'}</span></div></div><div class="movie-play"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div></div>`;
     }).join('');
   } catch(e){
     box.innerHTML = '<div class="loading">Lỗi tải phim: ' + esc(e.message) + '</div>';
     showToast('Không tải được phim', e.message, 'error');
   }
 }
+
+function copyMovieSiteId(sid){
+  copyToClipboard(sid, 'Đã sao chép ID Site: ' + sid);
+}
+
+// ==================== YOUTUBE MOVIES ====================
+async function searchYouTubeMovies(){
+  const q = document.getElementById('ytSearchInput').value.trim() || 'phim hay vietsub';
+  await loadYouTubeMovies(q);
+}
+
+async function loadYouTubeMovies(query){
+  const box = document.getElementById('ytMoviesList');
+  if(!box) return;
+  box.innerHTML = '<div class="loading"><span class="spinner"></span>Đang tải phim hay...</div>';
+  try {
+    const searchQuery = query || 'phim hay vietsub 2024';
+    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=12&q=${encodeURIComponent(searchQuery)}&type=video&videoCategoryId=1&key=${YOUTUBE_API_KEY}&regionCode=VN&relevanceLanguage=vi`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if(data.error){
+      box.innerHTML = `<div class="loading">Lỗi YouTube API: ${esc(data.error.message)}</div>`;
+      return;
+    }
+    if(!data.items || data.items.length === 0){
+      box.innerHTML = '<div class="loading">Không tìm thấy phim nào.</div>';
+      return;
+    }
+    ytMovies = data.items.map(item => ({
+      videoId: item.id.videoId,
+      title: item.snippet.title,
+      thumb: item.snippet.thumbnails.medium ? item.snippet.thumbnails.medium.url : item.snippet.thumbnails.default.url,
+      channel: item.snippet.channelTitle,
+      published: item.snippet.publishedAt
+    }));
+    box.innerHTML = `<div class="yt-grid">${ytMovies.map((m, i) => `
+      <div class="yt-card" onclick="playYouTubeMovie(${i})">
+        <img class="yt-thumb" src="${esc(m.thumb)}" alt="" loading="lazy">
+        <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <div class="yt-body">
+          <div class="yt-title">${esc(m.title)}</div>
+          <div class="yt-meta">🎬 ${esc(m.channel)}</div>
+        </div>
+      </div>
+    `).join('')}</div>`;
+  } catch(e){
+    box.innerHTML = `<div class="loading">Lỗi tải YouTube: ${esc(e.message)}</div>`;
+  }
+}
+
+function playYouTubeMovie(index){
+  const mv = ytMovies[index];
+  if(!mv) return;
+  // Mở player trực tiếp không trừ điểm cho phim YouTube AI
+  document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${mv.videoId}?autoplay=1&rel=0`;
+  document.getElementById('playerTitle').textContent = mv.title;
+  const epList = document.getElementById('episodeList');
+  epList.innerHTML = '<div style="color:#aaa;font-size:12px">Phim YouTube AI — không có tập</div>';
+  document.getElementById('playerPage').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  uiHidden = false;
+  document.getElementById('playerTitle').classList.remove('hidden-ui');
+  document.getElementById('episodeBar').classList.remove('hidden-ui');
+  resetUiTimer();
+}
+
+// ==================== END YOUTUBE ====================
 
 function openPointModal(idx, epIndex = 0){
   const mv = currentMovies[idx];
@@ -1151,6 +1390,49 @@ async function redeemCode(){
   finally { btn.disabled = false; btnText.textContent = 'Nhận quà ngay'; }
 }
 
+// ==================== TOKEN ĐỔI MẬT KHẨU TRONG HỒ SƠ ====================
+function toggleTokenPanel(){
+  const panel = document.getElementById('tokenPanel');
+  const btn = document.getElementById('tokenToggleBtn');
+  const isOpen = panel.classList.toggle('show');
+  btn.classList.toggle('open', isOpen);
+}
+
+async function submitProfileToken(){
+  const token = document.getElementById('profileToken').value.trim().toUpperCase();
+  const newPass = document.getElementById('profileNewPass').value;
+  const confirm = document.getElementById('profileConfirmPass').value;
+  const btn = document.getElementById('profileTokenBtn');
+  const btnText = document.getElementById('profileTokenBtnText');
+  if(!token) return showToast('Thiếu token', 'Nhập token được admin gửi', 'warning');
+  if(!token.match(/^BANG_[A-Z0-9]{14}_[A-Z0-9]{10}$/)) {
+    return showToast('Token không đúng định dạng', 'Token phải có dạng BANG_XXXXXXXXXXXXXX_XXXXXXXXXX', 'warning');
+  }
+  if(!newPass) return showToast('Thiếu mật khẩu', 'Nhập mật khẩu mới', 'warning');
+  if(newPass.length < 4) return showToast('Mật khẩu quá ngắn', 'Mật khẩu phải từ 4 ký tự', 'warning');
+  if(newPass !== confirm) return showToast('Mật khẩu không khớp', 'Nhập lại mật khẩu giống nhau', 'error');
+  btn.disabled = true; btnText.textContent = 'Đang xử lý...';
+  try {
+    const { data: tokenData, error: tErr } = await sb.from('user_tokens').select('*').eq('token', token).maybeSingle();
+    if(tErr || !tokenData){ throw new Error('Token không tồn tại hoặc đã bị xóa'); }
+    // Kiểm tra token có khớp với user hiện tại không
+    if(tokenData.user_id !== currentUser.id){
+      throw new Error('Token này không thuộc tài khoản của bạn');
+    }
+    const { error: uErr } = await sb.from('users').update({ password: newPass }).eq('id', currentUser.id);
+    if(uErr) throw uErr;
+    try { await sb.from('activity_log').insert({ user_id: currentUser.id, username: currentUser.username, action: 'account', detail: 'Đổi mật khẩu qua token trong hồ sơ' }); } catch(e){}
+    // Xóa token đã dùng
+    await sb.from('user_tokens').delete().eq('token', token);
+    document.getElementById('profileToken').value = '';
+    document.getElementById('profileNewPass').value = '';
+    document.getElementById('profileConfirmPass').value = '';
+    showToast('✅ Đổi mật khẩu thành công!', `Mật khẩu mới đã được cập nhật cho ${currentUser.username}`, 'success', 5000);
+    toggleTokenPanel();
+  } catch(e){ showToast('Lỗi đổi mật khẩu', e.message || String(e), 'error', 5000); }
+  finally { btn.disabled = false; btnText.textContent = 'Đổi mật khẩu'; }
+}
+
 // MAIL
 function openMail(){
   document.getElementById('mailModal').classList.add('show');
@@ -1332,6 +1614,8 @@ async function submitForgot(){
     const { error: uErr } = await sb.from('users').update({ password: newPass }).eq('id', tokenData.user_id);
     if(uErr) throw uErr;
     try { await sb.from('activity_log').insert({ user_id: tokenData.user_id, username: tokenData.username, action: 'account', detail: 'Đổi mật khẩu qua token' }); } catch(e){}
+    // Xóa token đã dùng
+    await sb.from('user_tokens').delete().eq('token', token);
     closeForgot();
     showToast('✅ Đổi mật khẩu thành công!', `Đăng nhập với mật khẩu mới: ${tokenData.username}`, 'success', 5000);
     document.getElementById('authUser').value = tokenData.username;
